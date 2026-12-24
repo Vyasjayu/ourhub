@@ -34,14 +34,24 @@ import {
 } from "lucide-react-native";
 import { useLanguage } from "@/context/LanguageContext";
 
-const BG = "#050505";
-const CARD = "#101010";
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const SOFT = "#FFFCF6";
 const GOLD = "#DFAE45";
-const GOLD_LIGHT = "#E9C76B";
-const TEXT = "#FFFFFF";
-const MUTED = "#929292";
-const BORDER = "rgba(255,255,255,0.08)";
+const GOLD_DARK = "#B98526";
+const TEXT = "#172033";
+const MUTED = "#7B8494";
+const BORDER = "#E9ECF2";
+const BORDER_GOLD = "#EAD9A8";
 const PHONE = "918878632431";
+
+// --------------------------------------------------
+// CATEGORIES
+// --------------------------------------------------
 
 const categories = [
   {
@@ -73,6 +83,10 @@ const categories = [
     href: "/construction/repair",
   },
 ] as const;
+
+// --------------------------------------------------
+// SERVICES
+// --------------------------------------------------
 
 const services = [
   {
@@ -121,6 +135,10 @@ const services = [
   },
 ] as const;
 
+// --------------------------------------------------
+// FEATURES
+// --------------------------------------------------
+
 const features = [
   {
     en: "Verified Construction Professionals",
@@ -139,6 +157,10 @@ const features = [
     hi: "डेडिकेटेड प्रोजेक्ट सपोर्ट",
   },
 ];
+
+// --------------------------------------------------
+// PROCESS STEPS
+// --------------------------------------------------
 
 const steps = [
   {
@@ -170,6 +192,10 @@ const steps = [
   },
 ];
 
+// --------------------------------------------------
+// SECTION HEADING
+// --------------------------------------------------
+
 function SectionHeading({
   eyebrow,
   title,
@@ -182,13 +208,21 @@ function SectionHeading({
   return (
     <View style={styles.sectionHeading}>
       <Text style={styles.eyebrow}>{eyebrow}</Text>
+
       <Text style={styles.sectionTitle}>{title}</Text>
+
       {subtitle ? (
         <Text style={styles.sectionSubtitle}>{subtitle}</Text>
       ) : null}
+
+      <View style={styles.headingLine} />
     </View>
   );
 }
+
+// --------------------------------------------------
+// GOLD BUTTON
+// --------------------------------------------------
 
 function GoldButton({
   title,
@@ -201,6 +235,7 @@ function GoldButton({
 }) {
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [
         styles.goldButton,
@@ -208,56 +243,93 @@ function GoldButton({
       ]}
     >
       <Text style={styles.goldButtonText}>{title}</Text>
-      <Icon size={18} color="#080808" />
+      <Icon size={18} color="#30230D" />
     </Pressable>
   );
 }
+
+// --------------------------------------------------
+// MAIN SCREEN
+// --------------------------------------------------
 
 export default function ConstructionPage() {
   const router = useRouter();
   const { language } = useLanguage();
   const isHindi = language === "hi";
 
-  const scrollRef = useRef<ScrollView>(null);
+  // IMPORTANT:
+  // Using any here avoids the ScrollView component-vs-instance
+  // ref type mismatch in this project's React Native typings.
+  const scrollRef = useRef<any>(null);
   const servicesOffset = useRef(0);
 
   const t = {
     back: isHindi ? "वापस जाएं" : "Go Back",
+
     constructionServices: isHindi
       ? "कंस्ट्रक्शन सर्विसेज"
       : "Construction Services",
+
     trustedExperts: isHindi
       ? "भरोसेमंद कंस्ट्रक्शन एक्सपर्ट्स"
       : "Trusted Construction Experts",
+
     buildYour: isHindi ? "बनाएं अपना" : "Build Your",
+
     dreamSpace: isHindi ? "सपनों का स्पेस" : "Dream Space",
+
     confidence: isHindi ? "पूरे भरोसे के साथ" : "With Confidence",
+
     heroDescription: isHindi
       ? "कंस्ट्रक्शन और रिनोवेशन से लेकर इंटीरियर और रिपेयर तक, हर प्रोजेक्ट के लिए भरोसेमंद प्रोफेशनल्स से जुड़ें।"
       : "From construction and renovation to interiors and repairs, connect with trusted professionals for every project.",
+
     projects: isHindi ? "प्रोजेक्ट्स" : "Projects",
+
     rating: isHindi ? "रेटिंग" : "Rating",
+
     verified: isHindi ? "वेरिफाइड" : "Verified",
+
     exploreServices: isHindi ? "सर्विसेज देखें" : "Explore Services",
+
     whatWeOffer: isHindi ? "हम क्या प्रदान करते हैं" : "What We Offer",
+
     constructionSolutions: isHindi
       ? "कंस्ट्रक्शन सॉल्यूशंस"
       : "Construction Solutions",
+
     popularServices: isHindi ? "पॉपुलर सर्विसेज" : "Popular Services",
-    startProject: isHindi ? "अपना प्रोजेक्ट शुरू करें" : "Start Your Project",
+
+    startProject: isHindi
+      ? "अपना प्रोजेक्ट शुरू करें"
+      : "Start Your Project",
+
     whyOurHub: isHindi ? "OurHub क्यों" : "Why OurHub",
+
     builtOnTrust: isHindi ? "भरोसे पर बना" : "Built On Trust",
+
     simpleProcess: isHindi ? "आसान प्रक्रिया" : "Simple Process",
+
     howItWorks: isHindi ? "यह कैसे काम करता है" : "How It Works",
+
     step: isHindi ? "स्टेप" : "STEP",
+
     planningProject: isHindi
       ? "क्या आप कोई प्रोजेक्ट प्लान कर रहे हैं?"
       : "Planning A Project?",
+
     consultationDescription: isHindi
       ? "एक्सपर्ट गाइडेंस पाएं और भरोसेमंद कंस्ट्रक्शन प्रोफेशनल्स से जुड़ें।"
       : "Get expert guidance and connect with trusted construction professionals.",
-    freeConsultation: isHindi ? "फ्री कंसल्टेशन पाएं" : "Get Free Consultation",
+
+    freeConsultation: isHindi
+      ? "फ्री कंसल्टेशन पाएं"
+      : "Get Free Consultation",
   };
+
+  // --------------------------------------------------
+  // NAVIGATION
+  // --------------------------------------------------
 
   const goBack = () => {
     if (router.canGoBack()) {
@@ -270,6 +342,10 @@ export default function ConstructionPage() {
   const navigate = (href: string) => {
     router.push(href as never);
   };
+
+  // --------------------------------------------------
+  // CALL
+  // --------------------------------------------------
 
   const callNow = async () => {
     try {
@@ -284,6 +360,10 @@ export default function ConstructionPage() {
     }
   };
 
+  // --------------------------------------------------
+  // SCROLL TO SERVICES
+  // --------------------------------------------------
+
   const scrollToServices = () => {
     scrollRef.current?.scrollTo({
       y: Math.max(servicesOffset.current - 12, 0),
@@ -291,11 +371,17 @@ export default function ConstructionPage() {
     });
   };
 
+  // --------------------------------------------------
+  // UI
+  // --------------------------------------------------
+
   return (
     <View style={styles.screen}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
 
       <SafeAreaView edges={["top"]} style={styles.safeArea}>
+        {/* HEADER */}
+
         <View style={styles.header}>
           <Pressable
             accessibilityRole="button"
@@ -311,6 +397,7 @@ export default function ConstructionPage() {
 
           <View style={styles.headerCenter}>
             <Text style={styles.headerBrand}>OURHUB</Text>
+
             <Text style={styles.headerTitle}>
               {t.constructionServices}
             </Text>
@@ -326,7 +413,7 @@ export default function ConstructionPage() {
               pressed && styles.pressed,
             ]}
           >
-            <Phone size={18} color={GOLD} />
+            <Phone size={18} color={GOLD_DARK} />
           </Pressable>
         </View>
       </SafeAreaView>
@@ -337,9 +424,10 @@ export default function ConstructionPage() {
         contentContainerStyle={styles.scrollContent}
       >
         {/* HERO */}
+
         <View style={styles.heroOuter}>
           <LinearGradient
-            colors={["#211A0C", "#101010", "#090909"]}
+            colors={["#FFF8E9", "#FFFFFF", "#FFFCF6"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
@@ -350,8 +438,11 @@ export default function ConstructionPage() {
 
           <View style={styles.heroContent}>
             <View style={styles.heroBadge}>
-              <HardHat size={14} color={GOLD} />
-              <Text style={styles.heroBadgeText}>{t.trustedExperts}</Text>
+              <HardHat size={14} color={GOLD_DARK} />
+
+              <Text style={styles.heroBadgeText}>
+                {t.trustedExperts}
+              </Text>
             </View>
 
             <Text style={styles.heroTitle}>
@@ -365,6 +456,8 @@ export default function ConstructionPage() {
             <Text style={styles.heroDescription}>
               {t.heroDescription}
             </Text>
+
+            {/* STATS */}
 
             <View style={styles.statsRow}>
               {[
@@ -387,6 +480,7 @@ export default function ConstructionPage() {
         </View>
 
         {/* CATEGORIES */}
+
         <View style={styles.section}>
           <SectionHeading
             eyebrow={t.whatWeOffer}
@@ -404,6 +498,7 @@ export default function ConstructionPage() {
               return (
                 <Pressable
                   key={item.id}
+                  accessibilityRole="button"
                   onPress={() => navigate(item.href)}
                   style={({ pressed }) => [
                     styles.categoryCard,
@@ -411,7 +506,11 @@ export default function ConstructionPage() {
                   ]}
                 >
                   <View style={styles.categoryIcon}>
-                    <Icon size={25} color={GOLD} strokeWidth={1.7} />
+                    <Icon
+                      size={25}
+                      color={GOLD_DARK}
+                      strokeWidth={1.7}
+                    />
                   </View>
 
                   <Text style={styles.categoryTitle}>
@@ -423,7 +522,7 @@ export default function ConstructionPage() {
                   </Text>
 
                   <View style={styles.cardArrow}>
-                    <ArrowRight size={15} color={GOLD} />
+                    <ArrowRight size={15} color={GOLD_DARK} />
                   </View>
                 </Pressable>
               );
@@ -432,6 +531,7 @@ export default function ConstructionPage() {
         </View>
 
         {/* POPULAR SERVICES */}
+
         <View
           style={styles.section}
           onLayout={(event) => {
@@ -454,26 +554,30 @@ export default function ConstructionPage() {
 
               return (
                 <Pressable
-  key={service.id}
-  accessibilityRole="button"
-  accessibilityLabel={`${service.title[language]} - ${
-    isHindi ? "रिक्वेस्ट करें" : "Request Service"
-  }`}
-  onPress={() => {
-    router.push({
-      pathname: "/construction/request",
-      params: {
-        service: service.id,
-      },
-    });
-  }}
-  style={({ pressed }) => [
-    styles.serviceCard,
-    pressed && styles.pressed,
-  ]}
->
+                  key={service.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${service.title[language]} - ${
+                    isHindi ? "रिक्वेस्ट करें" : "Request Service"
+                  }`}
+                  onPress={() => {
+                    router.push({
+                      pathname: "/construction/request",
+                      params: {
+                        service: service.id,
+                      },
+                    });
+                  }}
+                  style={({ pressed }) => [
+                    styles.serviceCard,
+                    pressed && styles.pressed,
+                  ]}
+                >
                   <View style={styles.serviceIcon}>
-                    <Icon size={24} color={GOLD} strokeWidth={1.7} />
+                    <Icon
+                      size={24}
+                      color={GOLD_DARK}
+                      strokeWidth={1.7}
+                    />
                   </View>
 
                   <View style={styles.serviceInfo}>
@@ -491,7 +595,7 @@ export default function ConstructionPage() {
                   </View>
 
                   <View style={styles.serviceArrow}>
-                    <ChevronRight size={19} color={GOLD_LIGHT} />
+                    <ChevronRight size={19} color={GOLD_DARK} />
                   </View>
                 </Pressable>
               );
@@ -500,16 +604,17 @@ export default function ConstructionPage() {
         </View>
 
         {/* WHY OURHUB */}
+
         <View style={styles.section}>
           <View style={styles.whyCard}>
             <LinearGradient
-              colors={["#1B170E", "#111111", "#0D0D0D"]}
+              colors={["#FFF8E9", "#FFFFFF", "#FFFCF6"]}
               style={StyleSheet.absoluteFill}
             />
 
             <View style={styles.whyHeader}>
               <View style={styles.whyIcon}>
-                <ShieldCheck size={23} color={GOLD} />
+                <ShieldCheck size={23} color={GOLD_DARK} />
               </View>
 
               <View style={styles.whyHeaderText}>
@@ -521,7 +626,8 @@ export default function ConstructionPage() {
             <View style={styles.featureList}>
               {features.map((feature) => (
                 <View key={feature.en} style={styles.featureRow}>
-                  <CheckCircle2 size={18} color={GOLD} />
+                  <CheckCircle2 size={18} color={GOLD_DARK} />
+
                   <Text style={styles.featureText}>
                     {feature[language]}
                   </Text>
@@ -532,6 +638,7 @@ export default function ConstructionPage() {
         </View>
 
         {/* HOW IT WORKS */}
+
         <View style={styles.section}>
           <SectionHeading
             eyebrow={t.simpleProcess}
@@ -552,10 +659,12 @@ export default function ConstructionPage() {
                 <View key={item.number} style={styles.stepRow}>
                   <View style={styles.timeline}>
                     <View style={styles.stepIcon}>
-                      <Icon size={20} color={GOLD} />
+                      <Icon size={20} color={GOLD_DARK} />
                     </View>
 
-                    {!isLast ? <View style={styles.timelineLine} /> : null}
+                    {!isLast ? (
+                      <View style={styles.timelineLine} />
+                    ) : null}
                   </View>
 
                   <View style={styles.stepContent}>
@@ -578,10 +687,16 @@ export default function ConstructionPage() {
         </View>
 
         {/* CONSULTATION */}
+
         <View style={styles.section}>
           <View style={styles.consultationCard}>
+            <LinearGradient
+              colors={["#FFF8E9", "#FFFFFF"]}
+              style={StyleSheet.absoluteFill}
+            />
+
             <View style={styles.consultationIcon}>
-              <Star size={22} color={GOLD} fill={GOLD} />
+              <Star size={22} color={GOLD_DARK} fill={GOLD} />
             </View>
 
             <Text style={styles.consultationTitle}>
@@ -600,15 +715,20 @@ export default function ConstructionPage() {
           </View>
         </View>
 
+        {/* FOOTER */}
+
         <View style={styles.footer}>
           <View style={styles.footerBrandRow}>
             <View style={styles.footerLogo}>
-              <Sparkles size={16} color="#080808" fill="#080808" />
+              <Sparkles size={16} color="#30230D" fill="#30230D" />
             </View>
+
             <Text style={styles.footerBrand}>OurHub Services</Text>
           </View>
 
-          <Text style={styles.footerTagline}>All Services, One Hub.</Text>
+          <Text style={styles.footerTagline}>
+            All Services, One Hub.
+          </Text>
 
           <Text style={styles.footerCopyright}>
             © {new Date().getFullYear()} OurHub Services
@@ -619,20 +739,24 @@ export default function ConstructionPage() {
       </ScrollView>
 
       {/* STICKY BOTTOM CTA */}
+
       <SafeAreaView edges={["bottom"]} style={styles.bottomSafeArea}>
         <View style={styles.bottomBar}>
           <Pressable
+            accessibilityRole="button"
             onPress={() => navigate("/construction/request")}
             style={({ pressed }) => [
               styles.bottomButton,
               pressed && styles.pressed,
             ]}
           >
-            <HardHat size={19} color="#080808" />
+            <HardHat size={19} color="#30230D" />
+
             <Text style={styles.bottomButtonText}>
               {t.freeConsultation}
             </Text>
-            <ArrowRight size={18} color="#080808" />
+
+            <ArrowRight size={18} color="#30230D" />
           </Pressable>
         </View>
       </SafeAreaView>
@@ -640,14 +764,22 @@ export default function ConstructionPage() {
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: BG,
   },
+
   safeArea: {
     backgroundColor: BG,
   },
+
+  // HEADER
+
   header: {
     height: 62,
     paddingHorizontal: 16,
@@ -656,8 +788,9 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     borderBottomWidth: 1,
     borderBottomColor: BORDER,
-    backgroundColor: "#080808",
+    backgroundColor: "#FFFFFF",
   },
+
   headerButton: {
     width: 41,
     height: 41,
@@ -666,38 +799,57 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: "#111111",
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 5,
+    elevation: 2,
   },
+
   contactHeaderButton: {
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "rgba(223,174,69,0.08)",
+    borderColor: BORDER_GOLD,
+    backgroundColor: SOFT,
   },
+
   headerCenter: {
     alignItems: "center",
   },
+
   headerBrand: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 4,
   },
+
   headerTitle: {
     color: TEXT,
     fontSize: 12,
     fontWeight: "700",
     marginTop: 4,
   },
+
   scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 18,
   },
+
+  // HERO
+
   heroOuter: {
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
+    borderColor: BORDER_GOLD,
     overflow: "hidden",
-    backgroundColor: "#101010",
+    backgroundColor: SOFT,
+    shadowColor: "#B98526",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 3,
   },
+
   heroGlow: {
     position: "absolute",
     width: 200,
@@ -707,18 +859,21 @@ const styles = StyleSheet.create({
     top: -115,
     right: -65,
   },
+
   heroGlowBottom: {
     position: "absolute",
     width: 150,
     height: 150,
     borderRadius: 100,
-    backgroundColor: "rgba(234,120,30,0.08)",
+    backgroundColor: "rgba(234,174,69,0.08)",
     bottom: -95,
     left: -65,
   },
+
   heroContent: {
     padding: 19,
   },
+
   heroBadge: {
     alignSelf: "flex-start",
     flexDirection: "row",
@@ -726,60 +881,74 @@ const styles = StyleSheet.create({
     gap: 7,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    borderColor: BORDER_GOLD,
+    backgroundColor: "#FFFFFF",
     paddingHorizontal: 11,
     paddingVertical: 8,
   },
+
   heroBadgeText: {
-    color: GOLD_LIGHT,
+    color: GOLD_DARK,
     fontSize: 9,
-    fontWeight: "700",
+    fontWeight: "800",
   },
+
   heroTitle: {
     color: TEXT,
     fontSize: 31,
-    lineHeight: 38,
+    lineHeight: 40,
     fontWeight: "900",
     letterSpacing: -0.6,
     marginTop: 23,
   },
+
   heroGold: {
-    color: GOLD,
+    color: GOLD_DARK,
   },
+
   heroDescription: {
-    color: "#A0A0A0",
+    color: MUTED,
     fontSize: 12,
     lineHeight: 21,
     marginTop: 14,
   },
+
+  // STATS
+
   statsRow: {
     flexDirection: "row",
     gap: 8,
     marginTop: 23,
+    marginBottom: 20,
   },
+
   statCard: {
     flex: 1,
     minWidth: 0,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: "rgba(0,0,0,0.24)",
+    backgroundColor: "#FFFFFF",
     paddingVertical: 13,
     paddingHorizontal: 5,
     alignItems: "center",
   },
+
   statValue: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 17,
     fontWeight: "900",
   },
+
   statLabel: {
     color: MUTED,
     fontSize: 8,
     marginTop: 5,
     textAlign: "center",
   },
+
+  // BUTTON
+
   goldButton: {
     minHeight: 50,
     paddingHorizontal: 15,
@@ -789,25 +958,37 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 9,
+    shadowColor: GOLD_DARK,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.13,
+    shadowRadius: 6,
+    elevation: 2,
   },
+
   goldButtonText: {
-    color: "#080808",
+    color: "#30230D",
     fontSize: 12,
     fontWeight: "900",
   },
+
+  // SECTIONS
+
   section: {
     marginTop: 34,
   },
+
   sectionHeading: {
     marginBottom: 16,
   },
+
   eyebrow: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.8,
     marginBottom: 7,
   },
+
   sectionTitle: {
     color: TEXT,
     fontSize: 22,
@@ -815,16 +996,30 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     letterSpacing: -0.4,
   },
+
   sectionSubtitle: {
     color: MUTED,
     fontSize: 11,
     lineHeight: 18,
     marginTop: 6,
   },
+
+  headingLine: {
+    width: 42,
+    height: 3,
+    borderRadius: 5,
+    backgroundColor: GOLD,
+    marginTop: 12,
+  },
+
+  // CATEGORIES
+
   horizontalList: {
     gap: 12,
     paddingRight: 16,
+    paddingBottom: 4,
   },
+
   categoryCard: {
     width: 163,
     minHeight: 185,
@@ -833,17 +1028,24 @@ const styles = StyleSheet.create({
     borderColor: BORDER,
     backgroundColor: CARD,
     padding: 15,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    elevation: 2,
   },
+
   categoryIcon: {
     width: 51,
     height: 51,
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "#FFF8E9",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.13)",
+    borderColor: BORDER_GOLD,
   },
+
   categoryTitle: {
     color: TEXT,
     fontSize: 12,
@@ -851,20 +1053,32 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     marginTop: 15,
   },
+
   categorySubtitle: {
     color: MUTED,
     fontSize: 10,
     lineHeight: 15,
     marginTop: 5,
   },
+
   cardArrow: {
     position: "absolute",
     right: 13,
     bottom: 13,
+    width: 29,
+    height: 29,
+    borderRadius: 10,
+    backgroundColor: SOFT,
+    alignItems: "center",
+    justifyContent: "center",
   },
+
+  // POPULAR SERVICES
+
   serviceList: {
     gap: 11,
   },
+
   serviceCard: {
     minHeight: 100,
     padding: 13,
@@ -875,162 +1089,220 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.035,
+    shadowRadius: 8,
+    elevation: 2,
   },
+
   serviceIcon: {
     width: 53,
     height: 53,
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "#FFF8E9",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.15)",
+    borderColor: BORDER_GOLD,
   },
+
   serviceInfo: {
     flex: 1,
     minWidth: 0,
   },
+
   serviceTitle: {
     color: TEXT,
     fontSize: 12,
     fontWeight: "800",
     lineHeight: 18,
   },
+
   serviceDescription: {
     color: MUTED,
     fontSize: 10,
     lineHeight: 16,
     marginTop: 4,
   },
+
   servicePrice: {
-    color: GOLD_LIGHT,
+    color: GOLD_DARK,
     fontSize: 10,
     fontWeight: "800",
     marginTop: 7,
   },
+
   serviceArrow: {
     width: 30,
     height: 30,
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.07)",
+    backgroundColor: SOFT,
   },
+
+  // WHY OURHUB
+
   whyCard: {
     padding: 18,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.18)",
-    backgroundColor: CARD,
+    borderColor: BORDER_GOLD,
+    backgroundColor: SOFT,
     overflow: "hidden",
+    shadowColor: "#B98526",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 9,
+    elevation: 2,
   },
+
   whyHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
   },
+
   whyIcon: {
     width: 46,
     height: 46,
     borderRadius: 15,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#FFF0CE",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
     alignItems: "center",
     justifyContent: "center",
   },
+
   whyHeaderText: {
     flex: 1,
   },
+
   whyTitle: {
     color: TEXT,
     fontSize: 18,
     fontWeight: "900",
   },
+
   featureList: {
     marginTop: 21,
     gap: 16,
   },
+
   featureRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
   },
+
   featureText: {
     flex: 1,
-    color: "#D0D0D0",
+    color: TEXT,
     fontSize: 11,
     lineHeight: 17,
+    fontWeight: "600",
   },
+
+  // HOW IT WORKS
+
   stepsCard: {
     padding: 17,
     borderRadius: 22,
     borderWidth: 1,
     borderColor: BORDER,
     backgroundColor: CARD,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.035,
+    shadowRadius: 8,
+    elevation: 2,
   },
+
   stepRow: {
     flexDirection: "row",
     minHeight: 94,
     gap: 13,
   },
+
   timeline: {
     width: 44,
     alignItems: "center",
   },
+
   stepIcon: {
     width: 43,
     height: 43,
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "#FFF8E9",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.17)",
+    borderColor: BORDER_GOLD,
   },
+
   timelineLine: {
     flex: 1,
     width: 1,
     minHeight: 35,
-    backgroundColor: "rgba(223,174,69,0.22)",
+    backgroundColor: BORDER_GOLD,
     marginVertical: 5,
   },
+
   stepContent: {
     flex: 1,
     paddingTop: 2,
     paddingBottom: 18,
   },
+
   stepNumber: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 1.4,
   },
+
   stepTitle: {
     color: TEXT,
     fontSize: 13,
     fontWeight: "800",
     marginTop: 5,
   },
+
   stepDescription: {
     color: MUTED,
     fontSize: 10,
     lineHeight: 17,
     marginTop: 5,
   },
+
+  // CONSULTATION
+
   consultationCard: {
     padding: 20,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.20)",
-    backgroundColor: CARD,
+    borderColor: BORDER_GOLD,
+    backgroundColor: SOFT,
+    overflow: "hidden",
+    shadowColor: "#B98526",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 9,
+    elevation: 2,
   },
+
   consultationIcon: {
     width: 47,
     height: 47,
     borderRadius: 15,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#FFF0CE",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
     alignItems: "center",
     justifyContent: "center",
   },
+
   consultationTitle: {
     color: TEXT,
     fontSize: 20,
@@ -1038,6 +1310,7 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     marginTop: 15,
   },
+
   consultationDescription: {
     color: MUTED,
     fontSize: 11,
@@ -1045,6 +1318,9 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 18,
   },
+
+  // FOOTER
+
   footer: {
     marginTop: 33,
     paddingTop: 23,
@@ -1052,11 +1328,13 @@ const styles = StyleSheet.create({
     borderTopColor: BORDER,
     alignItems: "center",
   },
+
   footerBrandRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
   },
+
   footerLogo: {
     width: 31,
     height: 31,
@@ -1065,35 +1343,45 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+
   footerBrand: {
     color: TEXT,
     fontSize: 13,
     fontWeight: "900",
   },
+
   footerTagline: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 10,
     marginTop: 10,
+    fontWeight: "700",
   },
+
   footerCopyright: {
-    color: "#666666",
+    color: MUTED,
     fontSize: 9,
     marginTop: 14,
   },
+
+  // STICKY BOTTOM CTA
+
   bottomSafeArea: {
     position: "absolute",
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: "rgba(8,8,8,0.97)",
+    backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
     borderTopColor: BORDER,
   },
+
   bottomBar: {
     paddingHorizontal: 16,
     paddingTop: 10,
     paddingBottom: 8,
+    backgroundColor: "#FFFFFF",
   },
+
   bottomButton: {
     minHeight: 51,
     borderRadius: 16,
@@ -1102,14 +1390,23 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 9,
+    shadowColor: GOLD_DARK,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.14,
+    shadowRadius: 6,
+    elevation: 3,
   },
+
   bottomButtonText: {
-    color: "#080808",
+    color: "#30230D",
     fontSize: 12,
     fontWeight: "900",
   },
+
+  // PRESS EFFECT
+
   pressed: {
-    opacity: 0.75,
+    opacity: 0.78,
     transform: [{ scale: 0.985 }],
   },
 });

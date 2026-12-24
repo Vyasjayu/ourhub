@@ -25,22 +25,32 @@ import {
 
 import { useLanguage } from "@/context/LanguageContext";
 
-interface HeaderProps {
-  location?: string;
-  onLocationChange?: (location: string) => void;
-}
+// --------------------------------------------------
+// OURHUB PREMIUM WHITE + GOLD THEME
+// --------------------------------------------------
 
 const C = {
-  bg: "#071321",
-  card: "#0D1B2B",
-  cardLight: "#142438",
-  gold: "#F4C542",
-  goldLight: "#FFD96A",
-  white: "#FFFFFF",
-  muted: "#91A2B6",
-  green: "#35D39A",
-  border: "rgba(244,197,66,0.20)",
+  bg: "#FFFFFF",
+  card: "#FFFFFF",
+  cardLight: "#F7F8FA",
+  cream: "#FBF7EC",
+
+  gold: "#B88722",
+  goldLight: "#D4A63C",
+
+  navy: "#172B45",
+  white: "#172033",
+  text: "#263449",
+  muted: "#8190A3",
+
+  green: "#159B70",
+  border: "#E7EAF0",
+  overlay: "rgba(15,23,42,0.42)",
 };
+
+// --------------------------------------------------
+// AVAILABLE LOCATIONS
+// --------------------------------------------------
 
 const LOCATIONS = [
   { id: "1", en: "Ujjain", hi: "उज्जैन" },
@@ -49,6 +59,19 @@ const LOCATIONS = [
   { id: "4", en: "Jaora", hi: "जावरा" },
   { id: "5", en: "Sailana", hi: "सैलाना" },
 ];
+
+// --------------------------------------------------
+// HEADER PROPS
+// --------------------------------------------------
+
+interface HeaderProps {
+  location?: string;
+  onLocationChange?: (location: string) => void;
+}
+
+// --------------------------------------------------
+// HEADER COMPONENT
+// --------------------------------------------------
 
 export default function Header({
   location = "Ujjain",
@@ -67,6 +90,10 @@ export default function Header({
   useEffect(() => {
     setSelectedLocation(location);
   }, [location]);
+
+  // ------------------------------------------------
+  // TRANSLATIONS
+  // ------------------------------------------------
 
   const t = {
     yourLocation: isHindi ? "आपका शहर" : "YOUR LOCATION",
@@ -106,21 +133,13 @@ export default function Header({
       : "Madhya Pradesh",
   };
 
+  // ------------------------------------------------
+  // CURRENT CITY
+  // ------------------------------------------------
+
   const currentCity = LOCATIONS.find(
     (item) => item.en === selectedLocation
   );
-
-  const changeLanguage = (value: "en" | "hi") => {
-    if (language !== value) {
-      setLanguage(value);
-    }
-  };
-
-  const selectLocation = (city: string) => {
-    setSelectedLocation(city);
-    onLocationChange?.(city);
-    setLocationModal(false);
-  };
 
   const cityName = currentCity
     ? isHindi
@@ -128,11 +147,37 @@ export default function Header({
       : currentCity.en
     : selectedLocation;
 
+  // ------------------------------------------------
+  // LANGUAGE CHANGE
+  // ------------------------------------------------
+
+  const changeLanguage = (value: "en" | "hi") => {
+    if (language !== value) {
+      setLanguage(value);
+    }
+  };
+
+  // ------------------------------------------------
+  // CITY CHANGE
+  // ------------------------------------------------
+
+  const selectLocation = (city: string) => {
+    setSelectedLocation(city);
+    onLocationChange?.(city);
+    setLocationModal(false);
+  };
+
+  // ------------------------------------------------
+  // MAIN UI
+  // ------------------------------------------------
+
   return (
     <View style={styles.header}>
+      {/* STATUS BAR */}
+
       <StatusBar
-        backgroundColor={C.bg}
-        barStyle="light-content"
+        barStyle="dark-content"
+        animated={true}
       />
 
       {/* BACKGROUND DECORATION */}
@@ -159,9 +204,9 @@ export default function Header({
           >
             <View style={styles.locationIconBox}>
               <MapPin
-                size={21}
+                size={19}
                 color={C.gold}
-                strokeWidth={2.4}
+                strokeWidth={2.3}
               />
             </View>
 
@@ -179,7 +224,7 @@ export default function Header({
             </View>
 
             <ChevronDown
-              size={15}
+              size={14}
               color={C.gold}
               strokeWidth={2.5}
             />
@@ -189,11 +234,16 @@ export default function Header({
 
           <View style={styles.logoContainer}>
             <View style={styles.logoRow}>
-              <Text style={styles.logoOur}>Our</Text>
-              <Text style={styles.logoHub}>Hub</Text>
+              <Text style={styles.logoOur}>
+                Our
+              </Text>
+
+              <Text style={styles.logoHub}>
+                Hub
+              </Text>
 
               <Sparkles
-                size={15}
+                size={14}
                 color={C.goldLight}
                 style={styles.sparkle}
               />
@@ -202,7 +252,9 @@ export default function Header({
             <View style={styles.logoSubtitle}>
               <View style={styles.subtitleLine} />
 
-              <Text style={styles.crown}>✦</Text>
+              <Text style={styles.crown}>
+                ✦
+              </Text>
 
               <Text style={styles.subtitleText}>
                 {t.premiumServices}
@@ -212,11 +264,11 @@ export default function Header({
             </View>
           </View>
 
-          {/* GLOBAL LANGUAGE SWITCH */}
+          {/* LANGUAGE SWITCH */}
 
           <View style={styles.languageContainer}>
             <Globe2
-              size={18}
+              size={16}
               color={C.gold}
               style={styles.globe}
             />
@@ -283,9 +335,10 @@ export default function Header({
 
           <View style={styles.stripRight}>
             <Sparkles
-              size={15}
+              size={14}
               color={C.gold}
             />
+
             <Text style={styles.stripRightText}>
               OURHUB
             </Text>
@@ -293,7 +346,9 @@ export default function Header({
         </View>
       </View>
 
-      {/* CITY SELECTION MODAL */}
+      {/* ------------------------------------------------
+          CITY SELECTION MODAL
+      ------------------------------------------------ */}
 
       <Modal
         visible={locationModal}
@@ -303,12 +358,18 @@ export default function Header({
         onRequestClose={() => setLocationModal(false)}
       >
         <View style={styles.modalRoot}>
+
+          {/* OVERLAY */}
+
           <Pressable
             style={styles.modalOverlay}
             onPress={() => setLocationModal(false)}
           />
 
+          {/* BOTTOM SHEET */}
+
           <View style={styles.bottomSheet}>
+
             <View style={styles.sheetHandle} />
 
             {/* MODAL HEADER */}
@@ -317,7 +378,7 @@ export default function Header({
               <View style={styles.sheetTitleArea}>
                 <View style={styles.sheetIcon}>
                   <MapPinned
-                    size={24}
+                    size={23}
                     color={C.gold}
                   />
                 </View>
@@ -335,12 +396,16 @@ export default function Header({
 
               <Pressable
                 onPress={() => setLocationModal(false)}
-                style={styles.closeButton}
+                style={({ pressed }) => [
+                  styles.closeButton,
+                  pressed && styles.pressed,
+                ]}
                 accessibilityRole="button"
+                accessibilityLabel={isHindi ? "बंद करें" : "Close"}
               >
                 <X
                   size={19}
-                  color={C.white}
+                  color={C.text}
                 />
               </Pressable>
             </View>
@@ -368,7 +433,7 @@ export default function Header({
               <View style={styles.currentBadge}>
                 <Check
                   size={13}
-                  color={C.bg}
+                  color="#FFFFFF"
                 />
 
                 <Text style={styles.currentBadgeText}>
@@ -396,6 +461,10 @@ export default function Header({
                 return (
                   <Pressable
                     onPress={() => selectLocation(item.en)}
+                    accessibilityRole="button"
+                    accessibilityState={{
+                      selected,
+                    }}
                     style={({ pressed }) => [
                       styles.cityItem,
                       selected && styles.cityItemSelected,
@@ -428,7 +497,7 @@ export default function Header({
                       <View style={styles.selectedCheck}>
                         <Check
                           size={16}
-                          color={C.bg}
+                          color="#FFFFFF"
                         />
                       </View>
                     ) : (
@@ -447,7 +516,7 @@ export default function Header({
 
             <View style={styles.sheetFooter}>
               <Sparkles
-                size={16}
+                size={15}
                 color={C.gold}
               />
 
@@ -462,75 +531,86 @@ export default function Header({
   );
 }
 
-/* =====================================================
-   PROFESSIONAL HEADER STYLES
-===================================================== */
+// --------------------------------------------------
+// PROFESSIONAL WHITE + GOLD STYLES
+// --------------------------------------------------
 
 const styles = StyleSheet.create({
+
+  // MAIN HEADER
+
   header: {
     backgroundColor: C.bg,
     position: "relative",
     overflow: "hidden",
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(244,197,66,0.16)",
+    borderBottomColor: C.border,
   },
 
   backgroundGlow: {
     position: "absolute",
-    top: -85,
-    left: "23%",
-    width: "60%",
-    height: 160,
+    top: -80,
+    left: "24%",
+    width: "55%",
+    height: 145,
     borderRadius: 100,
-    backgroundColor: "rgba(244,197,66,0.055)",
+    backgroundColor: "rgba(212,166,60,0.07)",
   },
 
   topGoldLine: {
-    height: 1,
-    width: "56%",
+    height: 2,
+    width: "42%",
     alignSelf: "center",
-    backgroundColor: "rgba(244,197,66,0.55)",
+    backgroundColor: C.goldLight,
+    borderRadius: 5,
   },
 
   container: {
     width: "100%",
     maxWidth: 480,
     alignSelf: "center",
-    paddingHorizontal: 13,
-    paddingTop: 5,
-    paddingBottom: 5,
+    paddingHorizontal: 11,
+    paddingTop: 6,
+    paddingBottom: 9,
   },
+
+  // MAIN ROW
 
   mainRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    minHeight: 47,
+    minHeight: 48,
     gap: 5,
   },
 
-  /* LOCATION */
+  // LOCATION
 
   locationButton: {
-    width: 102,
-    minHeight: 49,
+    width: 105,
+    minHeight: 47,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 7,
+    paddingHorizontal: 6,
     gap: 5,
-    borderRadius: 15,
+    borderRadius: 13,
     borderWidth: 1,
     borderColor: C.border,
     backgroundColor: C.card,
+    elevation: 1,
+    shadowColor: "#000000",
+    shadowOpacity: 0.035,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
   },
 
   locationIconBox: {
-    width: 22,
-    height: 34,
-    borderRadius: 10,
+    width: 27,
+    height: 32,
+    borderRadius: 9,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.cream,
   },
 
   locationDetails: {
@@ -546,13 +626,13 @@ const styles = StyleSheet.create({
   },
 
   locationName: {
-    color: C.white,
+    color: C.navy,
     fontSize: 12,
     fontWeight: "900",
     marginTop: 4,
   },
 
-  /* LOGO */
+  // LOGO
 
   logoContainer: {
     flex: 1,
@@ -568,7 +648,7 @@ const styles = StyleSheet.create({
   },
 
   logoOur: {
-    color: C.white,
+    color: C.navy,
     fontSize: 25,
     fontWeight: "900",
     letterSpacing: -1.4,
@@ -597,7 +677,7 @@ const styles = StyleSheet.create({
   subtitleLine: {
     width: 9,
     height: 1,
-    backgroundColor: "rgba(244,197,66,0.55)",
+    backgroundColor: C.goldLight,
   },
 
   crown: {
@@ -612,13 +692,13 @@ const styles = StyleSheet.create({
     letterSpacing: 0.7,
   },
 
-  /* LANGUAGE */
+  // LANGUAGE
 
   languageContainer: {
     width: 86,
-    height: 43,
+    height: 41,
     padding: 3,
-    borderRadius: 14,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: C.border,
     backgroundColor: C.card,
@@ -634,8 +714,8 @@ const styles = StyleSheet.create({
 
   languageOption: {
     flex: 1,
-    height: 34,
-    borderRadius: 9,
+    height: 32,
+    borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -646,24 +726,24 @@ const styles = StyleSheet.create({
 
   languageText: {
     color: C.muted,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "900",
   },
 
   activeLanguageText: {
-    color: "#151008",
+    color: "#FFFFFF",
   },
 
-  /* BRAND STRIP */
+  // BRAND STRIP
 
   bottomStrip: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginTop: 13,
-    paddingTop: 10,
+    marginTop: 11,
+    paddingTop: 9,
     borderTopWidth: 1,
-    borderTopColor: "rgba(244,197,66,0.10)",
+    borderTopColor: "#F0F1F4",
   },
 
   stripLeft: {
@@ -679,17 +759,13 @@ const styles = StyleSheet.create({
     height: 7,
     borderRadius: 5,
     backgroundColor: C.green,
-    shadowColor: C.green,
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 3,
   },
 
   stripText: {
-    color: "#D7B85C",
+    color: C.gold,
     fontSize: 9,
     fontWeight: "800",
-    letterSpacing: 0.65,
+    letterSpacing: 0.5,
     flexShrink: 1,
   },
 
@@ -707,7 +783,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
   },
 
-  /* MODAL */
+  // MODAL
 
   modalRoot: {
     flex: 1,
@@ -716,7 +792,7 @@ const styles = StyleSheet.create({
 
   modalOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.72)",
+    backgroundColor: C.overlay,
   },
 
   bottomSheet: {
@@ -724,25 +800,26 @@ const styles = StyleSheet.create({
     maxWidth: 520,
     maxHeight: "82%",
     alignSelf: "center",
-    backgroundColor: "#0B1929",
-    borderTopLeftRadius: 27,
-    borderTopRightRadius: 27,
+    backgroundColor: C.bg,
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
     borderTopWidth: 1,
-    borderColor: "rgba(244,197,66,0.28)",
+    borderColor: C.border,
     paddingTop: 12,
-    paddingHorizontal: 19,
-    paddingBottom:
-      Platform.OS === "ios" ? 30 : 24,
+    paddingHorizontal: 18,
+    paddingBottom: Platform.OS === "ios" ? 30 : 24,
   },
 
   sheetHandle: {
-    width: 43,
+    width: 42,
     height: 4,
     borderRadius: 5,
     alignSelf: "center",
-    backgroundColor: "#536276",
-    marginBottom: 21,
+    backgroundColor: "#D6DBE3",
+    marginBottom: 20,
   },
+
+  // MODAL HEADER
 
   sheetHeader: {
     flexDirection: "row",
@@ -754,19 +831,19 @@ const styles = StyleSheet.create({
   sheetTitleArea: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 11,
     flex: 1,
   },
 
   sheetIcon: {
-    width: 47,
-    height: 47,
-    borderRadius: 15,
+    width: 45,
+    height: 45,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.cream,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#F0E6CA",
   },
 
   sheetTitleContent: {
@@ -774,7 +851,7 @@ const styles = StyleSheet.create({
   },
 
   sheetTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 18,
     fontWeight: "900",
   },
@@ -788,31 +865,33 @@ const styles = StyleSheet.create({
   closeButton: {
     width: 36,
     height: 36,
-    borderRadius: 12,
+    borderRadius: 11,
     backgroundColor: C.cardLight,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+    borderColor: C.border,
   },
 
-  /* SELECTED LOCATION */
+  // CURRENT LOCATION
 
   currentLocationCard: {
     flexDirection: "row",
     alignItems: "center",
     padding: 13,
-    borderRadius: 16,
-    backgroundColor: "rgba(244,197,66,0.07)",
+    borderRadius: 15,
+    backgroundColor: "#FFFCF4",
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.23)",
-    gap: 11,
-    marginBottom: 22,
+    borderColor: "#EDE0BD",
+    gap: 10,
+    marginBottom: 21,
   },
 
   currentLocationIcon: {
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: "rgba(244,197,66,0.12)",
+    backgroundColor: "#F8F0DC",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -829,7 +908,7 @@ const styles = StyleSheet.create({
   },
 
   currentLocationName: {
-    color: C.white,
+    color: C.navy,
     fontSize: 15,
     fontWeight: "900",
     marginTop: 4,
@@ -846,12 +925,12 @@ const styles = StyleSheet.create({
   },
 
   currentBadgeText: {
-    color: C.bg,
+    color: "#FFFFFF",
     fontSize: 9,
     fontWeight: "900",
   },
 
-  /* CITY LIST */
+  // CITY LIST
 
   listHeading: {
     color: C.muted,
@@ -872,16 +951,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 9,
     marginBottom: 9,
-    borderRadius: 15,
+    borderRadius: 14,
     backgroundColor: C.card,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.035)",
+    borderColor: C.border,
     gap: 11,
   },
 
   cityItemSelected: {
-    backgroundColor: "rgba(244,197,66,0.075)",
-    borderColor: "rgba(244,197,66,0.55)",
+    backgroundColor: "#FFFCF4",
+    borderColor: C.goldLight,
   },
 
   cityPressed: {
@@ -899,7 +978,7 @@ const styles = StyleSheet.create({
   },
 
   cityIconSelected: {
-    backgroundColor: "rgba(244,197,66,0.13)",
+    backgroundColor: "#F8F0DC",
   },
 
   cityDetails: {
@@ -907,7 +986,7 @@ const styles = StyleSheet.create({
   },
 
   cityName: {
-    color: C.white,
+    color: C.navy,
     fontSize: 14,
     fontWeight: "900",
   },
@@ -931,14 +1010,14 @@ const styles = StyleSheet.create({
     transform: [{ rotate: "-90deg" }],
   },
 
-  /* MODAL FOOTER */
+  // MODAL FOOTER
 
   sheetFooter: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
-    paddingTop: 15,
+    paddingTop: 14,
     borderTopWidth: 1,
     borderTopColor: C.border,
     marginTop: 7,
@@ -950,8 +1029,10 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
+  // PRESS FEEDBACK
+
   pressed: {
-    opacity: 0.8,
+    opacity: 0.78,
     transform: [{ scale: 0.97 }],
   },
 });

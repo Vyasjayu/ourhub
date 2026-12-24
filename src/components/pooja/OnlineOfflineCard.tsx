@@ -32,7 +32,7 @@ export default function OnlineOfflineCard({
   const isHindi = language === "hi";
 
   const content = {
-    eyebrow: isHindi ? "पवित्र अनुभव" : "Sacred Experiences",
+    eyebrow: isHindi ? "पवित्र अनुभव" : "SACRED EXPERIENCES",
     titleOnline: isHindi ? "ऑनलाइन" : "Online",
     titleOffline: isHindi ? "ऑफलाइन पूजा" : "Offline Pooja",
 
@@ -67,48 +67,48 @@ export default function OnlineOfflineCard({
   };
 
   const handleNavigate = (path: string) => {
-    // Ensure this route exists in your Expo Router app.
     router.push(path as never);
   };
 
   return (
     <View style={styles.section}>
-      {/* Premium outer panel */}
       <View style={styles.panel}>
+        {/* Subtle temple background */}
         <ImageBackground
           source={{ uri: TEMPLE_IMAGE }}
           resizeMode="cover"
           style={styles.backgroundImage}
           imageStyle={styles.backgroundImageStyle}
         >
-          {/* Cinematic dark overlay */}
+          {/* Soft white overlay */}
           <LinearGradient
             colors={[
-              "rgba(5,11,20,0.94)",
-              "rgba(7,20,36,0.96)",
-              "rgba(7,20,36,0.88)",
+              "rgba(255,255,255,0.96)",
+              "rgba(255,255,255,0.98)",
+              "rgba(255,255,255,0.95)",
             ]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
           />
 
-          {/* Ambient gold glow */}
+          {/* Decorative gold glows */}
           <View
             pointerEvents="none"
             style={styles.topGlow}
           />
+
           <View
             pointerEvents="none"
             style={styles.bottomGlow}
           />
 
-          {/* Fine top gold accent */}
+          {/* Top accent */}
           <LinearGradient
             colors={[
-              "rgba(223,174,69,0)",
-              "rgba(223,174,69,0.8)",
-              "rgba(223,174,69,0)",
+              "transparent",
+              "rgba(223,174,69,0.85)",
+              "transparent",
             ]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
@@ -122,9 +122,10 @@ export default function OnlineOfflineCard({
                 <View style={styles.eyebrow}>
                   <Sparkles
                     size={13}
-                    color="#F3C75F"
+                    color="#B98525"
                     strokeWidth={2}
                   />
+
                   <Text style={styles.eyebrowText}>
                     {content.eyebrow}
                   </Text>
@@ -139,7 +140,7 @@ export default function OnlineOfflineCard({
 
               <View style={styles.headerIcon}>
                 <Sparkles
-                  size={21}
+                  size={22}
                   color={GOLD}
                   strokeWidth={1.8}
                 />
@@ -155,10 +156,11 @@ export default function OnlineOfflineCard({
             <View style={styles.trustRow}>
               <View style={styles.trustBadge}>
                 <ShieldCheck
-                  size={13}
-                  color={GOLD}
+                  size={14}
+                  color="#B98525"
                   strokeWidth={2}
                 />
+
                 <Text style={styles.trustText}>
                   {content.verifiedPandits}
                 </Text>
@@ -166,11 +168,12 @@ export default function OnlineOfflineCard({
 
               <View style={styles.trustBadge}>
                 <Star
-                  size={12}
-                  color={GOLD}
-                  fill={GOLD}
+                  size={13}
+                  color="#B98525"
+                  fill="#EBC46D"
                   strokeWidth={1.8}
                 />
+
                 <Text style={styles.trustText}>
                   {content.trustedService}
                 </Text>
@@ -198,13 +201,14 @@ export default function OnlineOfflineCard({
                   <View style={styles.experienceIcon}>
                     <Video
                       size={25}
-                      color="#F3C75F"
+                      color="#B98525"
                       strokeWidth={1.8}
                     />
                   </View>
 
                   <View style={styles.badge}>
                     <View style={styles.liveDot} />
+
                     <Text style={styles.badgeText}>
                       {content.onlineBadge}
                     </Text>
@@ -219,19 +223,25 @@ export default function OnlineOfflineCard({
                   {content.onlineDescription}
                 </Text>
 
-                <View style={styles.cardButton}>
+                <LinearGradient
+                  colors={["#EBC46D", "#D9A441"]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.cardButton}
+                >
                   <Text
                     style={styles.cardButtonText}
                     numberOfLines={2}
                   >
                     {content.bookOnline}
                   </Text>
+
                   <ArrowRight
-                    size={14}
-                    color="#F3C75F"
+                    size={15}
+                    color="#49320C"
                     strokeWidth={2.3}
                   />
-                </View>
+                </LinearGradient>
               </Pressable>
 
               {/* OFFLINE POOJA */}
@@ -253,17 +263,18 @@ export default function OnlineOfflineCard({
                   <View style={styles.experienceIcon}>
                     <Landmark
                       size={25}
-                      color="#F3C75F"
+                      color="#B98525"
                       strokeWidth={1.8}
                     />
                   </View>
 
                   <View style={styles.badge}>
                     <Sparkles
-                      size={9}
-                      color="#F3C75F"
+                      size={10}
+                      color="#B98525"
                       strokeWidth={2}
                     />
+
                     <Text style={styles.badgeText}>
                       {content.offlineBadge}
                     </Text>
@@ -278,28 +289,36 @@ export default function OnlineOfflineCard({
                   {content.offlineDescription}
                 </Text>
 
-                <View style={styles.cardButton}>
+                <LinearGradient
+                  colors={["#EBC46D", "#D9A441"]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.cardButton}
+                >
                   <Text
                     style={styles.cardButtonText}
                     numberOfLines={2}
                   >
                     {content.bookOffline}
                   </Text>
+
                   <ArrowRight
-                    size={14}
-                    color="#F3C75F"
+                    size={15}
+                    color="#49320C"
                     strokeWidth={2.3}
                   />
-                </View>
+                </LinearGradient>
               </Pressable>
             </View>
 
             {/* BOTTOM SIGNATURE */}
             <View style={styles.bottomNoteRow}>
               <View style={styles.noteLine} />
+
               <Text style={styles.bottomNote}>
                 {content.bottomNote}
               </Text>
+
               <View style={styles.noteLine} />
             </View>
           </View>
@@ -313,19 +332,22 @@ const styles = StyleSheet.create({
   section: {
     width: "100%",
     marginTop: 24,
+    paddingHorizontal: 12,
+    backgroundColor: "#FFFFFF",
   },
 
   panel: {
     overflow: "hidden",
-    borderRadius: 28,
+    borderRadius: 26,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.32)",
-    backgroundColor: "#080D16",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.3,
-    shadowRadius: 22,
-    elevation: 7,
+    borderColor: "#F0E1C3",
+    backgroundColor: "#FFFFFF",
+
+    shadowColor: "#A87928",
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.09,
+    shadowRadius: 16,
+    elevation: 4,
   },
 
   backgroundImage: {
@@ -333,13 +355,13 @@ const styles = StyleSheet.create({
   },
 
   backgroundImageStyle: {
-    opacity: 0.36,
+    opacity: 0.09,
   },
 
   panelContent: {
     padding: 17,
     paddingTop: 21,
-    paddingBottom: 17,
+    paddingBottom: 18,
   },
 
   topGlow: {
@@ -359,7 +381,7 @@ const styles = StyleSheet.create({
     width: 170,
     height: 170,
     borderRadius: 100,
-    backgroundColor: "rgba(223,174,69,0.055)",
+    backgroundColor: "rgba(223,174,69,0.07)",
   },
 
   topAccent: {
@@ -367,7 +389,7 @@ const styles = StyleSheet.create({
     top: 0,
     left: "15%",
     width: "70%",
-    height: 1,
+    height: 2,
   },
 
   headerRow: {
@@ -391,12 +413,12 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.26)",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    borderColor: "#F0E0BD",
+    backgroundColor: "#FFF8E9",
   },
 
   eyebrowText: {
-    color: "#F3C75F",
+    color: "#A87925",
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1,
@@ -404,7 +426,7 @@ const styles = StyleSheet.create({
 
   heading: {
     marginTop: 12,
-    color: "#FFFFFF",
+    color: "#172033",
     fontSize: 21,
     lineHeight: 29,
     fontWeight: "800",
@@ -416,20 +438,20 @@ const styles = StyleSheet.create({
   },
 
   headerIcon: {
-    width: 43,
-    height: 43,
+    width: 45,
+    height: 45,
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
-    backgroundColor: "rgba(0,0,0,0.32)",
+    borderColor: "#F0E1C3",
+    backgroundColor: "#FFF9EC",
   },
 
   description: {
     marginTop: 10,
-    color: "#A8B0BE",
+    color: "#737D8C",
     fontSize: 12,
     lineHeight: 19,
     fontWeight: "500",
@@ -451,14 +473,14 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.10)",
-    backgroundColor: "rgba(0,0,0,0.32)",
+    borderColor: "#F0E5D1",
+    backgroundColor: "#FFFCF6",
   },
 
   trustText: {
-    color: "#D6DCE5",
+    color: "#596477",
     fontSize: 9,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 
   cardsRow: {
@@ -473,10 +495,16 @@ const styles = StyleSheet.create({
     minWidth: 0,
     overflow: "hidden",
     padding: 11,
-    borderRadius: 21,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.27)",
-    backgroundColor: "rgba(8,17,29,0.94)",
+    borderColor: "#EDE1CB",
+    backgroundColor: "#FFFFFF",
+
+    shadowColor: "#9C793E",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 9,
+    elevation: 2,
   },
 
   cardPressed: {
@@ -491,7 +519,7 @@ const styles = StyleSheet.create({
     width: 95,
     height: 95,
     borderRadius: 50,
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "rgba(223,174,69,0.10)",
   },
 
   cardTopRow: {
@@ -508,8 +536,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.30)",
-    backgroundColor: "rgba(223,174,69,0.10)",
+    borderColor: "#F0E0BD",
+    backgroundColor: "#FFF7E6",
   },
 
   badge: {
@@ -522,20 +550,20 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
-    backgroundColor: "rgba(223,174,69,0.08)",
+    borderColor: "#F0E1C3",
+    backgroundColor: "#FFFAEF",
   },
 
   liveDot: {
-    width: 5,
-    height: 5,
+    width: 6,
+    height: 6,
     borderRadius: 3,
-    backgroundColor: "#F3C75F",
+    backgroundColor: "#16A36A",
   },
 
   badgeText: {
     flexShrink: 1,
-    color: "#F3C75F",
+    color: "#A87925",
     fontSize: 7,
     fontWeight: "800",
     letterSpacing: 0.35,
@@ -543,7 +571,7 @@ const styles = StyleSheet.create({
 
   cardTitle: {
     marginTop: 14,
-    color: "#FFFFFF",
+    color: "#202B3D",
     fontSize: 15,
     lineHeight: 21,
     fontWeight: "800",
@@ -552,7 +580,7 @@ const styles = StyleSheet.create({
   cardDescription: {
     minHeight: 76,
     marginTop: 6,
-    color: "#A3ADBC",
+    color: "#737D8C",
     fontSize: 10,
     lineHeight: 16,
     fontWeight: "500",
@@ -569,13 +597,12 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 11,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.30)",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    borderColor: "#D9B66D",
   },
 
   cardButtonText: {
     flex: 1,
-    color: "#F3C75F",
+    color: "#49320C",
     fontSize: 10,
     lineHeight: 14,
     fontWeight: "800",
@@ -592,13 +619,13 @@ const styles = StyleSheet.create({
   noteLine: {
     flex: 1,
     height: 1,
-    backgroundColor: "rgba(255,255,255,0.12)",
+    backgroundColor: "#EDE4D5",
   },
 
   bottomNote: {
-    color: "#858D9B",
+    color: "#A17B3D",
     fontSize: 8,
-    fontWeight: "700",
+    fontWeight: "800",
     letterSpacing: 1,
     textAlign: "center",
   },

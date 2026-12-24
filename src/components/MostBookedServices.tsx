@@ -36,16 +36,20 @@ interface Props {
 }
 
 const C = {
-  gold: "#F4C542",
-  goldLight: "#FFE18A",
-  bg: "#030812",
-  card: "#091624",
-  card2: "#0D1D2D",
-  sheet: "#071321",
+  gold: "#B88722",
+  goldLight: "#D4A63C",
+  goldSoft: "#FBF6E9",
+  bg: "#FFFFFF",
+  card: "#FFFFFF",
+  card2: "#F8FAFC",
+  sheet: "#FFFFFF",
   white: "#FFFFFF",
-  muted: "#94A3B8",
-  green: "#34D399",
-  border: "rgba(255,255,255,0.08)",
+  text: "#172B45",
+  textDark: "#263449",
+  muted: "#8190A3",
+  green: "#15966B",
+  border: "#E7EAF0",
+  cream: "#FBF7EC",
 };
 
 const LOCAL_IMAGES: Record<string, ImageSourcePropType> = {
@@ -237,7 +241,6 @@ const translations = {
     clear: "Clear search",
     close: "Close",
     popularChoice: "POPULAR CHOICE",
-    topRated: "TOP RATED",
     quickBooking: "Quick booking",
     discover: "Find the right professional",
   },
@@ -263,7 +266,6 @@ const translations = {
     clear: "सर्च साफ करें",
     close: "बंद करें",
     popularChoice: "लोकप्रिय पसंद",
-    topRated: "टॉप रेटेड",
     quickBooking: "आसान बुकिंग",
     discover: "सही प्रोफेशनल खोजें",
   },
@@ -305,6 +307,7 @@ function ServiceCard({
   onPress: () => void;
 }) {
   const t = translations[language];
+
   const title =
     language === "hi"
       ? hindiTitles[service.id] || service.title
@@ -335,11 +338,11 @@ function ServiceCard({
 
         <LinearGradient
           colors={[
-            "rgba(0,0,0,0.30)",
-            "rgba(0,0,0,0.02)",
-            "rgba(0,0,0,0.78)",
+            "rgba(10,20,35,0.04)",
+            "rgba(10,20,35,0.00)",
+            "rgba(10,20,35,0.48)",
           ]}
-          locations={[0, 0.42, 1]}
+          locations={[0, 0.48, 1]}
           style={StyleSheet.absoluteFill}
         />
 
@@ -350,13 +353,13 @@ function ServiceCard({
         </View>
 
         <View style={styles.ratingBadge}>
-          <Star size={10} color={C.gold} fill={C.gold} />
+          <Star size={10} color={C.goldLight} fill={C.goldLight} />
           <Text style={styles.ratingText}>{service.rating}</Text>
         </View>
 
         {!compact && index === 0 ? (
           <View style={styles.popularBadge}>
-            <Crown size={9} color={C.bg} fill={C.bg} />
+            <Crown size={9} color={C.text} />
             <Text style={styles.popularBadgeText}>
               {t.popularChoice}
             </Text>
@@ -439,7 +442,6 @@ export default function MostBookedServices({
 
   return (
     <View style={styles.container}>
-      {/* SECTION HEADER */}
       <View style={styles.header}>
         <View style={styles.headingContent}>
           <View style={styles.eyebrowRow}>
@@ -468,21 +470,21 @@ export default function MostBookedServices({
         </TouchableOpacity>
       </View>
 
-      {/* TRUST STRIP */}
       <View style={styles.topTrustStrip}>
         <View style={styles.trustIcon}>
-          <CheckCircle2 size={14} color={C.green} />
+          <CheckCircle2 size={15} color={C.green} />
         </View>
+
         <View style={styles.trustCopy}>
           <Text style={styles.trustTitle}>{t.trusted}</Text>
           <Text style={styles.trustSubtitle}>{t.support}</Text>
         </View>
+
         <View style={styles.trustSparkle}>
           <Sparkles size={17} color={C.gold} />
         </View>
       </View>
 
-      {/* SERVICE GRID */}
       {filteredServices.length > 0 ? (
         <>
           <View style={styles.grid}>
@@ -508,8 +510,9 @@ export default function MostBookedServices({
             accessibilityRole="button"
           >
             <View style={styles.exploreIcon}>
-              <Zap size={15} color={C.gold} />
+              <Zap size={16} color={C.gold} />
             </View>
+
             <View style={styles.exploreCopy}>
               <Text style={styles.exploreButtonText}>
                 {t.explore}
@@ -518,8 +521,9 @@ export default function MostBookedServices({
                 {t.discover}
               </Text>
             </View>
+
             <View style={styles.exploreArrow}>
-              <ArrowRight size={17} color={C.bg} />
+              <ArrowRight size={17} color={C.white} />
             </View>
           </TouchableOpacity>
         </>
@@ -533,7 +537,6 @@ export default function MostBookedServices({
         </View>
       )}
 
-      {/* ALL SERVICES BOTTOM SHEET */}
       <Modal
         visible={isSheetOpen}
         transparent
@@ -570,7 +573,7 @@ export default function MostBookedServices({
                 accessibilityRole="button"
                 accessibilityLabel={t.close}
               >
-                <X size={19} color={C.muted} />
+                <X size={19} color={C.text} />
               </TouchableOpacity>
             </View>
 
@@ -583,7 +586,7 @@ export default function MostBookedServices({
                 value={sheetSearch}
                 onChangeText={setSheetSearch}
                 placeholder={t.search}
-                placeholderTextColor="#64748B"
+                placeholderTextColor={C.muted}
                 style={styles.searchInput}
                 autoCorrect={false}
                 returnKeyType="search"
@@ -639,6 +642,7 @@ export default function MostBookedServices({
                   <View style={styles.emptyIcon}>
                     <Search size={21} color={C.gold} />
                   </View>
+
                   <Text style={styles.emptyTitle}>{t.noServices}</Text>
                   <Text style={styles.emptySubtitle}>{t.tryAgain}</Text>
 
@@ -662,164 +666,196 @@ export default function MostBookedServices({
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 30,
+    marginTop: 25,
     paddingHorizontal: 2,
+    backgroundColor: C.bg,
   },
+
   header: {
     flexDirection: "row",
     alignItems: "flex-end",
     justifyContent: "space-between",
-    marginBottom: 15,
+    marginBottom: 16,
     gap: 8,
   },
+
   headingContent: {
     flex: 1,
   },
+
   eyebrowRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
   },
+
   smallGoldLine: {
     width: 17,
     height: 2,
     borderRadius: 2,
     backgroundColor: C.gold,
   },
+
   eyebrow: {
     color: C.gold,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.1,
   },
+
   heading: {
     marginTop: 8,
-    color: C.white,
+    color: C.text,
     fontSize: 25,
     fontWeight: "900",
     letterSpacing: -0.7,
   },
+
   goldText: {
     color: C.gold,
   },
+
   subtitle: {
     marginTop: 5,
-    color: "#8998AC",
+    color: C.muted,
     fontSize: 11,
     lineHeight: 17,
   },
+
   viewAllButton: {
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    paddingHorizontal: 10,
-    paddingVertical: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 10,
     marginBottom: 2,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.27)",
-    backgroundColor: "rgba(244,197,66,0.07)",
+    borderColor: "#E8D9B6",
+    backgroundColor: C.cream,
   },
+
   viewAllText: {
     color: C.gold,
     fontSize: 10,
     fontWeight: "900",
   },
+
   topTrustStrip: {
-    minHeight: 57,
-    marginBottom: 14,
-    paddingHorizontal: 11,
-    paddingVertical: 9,
+    minHeight: 61,
+    marginBottom: 15,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderRadius: 15,
     flexDirection: "row",
     alignItems: "center",
-    gap: 9,
-    backgroundColor: "#0A1928",
+    gap: 10,
+    backgroundColor: "#F7FBF9",
     borderWidth: 1,
-    borderColor: "rgba(52,211,153,0.13)",
+    borderColor: "#DCEFE6",
   },
+
   trustIcon: {
-    width: 34,
-    height: 34,
+    width: 35,
+    height: 35,
     borderRadius: 11,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(52,211,153,0.09)",
+    backgroundColor: "#E8F6EF",
   },
+
   trustCopy: {
     flex: 1,
   },
+
   trustTitle: {
-    color: C.white,
+    color: C.text,
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 0.4,
   },
+
   trustSubtitle: {
     color: C.muted,
     fontSize: 9,
     marginTop: 3,
   },
+
   trustSparkle: {
-    width: 30,
-    height: 30,
+    width: 31,
+    height: 31,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 10,
-    backgroundColor: "rgba(244,197,66,0.08)",
+    backgroundColor: C.goldSoft,
   },
+
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 11,
+    rowGap: 12,
   },
+
   gridItem: {
     marginBottom: 1,
   },
+
   serviceCard: {
     overflow: "hidden",
     borderRadius: 17,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.09)",
+    borderColor: C.border,
     backgroundColor: C.card,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 7,
+    elevation: 2,
   },
+
   regularCard: {
     minHeight: 204,
   },
+
   compactCard: {
     minHeight: 157,
     borderRadius: 15,
   },
+
   imageWrapper: {
     width: "100%",
     aspectRatio: 1.08,
     overflow: "hidden",
-    backgroundColor: "#06111E",
+    backgroundColor: "#F1F4F8",
   },
+
   serviceImage: {
     width: "100%",
     height: "100%",
   },
+
   numberBadge: {
     position: "absolute",
     top: 8,
     left: 8,
-    minWidth: 24,
-    height: 24,
+    minWidth: 25,
+    height: 25,
     paddingHorizontal: 5,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.17)",
-    backgroundColor: "rgba(3,8,18,0.78)",
+    borderColor: "rgba(255,255,255,0.8)",
+    backgroundColor: "rgba(23,43,69,0.78)",
   },
+
   numberText: {
     color: C.white,
     fontSize: 8,
     fontWeight: "900",
   },
+
   ratingBadge: {
     position: "absolute",
     bottom: 8,
@@ -827,18 +863,20 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    paddingHorizontal: 7,
+    paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.13)",
-    backgroundColor: "rgba(3,8,18,0.82)",
+    borderColor: "rgba(255,255,255,0.8)",
+    backgroundColor: "rgba(23,43,69,0.82)",
   },
+
   ratingText: {
     color: C.white,
     fontSize: 9,
     fontWeight: "900",
   },
+
   popularBadge: {
     position: "absolute",
     top: 8,
@@ -849,102 +887,119 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 5,
     borderRadius: 8,
-    backgroundColor: C.gold,
+    backgroundColor: "#FFF4D6",
+    borderWidth: 1,
+    borderColor: "#E8D4A2",
   },
+
   popularBadgeText: {
-    color: C.bg,
+    color: C.text,
     fontSize: 7,
     fontWeight: "900",
   },
+
   cardContent: {
     paddingHorizontal: 9,
     paddingTop: 9,
-    paddingBottom: 9,
+    paddingBottom: 10,
   },
+
   tagRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     marginBottom: 5,
   },
+
   tagText: {
     flex: 1,
-    color: "rgba(244,197,66,0.9)",
+    color: C.gold,
     fontSize: 7,
     fontWeight: "900",
     letterSpacing: 0.4,
   },
+
   serviceTitle: {
     minHeight: 30,
-    color: C.white,
-    fontSize: 10,
+    color: C.text,
+    fontSize: 11,
     fontWeight: "900",
-    lineHeight: 14,
+    lineHeight: 15,
   },
+
   bookButton: {
-    minHeight: 31,
+    minHeight: 32,
     marginTop: 8,
-    paddingHorizontal: 4,
+    paddingHorizontal: 5,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 5,
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.26)",
-    backgroundColor: "rgba(244,197,66,0.075)",
+    borderColor: "#E8D9B6",
+    backgroundColor: C.cream,
   },
+
   bookButtonText: {
     color: C.gold,
     fontSize: 9,
     fontWeight: "900",
   },
+
   bottomGoldLine: {
-    height: 1,
-    backgroundColor: "rgba(244,197,66,0.34)",
+    height: 2,
+    backgroundColor: "#E8D9B6",
   },
+
   exploreButton: {
-    minHeight: 65,
+    minHeight: 67,
     marginTop: 17,
     paddingHorizontal: 12,
-    paddingVertical: 9,
+    paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.23)",
-    backgroundColor: "#0B1928",
+    borderColor: "#E8D9B6",
+    backgroundColor: "#FFFCF5",
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
   },
+
   exploreIcon: {
-    width: 38,
-    height: 38,
+    width: 39,
+    height: 39,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.goldSoft,
   },
+
   exploreCopy: {
     flex: 1,
   },
+
   exploreButtonText: {
-    color: C.white,
+    color: C.text,
     fontSize: 11,
     fontWeight: "900",
   },
+
   exploreSubtext: {
     color: C.muted,
     fontSize: 9,
     marginTop: 4,
   },
+
   exploreArrow: {
-    width: 33,
-    height: 33,
+    width: 34,
+    height: 34,
     borderRadius: 11,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: C.gold,
   },
+
   emptyState: {
     alignItems: "center",
     paddingHorizontal: 20,
@@ -952,8 +1007,9 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     borderWidth: 1,
     borderColor: C.border,
-    backgroundColor: C.card,
+    backgroundColor: C.card2,
   },
+
   emptyIcon: {
     width: 48,
     height: 48,
@@ -961,15 +1017,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.2)",
-    backgroundColor: "rgba(244,197,66,0.07)",
+    borderColor: "#E8D9B6",
+    backgroundColor: C.cream,
   },
+
   emptyTitle: {
     marginTop: 13,
-    color: C.white,
+    color: C.text,
     fontSize: 14,
     fontWeight: "900",
   },
+
   emptySubtitle: {
     marginTop: 5,
     color: C.muted,
@@ -977,15 +1035,18 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 17,
   },
+
   modalRoot: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(2,7,13,0.35)",
+    backgroundColor: "rgba(23,43,69,0.18)",
   },
+
   backdrop: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(2,7,13,0.78)",
+    backgroundColor: "rgba(23,43,69,0.40)",
   },
+
   sheet: {
     width: "100%",
     maxWidth: 430,
@@ -999,17 +1060,19 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: "rgba(244,197,66,0.23)",
+    borderColor: "#E8D9B6",
     backgroundColor: C.sheet,
   },
+
   sheetHandle: {
     width: 43,
     height: 4,
     borderRadius: 4,
     alignSelf: "center",
     marginBottom: 19,
-    backgroundColor: "rgba(244,197,66,0.55)",
+    backgroundColor: "#D4C49E",
   },
+
   sheetHeader: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1017,16 +1080,19 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingBottom: 17,
   },
+
   sheetHeadingContent: {
     flex: 1,
   },
+
   sheetTitle: {
     marginTop: 8,
-    color: C.white,
+    color: C.text,
     fontSize: 23,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
+
   closeButton: {
     width: 40,
     height: 40,
@@ -1035,8 +1101,9 @@ const styles = StyleSheet.create({
     borderRadius: 13,
     borderWidth: 1,
     borderColor: C.border,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: C.card2,
   },
+
   sheetSearch: {
     minHeight: 49,
     flexDirection: "row",
@@ -1044,9 +1111,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.09)",
-    backgroundColor: "#0A1827",
+    borderColor: C.border,
+    backgroundColor: "#F8FAFC",
   },
+
   searchIconBox: {
     width: 32,
     height: 32,
@@ -1054,20 +1122,23 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 8,
     borderRadius: 10,
-    backgroundColor: "rgba(244,197,66,0.08)",
+    backgroundColor: C.cream,
   },
+
   searchInput: {
     flex: 1,
     paddingVertical: 10,
-    color: C.white,
+    color: C.text,
     fontSize: 12,
   },
+
   clearButton: {
     width: 30,
     height: 30,
     alignItems: "center",
     justifyContent: "center",
   },
+
   resultsInfo: {
     flexDirection: "row",
     alignItems: "center",
@@ -1075,38 +1146,47 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 12,
   },
+
   availableText: {
     color: C.muted,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1,
   },
+
   countBadge: {
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.2)",
-    backgroundColor: "rgba(244,197,66,0.06)",
+    borderColor: "#E8D9B6",
+    backgroundColor: C.cream,
   },
+
   countText: {
     color: C.gold,
     fontSize: 9,
     fontWeight: "900",
   },
+
   sheetScroll: {
     flex: 1,
   },
+
   sheetGrid: {
     paddingBottom: 28,
   },
+
   clearSearchButton: {
     marginTop: 15,
     paddingVertical: 9,
     paddingHorizontal: 13,
     borderRadius: 10,
-    backgroundColor: "rgba(244,197,66,0.08)",
+    backgroundColor: C.cream,
+    borderWidth: 1,
+    borderColor: "#E8D9B6",
   },
+
   clearSearchText: {
     color: C.gold,
     fontSize: 11,

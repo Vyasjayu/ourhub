@@ -1,5 +1,9 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useRef,
+  useState,
+} from "react";
 
 import {
   View,
@@ -14,7 +18,11 @@ import {
 } from "react-native";
 
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter, useFocusEffect } from "expo-router";
+
+import {
+  useRouter,
+  useFocusEffect,
+} from "expo-router";
 
 import {
   ShieldCheck,
@@ -23,83 +31,122 @@ import {
   ArrowRight,
 } from "lucide-react-native";
 
-import { useCallback } from "react";
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
 
 type HeroSliderProps = {
   language?: "en" | "hi";
   onOpenPoojaSheet: () => void;
 };
 
-const GOLD = "#DFAE45";
-const GOLD_LIGHT = "#F3C75F";
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
+const GOLD = "#C28B2C";
+const GOLD_LIGHT = "#F2C66D";
+
+const DARK = "#172033";
+const WHITE = "#FFFFFF";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const SLIDE_WIDTH = SCREEN_WIDTH - 32;
 const SLIDE_HEIGHT = 285;
 
+// --------------------------------------------------
+// SLIDES DATA
+// --------------------------------------------------
+
 const slides = [
   {
     image: "https://ourhubservices.com/banners/hero11.png",
+
     en: {
       eyebrow: "AUTHENTIC • TRUSTED • SACRED",
       title: "Divine Blessings\nDelivered to You",
-      subtitle: "Book authentic poojas with verified pandits.",
+      subtitle:
+        "Book authentic poojas with verified pandits.",
       cta: "Book Pooja",
     },
+
     hi: {
       eyebrow: "प्रामाणिक • विश्वसनीय • पवित्र",
       title: "दिव्य आशीर्वाद\nआपके द्वार",
-      subtitle: "प्रमाणित पंडितों के साथ प्रामाणिक पूजा बुक करें।",
+      subtitle:
+        "प्रमाणित पंडितों के साथ प्रामाणिक पूजा बुक करें।",
       cta: "पूजा बुक करें",
     },
+
     action: "pooja",
   },
+
   {
     image: "https://ourhubservices.com/banners/hero22.png",
+
     en: {
       eyebrow: "LIVE TEMPLE EXPERIENCE",
       title: "Online Temple\nExperience",
-      subtitle: "Join live poojas and sacred rituals from home.",
+      subtitle:
+        "Join live poojas and sacred rituals from home.",
       cta: "Explore Pooja",
     },
+
     hi: {
       eyebrow: "लाइव मंदिर अनुभव",
       title: "ऑनलाइन मंदिर\nअनुभव",
-      subtitle: "घर बैठे लाइव पूजा और पवित्र अनुष्ठानों से जुड़ें।",
+      subtitle:
+        "घर बैठे लाइव पूजा और पवित्र अनुष्ठानों से जुड़ें।",
       cta: "पूजा देखें",
     },
+
     action: "pooja",
   },
+
   {
     image: "https://ourhubservices.com/banners/hero33.png",
+
     en: {
       eyebrow: "VERIFIED PANDITS",
       title: "Book Premium\nPandits",
-      subtitle: "Connect with experienced and trusted priests.",
+      subtitle:
+        "Connect with experienced and trusted priests.",
       cta: "Book Pandit",
     },
+
     hi: {
       eyebrow: "प्रमाणित पंडित",
       title: "अनुभवी पंडित\nबुक करें",
-      subtitle: "अनुभवी और विश्वसनीय पंडितों से जुड़ें।",
+      subtitle:
+        "अनुभवी और विश्वसनीय पंडितों से जुड़ें।",
       cta: "पंडित बुक करें",
     },
+
     action: "pandit",
   },
 ];
+
+// --------------------------------------------------
+// HERO SLIDER
+// --------------------------------------------------
 
 export default function HeroSlider({
   language = "en",
   onOpenPoojaSheet,
 }: HeroSliderProps) {
   const router = useRouter();
-  const scrollRef = useRef<ScrollView>(null);
+
+  // ScrollView ref typing workaround
+  const scrollRef = useRef<any>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
 
   const isHindi = language === "hi";
 
-  // Auto-slide only while this screen is focused.
+  // ------------------------------------------------
+  // AUTO SLIDE
+  // ------------------------------------------------
+
   useFocusEffect(
     useCallback(() => {
       const timer = setInterval(() => {
@@ -119,16 +166,25 @@ export default function HeroSlider({
     }, [])
   );
 
+  // ------------------------------------------------
+  // SCROLL HANDLER
+  // ------------------------------------------------
+
   const handleScrollEnd = (
     event: NativeSyntheticEvent<NativeScrollEvent>
   ) => {
     const offsetX = event.nativeEvent.contentOffset.x;
+
     const index = Math.round(offsetX / SLIDE_WIDTH);
 
     if (index >= 0 && index < slides.length) {
       setActiveIndex(index);
     }
   };
+
+  // ------------------------------------------------
+  // NAVIGATION
+  // ------------------------------------------------
 
   const openPandit = () => {
     router.push("/religious/pandit" as any);
@@ -145,6 +201,10 @@ export default function HeroSlider({
     }
   };
 
+  // ------------------------------------------------
+  // PAGINATION
+  // ------------------------------------------------
+
   const goToSlide = (index: number) => {
     setActiveIndex(index);
 
@@ -154,9 +214,20 @@ export default function HeroSlider({
     });
   };
 
+  // ------------------------------------------------
+  // UI
+  // ------------------------------------------------
+
   return (
     <View style={styles.wrapper}>
-      <View pointerEvents="none" style={styles.ambientGlow} />
+      {/* Soft Gold Ambient Glow */}
+
+      <View
+        pointerEvents="none"
+        style={styles.ambientGlow}
+      />
+
+      {/* Hero Carousel */}
 
       <ScrollView
         ref={scrollRef}
@@ -174,42 +245,52 @@ export default function HeroSlider({
           const content = isHindi ? item.hi : item.en;
 
           return (
-            <View key={item.image} style={styles.slideOuter}>
+            <View
+              key={item.image}
+              style={styles.slideOuter}
+            >
               <ImageBackground
                 source={{ uri: item.image }}
                 style={styles.slide}
                 imageStyle={styles.backgroundImage}
                 resizeMode="cover"
               >
-                {/* Left-side contrast gradient */}
+                {/* Light Contrast Gradient - Left */}
+
                 <LinearGradient
                   colors={[
-                    "rgba(2,5,10,0.96)",
-                    "rgba(2,5,10,0.67)",
-                    "rgba(2,5,10,0.10)",
+                    "rgba(0,0,0,0.52)",
+                    "rgba(0,0,0,0.20)",
+                    "rgba(0,0,0,0.00)",
                   ]}
-                  locations={[0, 0.58, 1]}
-                  start={{ x: 0, y: 0.4 }}
-                  end={{ x: 1, y: 0.4 }}
+                  locations={[0, 0.50, 1]}
+                  start={{ x: 0, y: 0.5 }}
+                  end={{ x: 1, y: 0.5 }}
                   style={StyleSheet.absoluteFill}
                 />
 
-                {/* Bottom contrast gradient */}
+                {/* Soft Bottom Gradient */}
+
                 <LinearGradient
                   colors={[
-                    "rgba(2,5,10,0.02)",
-                    "rgba(2,5,10,0.38)",
-                    "rgba(2,5,10,0.97)",
+                    "rgba(0,0,0,0.00)",
+                    "rgba(0,0,0,0.12)",
+                    "rgba(0,0,0,0.78)",
                   ]}
-                  locations={[0, 0.45, 1]}
+                  locations={[0, 0.42, 1]}
                   start={{ x: 0.5, y: 0 }}
                   end={{ x: 0.5, y: 1 }}
                   style={StyleSheet.absoluteFill}
                 />
 
-                {/* Premium eyebrow badge */}
+                {/* Eyebrow Badge */}
+
                 <View style={styles.eyebrowBadge}>
-                  <Sparkles size={12} color={GOLD} strokeWidth={2.2} />
+                  <Sparkles
+                    size={12}
+                    color={GOLD_LIGHT}
+                    strokeWidth={2.2}
+                  />
 
                   <Text
                     numberOfLines={1}
@@ -220,18 +301,25 @@ export default function HeroSlider({
                   </Text>
                 </View>
 
-                {/* Hero content */}
+                {/* Hero Content */}
+
                 <View style={styles.content}>
-                  <Text style={styles.title}>{content.title}</Text>
+                  <Text style={styles.title}>
+                    {content.title}
+                  </Text>
 
                   <Text style={styles.subtitle}>
                     {content.subtitle}
                   </Text>
 
-                  {/* Trust indicators */}
+                  {/* Trust Indicators */}
+
                   <View style={styles.trustRow}>
                     <View style={styles.trustChip}>
-                      <ShieldCheck size={13} color={GOLD} />
+                      <ShieldCheck
+                        size={13}
+                        color={GOLD_LIGHT}
+                      />
 
                       <Text style={styles.trustText}>
                         {isHindi ? "प्रमाणित" : "Verified"}
@@ -239,17 +327,25 @@ export default function HeroSlider({
                     </View>
 
                     <View style={styles.trustChip}>
-                      <BadgeCheck size={13} color={GOLD} />
+                      <BadgeCheck
+                        size={13}
+                        color={GOLD_LIGHT}
+                      />
 
                       <Text style={styles.trustText}>
-                        {isHindi ? "सुरक्षित बुकिंग" : "Secure Booking"}
+                        {isHindi
+                          ? "सुरक्षित बुकिंग"
+                          : "Secure Booking"}
                       </Text>
                     </View>
                   </View>
 
                   {/* CTA */}
+
                   <Pressable
-                    onPress={() => handleSlideAction(item.action)}
+                    onPress={() =>
+                      handleSlideAction(item.action)
+                    }
                     accessibilityRole="button"
                     accessibilityLabel={content.cta}
                     style={({ pressed }) => [
@@ -269,14 +365,15 @@ export default function HeroSlider({
 
                       <ArrowRight
                         size={15}
-                        color="#080B10"
+                        color={DARK}
                         strokeWidth={2.5}
                       />
                     </LinearGradient>
                   </Pressable>
                 </View>
 
-                {/* Slide number */}
+                {/* Slide Number */}
+
                 <View style={styles.slideNumber}>
                   <Text style={styles.slideNumberText}>
                     {String(index + 1).padStart(2, "0")}
@@ -288,19 +385,23 @@ export default function HeroSlider({
         })}
       </ScrollView>
 
-      {/* Slider pagination */}
+      {/* Pagination */}
+
       <View style={styles.pagination}>
         {slides.map((item, index) => (
           <Pressable
             key={item.image}
             accessibilityRole="button"
             accessibilityLabel={`Slide ${index + 1}`}
-            accessibilityState={{ selected: activeIndex === index }}
+            accessibilityState={{
+              selected: activeIndex === index,
+            }}
             onPress={() => goToSlide(index)}
             hitSlop={8}
             style={[
               styles.paginationDot,
-              activeIndex === index && styles.paginationDotActive,
+              activeIndex === index &&
+                styles.paginationDotActive,
             ]}
           />
         ))}
@@ -309,10 +410,15 @@ export default function HeroSlider({
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   wrapper: {
     width: "100%",
     position: "relative",
+    backgroundColor: WHITE,
   },
 
   ambientGlow: {
@@ -322,7 +428,7 @@ const styles = StyleSheet.create({
     width: "60%",
     height: 100,
     borderRadius: 60,
-    backgroundColor: "rgba(223,174,69,0.06)",
+    backgroundColor: "rgba(194,139,44,0.07)",
   },
 
   scrollContent: {
@@ -332,16 +438,26 @@ const styles = StyleSheet.create({
   slideOuter: {
     width: SLIDE_WIDTH,
     height: SLIDE_HEIGHT,
+    paddingVertical: 2,
   },
 
   slide: {
     flex: 1,
     overflow: "hidden",
     justifyContent: "space-between",
-    backgroundColor: "#08111D",
+    backgroundColor: "#F7F1E7",
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.20)",
+    borderColor: "#E5D2AD",
+
+    shadowColor: "#172033",
+    shadowOffset: {
+      width: 0,
+      height: 7,
+    },
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    elevation: 5,
   },
 
   backgroundImage: {
@@ -353,20 +469,24 @@ const styles = StyleSheet.create({
     top: 16,
     left: 15,
     right: 48,
+
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
+
     paddingHorizontal: 11,
     paddingVertical: 8,
+
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.32)",
-    backgroundColor: "rgba(0,0,0,0.52)",
+    borderColor: "rgba(242,198,109,0.48)",
+
+    backgroundColor: "rgba(20,25,34,0.55)",
   },
 
   eyebrowText: {
     flexShrink: 1,
-    color: "#F3D27A",
+    color: "#FFE2A0",
     fontSize: 8,
     fontWeight: "800",
     letterSpacing: 1.1,
@@ -381,23 +501,34 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: "#FFFFFF",
+    color: WHITE,
     fontSize: 28,
-    lineHeight: 31,
+    lineHeight: 32,
     fontWeight: "900",
     letterSpacing: -0.6,
+
     textShadowColor: "rgba(0,0,0,0.65)",
-    textShadowOffset: { width: 0, height: 2 },
+    textShadowOffset: {
+      width: 0,
+      height: 2,
+    },
     textShadowRadius: 5,
   },
 
   subtitle: {
     maxWidth: 260,
     marginTop: 7,
-    color: "#D1D5DB",
+    color: "#FFFFFF",
     fontSize: 11,
     lineHeight: 18,
-    fontWeight: "500",
+    fontWeight: "600",
+
+    textShadowColor: "rgba(0,0,0,0.55)",
+    textShadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    textShadowRadius: 3,
   },
 
   trustRow: {
@@ -413,16 +544,19 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
+
     paddingHorizontal: 9,
     paddingVertical: 6,
+
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(0,0,0,0.42)",
+    borderColor: "rgba(255,255,255,0.30)",
+
+    backgroundColor: "rgba(20,25,34,0.52)",
   },
 
   trustText: {
-    color: "#FFFFFF",
+    color: WHITE,
     fontSize: 8,
     fontWeight: "700",
   },
@@ -431,24 +565,28 @@ const styles = StyleSheet.create({
     marginTop: 13,
     borderRadius: 12,
     overflow: "hidden",
+
     shadowColor: GOLD,
-    shadowOffset: { width: 0, height: 5 },
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
     shadowOpacity: 0.24,
     shadowRadius: 10,
     elevation: 4,
   },
 
   ctaGradient: {
-    minHeight: 39,
+    minHeight: 40,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 9,
-    paddingHorizontal: 15,
+    paddingHorizontal: 16,
   },
 
   ctaText: {
-    color: "#080B10",
+    color: DARK,
     fontSize: 11,
     fontWeight: "900",
   },
@@ -462,19 +600,23 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 14,
     bottom: 18,
+
     minWidth: 29,
     height: 27,
     paddingHorizontal: 7,
+
     alignItems: "center",
     justifyContent: "center",
+
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
-    backgroundColor: "rgba(0,0,0,0.43)",
+    borderColor: "rgba(255,255,255,0.35)",
+
+    backgroundColor: "rgba(20,25,34,0.50)",
   },
 
   slideNumberText: {
-    color: "#E5E7EB",
+    color: "#FFFFFF",
     fontSize: 9,
     fontWeight: "800",
   },
@@ -483,20 +625,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
+    gap: 7,
+
     paddingTop: 12,
-    paddingBottom: 4,
+    paddingBottom: 5,
+
+    backgroundColor: WHITE,
   },
 
   paginationDot: {
-    width: 6,
-    height: 6,
+    width: 7,
+    height: 7,
     borderRadius: 5,
-    backgroundColor: "rgba(255,255,255,0.25)",
+    backgroundColor: "#D9DEE7",
   },
 
   paginationDotActive: {
-    width: 22,
+    width: 23,
     backgroundColor: GOLD,
   },
 });

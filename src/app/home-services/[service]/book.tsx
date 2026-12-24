@@ -46,14 +46,16 @@ import { useLanguage } from "@/context/LanguageContext";
 /* THEME */
 /* -------------------------------------------------------------------------- */
 
-const GOLD = "#E9B934";
-const GOLD_LIGHT = "#FFD86A";
-const BG = "#030812";
-const CARD = "#0A1727";
-const BORDER = "#1B3047";
-const WHITE = "#F7F9FC";
-const MUTED = "#8E9CAF";
-const GREEN = "#35D07F";
+const GOLD = "#D6A52A";
+const GOLD_LIGHT = "#B88916";
+
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const BORDER = "#E6EAF0";
+
+const WHITE = "#172337";
+const MUTED = "#718096";
+const GREEN = "#20B86A";
 const WHATSAPP = "#25D366";
 
 const LOCAL_IMAGES = {
@@ -123,10 +125,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "सत्यापित इलेक्ट्रीशियन",
     icon: <Zap size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "repair", title: "Electrical Repair", titleHi: "इलेक्ट्रिकल रिपेयर", subtitle: "Switch, socket, wiring & more", subtitleHi: "स्विच, सॉकेट, वायरिंग आदि", price: 199 },
-      { id: "installation", title: "Installation", titleHi: "इंस्टॉलेशन", subtitle: "Fan, light, switch & appliances", subtitleHi: "पंखा, लाइट, स्विच और उपकरण", price: 249 },
-      { id: "wiring", title: "Wiring & Rewiring", titleHi: "नई वायरिंग / रिपेयर", subtitle: "New wiring or replacement", subtitleHi: "नई वायरिंग या पुरानी बदलना", price: 499 },
-      { id: "inspection", title: "Electrical Inspection", titleHi: "इलेक्ट्रिकल जांच", subtitle: "Find faults & safety issues", subtitleHi: "खराबी और सुरक्षा की जांच", price: 299 },
+      {
+        id: "repair",
+        title: "Electrical Repair",
+        titleHi: "इलेक्ट्रिकल रिपेयर",
+        subtitle: "Switch, socket, wiring & more",
+        subtitleHi: "स्विच, सॉकेट, वायरिंग आदि",
+        price: 199,
+      },
+      {
+        id: "installation",
+        title: "Installation",
+        titleHi: "इंस्टॉलेशन",
+        subtitle: "Fan, light, switch & appliances",
+        subtitleHi: "पंखा, लाइट, स्विच और उपकरण",
+        price: 249,
+      },
+      {
+        id: "wiring",
+        title: "Wiring & Rewiring",
+        titleHi: "नई वायरिंग / रिपेयर",
+        subtitle: "New wiring or replacement",
+        subtitleHi: "नई वायरिंग या पुरानी बदलना",
+        price: 499,
+      },
+      {
+        id: "inspection",
+        title: "Electrical Inspection",
+        titleHi: "इलेक्ट्रिकल जांच",
+        subtitle: "Find faults & safety issues",
+        subtitleHi: "खराबी और सुरक्षा की जांच",
+        price: 299,
+      },
     ],
     problems: [
       { en: "Fan not working", hi: "पंखा काम नहीं कर रहा" },
@@ -157,10 +187,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "सत्यापित प्लंबर",
     icon: <Droplets size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "repair", title: "Plumbing Repair", titleHi: "प्लंबिंग रिपेयर", subtitle: "Leakage, tap, pipe & more", subtitleHi: "लीकेज, नल, पाइप आदि", price: 199 },
-      { id: "installation", title: "Installation", titleHi: "फिटिंग / इंस्टॉलेशन", subtitle: "Tap, sink, shower & fittings", subtitleHi: "नल, सिंक, शॉवर और फिटिंग", price: 249 },
-      { id: "pipe", title: "Pipe Work", titleHi: "पाइप का काम", subtitle: "Pipe replacement & fitting", subtitleHi: "पाइप बदलना और फिटिंग", price: 399 },
-      { id: "inspection", title: "Leakage Inspection", titleHi: "लीकेज की जांच", subtitle: "Find hidden leakage problems", subtitleHi: "छिपे हुए लीकेज की जांच", price: 199 },
+      {
+        id: "repair",
+        title: "Plumbing Repair",
+        titleHi: "प्लंबिंग रिपेयर",
+        subtitle: "Leakage, tap, pipe & more",
+        subtitleHi: "लीकेज, नल, पाइप आदि",
+        price: 199,
+      },
+      {
+        id: "installation",
+        title: "Installation",
+        titleHi: "फिटिंग / इंस्टॉलेशन",
+        subtitle: "Tap, sink, shower & fittings",
+        subtitleHi: "नल, सिंक, शॉवर और फिटिंग",
+        price: 249,
+      },
+      {
+        id: "pipe",
+        title: "Pipe Work",
+        titleHi: "पाइप का काम",
+        subtitle: "Pipe replacement & fitting",
+        subtitleHi: "पाइप बदलना और फिटिंग",
+        price: 399,
+      },
+      {
+        id: "inspection",
+        title: "Leakage Inspection",
+        titleHi: "लीकेज की जांच",
+        subtitle: "Find hidden leakage problems",
+        subtitleHi: "छिपे हुए लीकेज की जांच",
+        price: 199,
+      },
     ],
     problems: [
       { en: "Tap leakage", hi: "नल से पानी टपकना" },
@@ -191,10 +249,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "एसी विशेषज्ञ",
     icon: <Wind size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "repair", title: "AC Repair", titleHi: "एसी रिपेयर", subtitle: "Cooling, noise & technical issues", subtitleHi: "कूलिंग, आवाज और तकनीकी समस्या", price: 299 },
-      { id: "service", title: "AC Service", titleHi: "एसी सर्विस", subtitle: "Complete AC cleaning & service", subtitleHi: "एसी की पूरी सफाई और सर्विस", price: 399 },
-      { id: "installation", title: "AC Installation", titleHi: "एसी इंस्टॉलेशन", subtitle: "New AC installation", subtitleHi: "नया एसी लगवाएं", price: 799 },
-      { id: "gas", title: "Gas Check", titleHi: "गैस चेक", subtitle: "Gas pressure & leakage check", subtitleHi: "गैस प्रेशर और लीकेज की जांच", price: 299 },
+      {
+        id: "repair",
+        title: "AC Repair",
+        titleHi: "एसी रिपेयर",
+        subtitle: "Cooling, noise & technical issues",
+        subtitleHi: "कूलिंग, आवाज और तकनीकी समस्या",
+        price: 299,
+      },
+      {
+        id: "service",
+        title: "AC Service",
+        titleHi: "एसी सर्विस",
+        subtitle: "Complete AC cleaning & service",
+        subtitleHi: "एसी की पूरी सफाई और सर्विस",
+        price: 399,
+      },
+      {
+        id: "installation",
+        title: "AC Installation",
+        titleHi: "एसी इंस्टॉलेशन",
+        subtitle: "New AC installation",
+        subtitleHi: "नया एसी लगवाएं",
+        price: 799,
+      },
+      {
+        id: "gas",
+        title: "Gas Check",
+        titleHi: "गैस चेक",
+        subtitle: "Gas pressure & leakage check",
+        subtitleHi: "गैस प्रेशर और लीकेज की जांच",
+        price: 299,
+      },
     ],
     problems: [
       { en: "AC not cooling", hi: "एसी ठंडा नहीं कर रहा" },
@@ -225,10 +311,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "क्लीनिंग विशेषज्ञ",
     icon: <Brush size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "home", title: "Home Cleaning", titleHi: "घर की सफाई", subtitle: "Complete home cleaning", subtitleHi: "पूरे घर की सफाई", price: 399 },
-      { id: "deep", title: "Deep Cleaning", titleHi: "डीप क्लीनिंग", subtitle: "Detailed deep cleaning", subtitleHi: "गहराई से सफाई", price: 799 },
-      { id: "kitchen", title: "Kitchen Cleaning", titleHi: "किचन क्लीनिंग", subtitle: "Kitchen deep cleaning", subtitleHi: "रसोई की गहरी सफाई", price: 499 },
-      { id: "bathroom", title: "Bathroom Cleaning", titleHi: "बाथरूम क्लीनिंग", subtitle: "Bathroom deep cleaning", subtitleHi: "बाथरूम की गहरी सफाई", price: 299 },
+      {
+        id: "home",
+        title: "Home Cleaning",
+        titleHi: "घर की सफाई",
+        subtitle: "Complete home cleaning",
+        subtitleHi: "पूरे घर की सफाई",
+        price: 399,
+      },
+      {
+        id: "deep",
+        title: "Deep Cleaning",
+        titleHi: "डीप क्लीनिंग",
+        subtitle: "Detailed deep cleaning",
+        subtitleHi: "गहराई से सफाई",
+        price: 799,
+      },
+      {
+        id: "kitchen",
+        title: "Kitchen Cleaning",
+        titleHi: "किचन क्लीनिंग",
+        subtitle: "Kitchen deep cleaning",
+        subtitleHi: "रसोई की गहरी सफाई",
+        price: 499,
+      },
+      {
+        id: "bathroom",
+        title: "Bathroom Cleaning",
+        titleHi: "बाथरूम क्लीनिंग",
+        subtitle: "Bathroom deep cleaning",
+        subtitleHi: "बाथरूम की गहरी सफाई",
+        price: 299,
+      },
     ],
     problems: [
       { en: "Full home cleaning", hi: "पूरे घर की सफाई" },
@@ -259,10 +373,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "कुशल बढ़ई",
     icon: <Hammer size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "repair", title: "Furniture Repair", titleHi: "फर्नीचर रिपेयर", subtitle: "Repair existing furniture", subtitleHi: "पुराने फर्नीचर की मरम्मत", price: 249 },
-      { id: "installation", title: "Furniture Installation", titleHi: "फर्नीचर इंस्टॉलेशन", subtitle: "Assembly & installation", subtitleHi: "फर्नीचर जोड़ना और लगाना", price: 299 },
-      { id: "door", title: "Door Repair", titleHi: "दरवाजे की मरम्मत", subtitle: "Door lock, hinge & alignment", subtitleHi: "लॉक, कब्जे और फिटिंग", price: 249 },
-      { id: "custom", title: "Custom Work", titleHi: "कस्टम काम", subtitle: "Custom furniture work", subtitleHi: "कस्टम फर्नीचर का काम", price: 499 },
+      {
+        id: "repair",
+        title: "Furniture Repair",
+        titleHi: "फर्नीचर रिपेयर",
+        subtitle: "Repair existing furniture",
+        subtitleHi: "पुराने फर्नीचर की मरम्मत",
+        price: 249,
+      },
+      {
+        id: "installation",
+        title: "Furniture Installation",
+        titleHi: "फर्नीचर इंस्टॉलेशन",
+        subtitle: "Assembly & installation",
+        subtitleHi: "फर्नीचर जोड़ना और लगाना",
+        price: 299,
+      },
+      {
+        id: "door",
+        title: "Door Repair",
+        titleHi: "दरवाजे की मरम्मत",
+        subtitle: "Door lock, hinge & alignment",
+        subtitleHi: "लॉक, कब्जे और फिटिंग",
+        price: 249,
+      },
+      {
+        id: "custom",
+        title: "Custom Work",
+        titleHi: "कस्टम काम",
+        subtitle: "Custom furniture work",
+        subtitleHi: "कस्टम फर्नीचर का काम",
+        price: 499,
+      },
     ],
     problems: [
       { en: "Furniture repair", hi: "फर्नीचर की मरम्मत" },
@@ -293,10 +435,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "पेंटिंग विशेषज्ञ",
     icon: <Paintbrush size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "room", title: "Room Painting", titleHi: "कमरे की पेंटिंग", subtitle: "Single room painting", subtitleHi: "एक कमरे की पेंटिंग", price: 499 },
-      { id: "home", title: "Full Home Painting", titleHi: "पूरे घर की पेंटिंग", subtitle: "Complete home painting", subtitleHi: "पूरे घर की पेंटिंग", price: 1499 },
-      { id: "touchup", title: "Paint Touch-up", titleHi: "पेंट टच-अप", subtitle: "Small repair & touch-up", subtitleHi: "छोटी मरम्मत और टच-अप", price: 299 },
-      { id: "consultation", title: "Painting Consultation", titleHi: "पेंटिंग सलाह", subtitle: "Color & paint consultation", subtitleHi: "रंग और पेंट की सलाह", price: 199 },
+      {
+        id: "room",
+        title: "Room Painting",
+        titleHi: "कमरे की पेंटिंग",
+        subtitle: "Single room painting",
+        subtitleHi: "एक कमरे की पेंटिंग",
+        price: 499,
+      },
+      {
+        id: "home",
+        title: "Full Home Painting",
+        titleHi: "पूरे घर की पेंटिंग",
+        subtitle: "Complete home painting",
+        subtitleHi: "पूरे घर की पेंटिंग",
+        price: 1499,
+      },
+      {
+        id: "touchup",
+        title: "Paint Touch-up",
+        titleHi: "पेंट टच-अप",
+        subtitle: "Small repair & touch-up",
+        subtitleHi: "छोटी मरम्मत और टच-अप",
+        price: 299,
+      },
+      {
+        id: "consultation",
+        title: "Painting Consultation",
+        titleHi: "पेंटिंग सलाह",
+        subtitle: "Color & paint consultation",
+        subtitleHi: "रंग और पेंट की सलाह",
+        price: 199,
+      },
     ],
     problems: [
       { en: "Room painting", hi: "कमरे की पेंटिंग" },
@@ -327,10 +497,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "उपकरण रिपेयर विशेषज्ञ",
     icon: <WashingMachine size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "washing", title: "Washing Machine", titleHi: "वॉशिंग मशीन", subtitle: "Repair & service", subtitleHi: "रिपेयर और सर्विस", price: 249 },
-      { id: "refrigerator", title: "Refrigerator", titleHi: "रेफ्रिजरेटर", subtitle: "Repair & service", subtitleHi: "रिपेयर और सर्विस", price: 299 },
-      { id: "microwave", title: "Microwave", titleHi: "माइक्रोवेव", subtitle: "Repair & service", subtitleHi: "रिपेयर और सर्विस", price: 249 },
-      { id: "other", title: "Other Appliance", titleHi: "अन्य उपकरण", subtitle: "Other home appliances", subtitleHi: "अन्य घरेलू उपकरण", price: 249 },
+      {
+        id: "washing",
+        title: "Washing Machine",
+        titleHi: "वॉशिंग मशीन",
+        subtitle: "Repair & service",
+        subtitleHi: "रिपेयर और सर्विस",
+        price: 249,
+      },
+      {
+        id: "refrigerator",
+        title: "Refrigerator",
+        titleHi: "रेफ्रिजरेटर",
+        subtitle: "Repair & service",
+        subtitleHi: "रिपेयर और सर्विस",
+        price: 299,
+      },
+      {
+        id: "microwave",
+        title: "Microwave",
+        titleHi: "माइक्रोवेव",
+        subtitle: "Repair & service",
+        subtitleHi: "रिपेयर और सर्विस",
+        price: 249,
+      },
+      {
+        id: "other",
+        title: "Other Appliance",
+        titleHi: "अन्य उपकरण",
+        subtitle: "Other home appliances",
+        subtitleHi: "अन्य घरेलू उपकरण",
+        price: 249,
+      },
     ],
     problems: [
       { en: "Washing machine issue", hi: "वॉशिंग मशीन की समस्या" },
@@ -361,10 +559,38 @@ const SERVICE_DATA: Record<string, ServiceConfig> = {
     badgeHi: "सैनिटाइजेशन विशेषज्ञ",
     icon: <Sparkles size={21} color={GOLD_LIGHT} />,
     services: [
-      { id: "home", title: "Home Sanitization", titleHi: "घर का सैनिटाइजेशन", subtitle: "Complete home sanitization", subtitleHi: "पूरे घर का सैनिटाइजेशन", price: 499 },
-      { id: "office", title: "Office Sanitization", titleHi: "ऑफिस सैनिटाइजेशन", subtitle: "Office & workspace", subtitleHi: "ऑफिस और कार्यस्थल", price: 799 },
-      { id: "deep", title: "Deep Sanitization", titleHi: "डीप सैनिटाइजेशन", subtitle: "Detailed sanitization", subtitleHi: "गहराई से सैनिटाइजेशन", price: 999 },
-      { id: "custom", title: "Custom Sanitization", titleHi: "कस्टम सैनिटाइजेशन", subtitle: "Based on your requirement", subtitleHi: "आपकी जरूरत के अनुसार", price: 599 },
+      {
+        id: "home",
+        title: "Home Sanitization",
+        titleHi: "घर का सैनिटाइजेशन",
+        subtitle: "Complete home sanitization",
+        subtitleHi: "पूरे घर का सैनिटाइजेशन",
+        price: 499,
+      },
+      {
+        id: "office",
+        title: "Office Sanitization",
+        titleHi: "ऑफिस सैनिटाइजेशन",
+        subtitle: "Office & workspace",
+        subtitleHi: "ऑफिस और कार्यस्थल",
+        price: 799,
+      },
+      {
+        id: "deep",
+        title: "Deep Sanitization",
+        titleHi: "डीप सैनिटाइजेशन",
+        subtitle: "Detailed sanitization",
+        subtitleHi: "गहराई से सैनिटाइजेशन",
+        price: 999,
+      },
+      {
+        id: "custom",
+        title: "Custom Sanitization",
+        titleHi: "कस्टम सैनिटाइजेशन",
+        subtitle: "Based on your requirement",
+        subtitleHi: "आपकी जरूरत के अनुसार",
+        price: 599,
+      },
     ],
     problems: [
       { en: "Home sanitization", hi: "घर का सैनिटाइजेशन" },
@@ -396,8 +622,22 @@ const DEFAULT_SERVICE: ServiceConfig = {
   badgeHi: "सत्यापित प्रोफेशनल",
   icon: <Wrench size={21} color={GOLD_LIGHT} />,
   services: [
-    { id: "service", title: "Professional Service", titleHi: "प्रोफेशनल सर्विस", subtitle: "Expert service at your doorstep", subtitleHi: "आपके घर पर विशेषज्ञ सेवा", price: 249 },
-    { id: "repair", title: "Repair Service", titleHi: "रिपेयर सर्विस", subtitle: "Quick repair by professionals", subtitleHi: "प्रोफेशनल द्वारा तुरंत रिपेयर", price: 299 },
+    {
+      id: "service",
+      title: "Professional Service",
+      titleHi: "प्रोफेशनल सर्विस",
+      subtitle: "Expert service at your doorstep",
+      subtitleHi: "आपके घर पर विशेषज्ञ सेवा",
+      price: 249,
+    },
+    {
+      id: "repair",
+      title: "Repair Service",
+      titleHi: "रिपेयर सर्विस",
+      subtitle: "Quick repair by professionals",
+      subtitleHi: "प्रोफेशनल द्वारा तुरंत रिपेयर",
+      price: 299,
+    },
   ],
   problems: [
     { en: "Service required", hi: "सर्विस चाहिए" },
@@ -439,9 +679,13 @@ function getNextDates(isHindi: boolean) {
       key: getDateKey(date),
       day:
         index === 0
-          ? isHindi ? "आज" : "Today"
+          ? isHindi
+            ? "आज"
+            : "Today"
           : index === 1
-            ? isHindi ? "कल" : "Tomorrow"
+            ? isHindi
+              ? "कल"
+              : "Tomorrow"
             : date.toLocaleDateString(isHindi ? "hi-IN" : "en-IN", {
                 weekday: "short",
               }),
@@ -476,7 +720,10 @@ export default function DynamicHomeServiceBooking() {
 
   const t = (en: string, hi: string) => (isHindi ? hi : en);
 
-  const params = useLocalSearchParams<{ service?: string | string[] }>();
+  const params = useLocalSearchParams<{
+    service?: string | string[];
+  }>();
+
   const serviceSlug = Array.isArray(params.service)
     ? params.service[0]
     : params.service;
@@ -501,10 +748,16 @@ export default function DynamicHomeServiceBooking() {
   const [selectedService, setSelectedService] = useState(
     service.services[0]?.id ?? ""
   );
+
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
-  const [selectedProblem, setSelectedProblem] = useState<ProblemOption | null>(null);
-  const [selectedDate, setSelectedDate] = useState(getDateKey(new Date()));
+  const [selectedProblem, setSelectedProblem] =
+    useState<ProblemOption | null>(null);
+
+  const [selectedDate, setSelectedDate] = useState(
+    getDateKey(new Date())
+  );
+
   const [selectedTime, setSelectedTime] = useState("");
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
@@ -519,12 +772,19 @@ export default function DynamicHomeServiceBooking() {
     service.services.find((item) => item.id === selectedService) ??
     service.services[0];
 
-  const servicePrice = selectedServiceData?.price ?? service.startingPrice;
+  const servicePrice =
+    selectedServiceData?.price ?? service.startingPrice;
+
   const estimatedTotal = servicePrice + service.visitCharge;
 
-  const selectedDateInfo = dates.find((item) => item.key === selectedDate);
+  const selectedDateInfo = dates.find(
+    (item) => item.key === selectedDate
+  );
 
-  const displayTitle = isHindi ? service.hindiTitle : service.title;
+  const displayTitle = isHindi
+    ? service.hindiTitle
+    : service.title;
+
   const displayServiceName = selectedServiceData
     ? isHindi
       ? selectedServiceData.titleHi
@@ -533,7 +793,7 @@ export default function DynamicHomeServiceBooking() {
 
   /* ------------------------------------------------------------------------ */
   /* WHATSAPP BOOKING */
-/* ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------ */
 
   const handleBooking = async () => {
     const trimmedName = customerName.trim();
@@ -543,7 +803,10 @@ export default function DynamicHomeServiceBooking() {
     if (!trimmedName || trimmedName.length < 2) {
       Alert.alert(
         t("Customer Name Required", "ग्राहक का नाम जरूरी है"),
-        t("Please enter the customer's full name.", "कृपया ग्राहक का पूरा नाम दर्ज करें।")
+        t(
+          "Please enter the customer's full name.",
+          "कृपया ग्राहक का पूरा नाम दर्ज करें।"
+        )
       );
       return;
     }
@@ -551,7 +814,10 @@ export default function DynamicHomeServiceBooking() {
     if (!/^[6-9]\d{9}$/.test(trimmedPhone)) {
       Alert.alert(
         t("Invalid Mobile Number", "गलत मोबाइल नंबर"),
-        t("Please enter a valid 10-digit Indian mobile number.", "कृपया 10 अंकों का सही भारतीय मोबाइल नंबर दर्ज करें।")
+        t(
+          "Please enter a valid 10-digit Indian mobile number.",
+          "कृपया 10 अंकों का सही भारतीय मोबाइल नंबर दर्ज करें।"
+        )
       );
       return;
     }
@@ -559,7 +825,10 @@ export default function DynamicHomeServiceBooking() {
     if (!selectedProblem) {
       Alert.alert(
         t("Select Problem", "समस्या चुनें"),
-        t("Please select your service problem first.", "कृपया पहले अपनी समस्या चुनें।")
+        t(
+          "Please select your service problem first.",
+          "कृपया पहले अपनी समस्या चुनें।"
+        )
       );
       return;
     }
@@ -567,7 +836,10 @@ export default function DynamicHomeServiceBooking() {
     if (!selectedDate) {
       Alert.alert(
         t("Select Date", "तारीख चुनें"),
-        t("Please select your preferred service date.", "कृपया अपनी पसंदीदा सर्विस तारीख चुनें।")
+        t(
+          "Please select your preferred service date.",
+          "कृपया अपनी पसंदीदा सर्विस तारीख चुनें।"
+        )
       );
       return;
     }
@@ -575,7 +847,10 @@ export default function DynamicHomeServiceBooking() {
     if (!selectedTime) {
       Alert.alert(
         t("Select Time", "समय चुनें"),
-        t("Please select your preferred time slot.", "कृपया अपना पसंदीदा समय चुनें।")
+        t(
+          "Please select your preferred time slot.",
+          "कृपया अपना पसंदीदा समय चुनें।"
+        )
       );
       return;
     }
@@ -583,7 +858,10 @@ export default function DynamicHomeServiceBooking() {
     if (trimmedAddress.length < 6) {
       Alert.alert(
         t("Add Complete Address", "पूरा पता दर्ज करें"),
-        t("Please enter your house number, street, area and city.", "कृपया मकान नंबर, गली, क्षेत्र और शहर सहित पूरा पता दर्ज करें।")
+        t(
+          "Please enter your house number, street, area and city.",
+          "कृपया मकान नंबर, गली, क्षेत्र और शहर सहित पूरा पता दर्ज करें।"
+        )
       );
       return;
     }
@@ -591,7 +869,9 @@ export default function DynamicHomeServiceBooking() {
     if (isOpeningWhatsApp) return;
 
     const whatsappNumber = "918878632431";
-    const problemText = isHindi ? selectedProblem.hi : selectedProblem.en;
+    const problemText = isHindi
+      ? selectedProblem.hi
+      : selectedProblem.en;
 
     const message = isHindi
       ? [
@@ -690,7 +970,10 @@ export default function DynamicHomeServiceBooking() {
         "बुकिंग में सहायता चाहिए? WhatsApp पर हमारी सपोर्ट टीम से संपर्क करें।"
       ),
       [
-        { text: t("Cancel", "रद्द करें"), style: "cancel" },
+        {
+          text: t("Cancel", "रद्द करें"),
+          style: "cancel",
+        },
         {
           text: t("Open WhatsApp", "WhatsApp खोलें"),
           onPress: () =>
@@ -705,7 +988,10 @@ export default function DynamicHomeServiceBooking() {
             ).catch(() =>
               Alert.alert(
                 t("Error", "त्रुटि"),
-                t("Unable to open WhatsApp.", "WhatsApp नहीं खुल पाया।")
+                t(
+                  "Unable to open WhatsApp.",
+                  "WhatsApp नहीं खुल पाया।"
+                )
               )
             ),
         },
@@ -715,11 +1001,13 @@ export default function DynamicHomeServiceBooking() {
 
   /* ------------------------------------------------------------------------ */
   /* UI */
-/* ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------ */
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar
+  barStyle="dark-content"
+/>
 
       <KeyboardAvoidingView
         style={styles.flex}
@@ -739,20 +1027,29 @@ export default function DynamicHomeServiceBooking() {
 
           <View style={styles.headerCenter}>
             <Text style={styles.headerTitle} numberOfLines={1}>
-              {t(`Book ${service.title}`, `${service.hindiTitle} बुक करें`)}
+              {t(
+                `Book ${service.title}`,
+                `${service.hindiTitle} बुक करें`
+              )}
             </Text>
 
             <View style={styles.headerOnline}>
               <View style={styles.onlineDot} />
               <Text style={styles.onlineText}>
-                {t("Booking request available", "बुकिंग अनुरोध उपलब्ध है")}
+                {t(
+                  "Booking request available",
+                  "बुकिंग अनुरोध उपलब्ध है"
+                )}
               </Text>
             </View>
           </View>
 
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t("Contact support", "सपोर्ट से संपर्क करें")}
+            accessibilityLabel={t(
+              "Contact support",
+              "सपोर्ट से संपर्क करें"
+            )}
             style={styles.iconButton}
             onPress={openSupport}
           >
@@ -785,7 +1082,10 @@ export default function DynamicHomeServiceBooking() {
             />
 
             <View style={styles.heroBadge}>
-              <View style={styles.heroBadgeIcon}>{service.icon}</View>
+              <View style={styles.heroBadgeIcon}>
+                {service.icon}
+              </View>
+
               <Text style={styles.heroBadgeText}>
                 {isHindi ? service.badgeHi : service.badge}
               </Text>
@@ -801,20 +1101,31 @@ export default function DynamicHomeServiceBooking() {
                   </Text>
 
                   <Text style={styles.heroDescription}>
-                    {isHindi ? service.descriptionHi : service.description}
+                    {isHindi
+                      ? service.descriptionHi
+                      : service.description}
                   </Text>
 
                   <View style={styles.verifiedRow}>
                     <BadgeCheck size={15} color={GOLD_LIGHT} />
                     <Text style={styles.verifiedText}>
-                      {t("Verified professionals", "सत्यापित प्रोफेशनल")}
+                      {t(
+                        "Verified professionals",
+                        "सत्यापित प्रोफेशनल"
+                      )}
                     </Text>
                   </View>
                 </View>
 
                 <View style={styles.ratingBox}>
-                  <Star size={13} color={GOLD_LIGHT} fill={GOLD_LIGHT} />
-                  <Text style={styles.ratingText}>{service.rating}</Text>
+                  <Star
+                    size={13}
+                    color={GOLD_LIGHT}
+                    fill={GOLD_LIGHT}
+                  />
+                  <Text style={styles.ratingText}>
+                    {service.rating}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -826,13 +1137,16 @@ export default function DynamicHomeServiceBooking() {
             <QuickInfo
               icon={<Star size={15} color={GOLD_LIGHT} />}
               value={service.rating}
-              label={t(`${service.reviews} reviews`, `${service.reviews} रिव्यू`)}
+              label={t(
+                `${service.reviews} reviews`,
+                `${service.reviews} रिव्यू`
+              )}
             />
 
             <View style={styles.quickDivider} />
 
             <QuickInfo
-              icon={<Clock3 size={15} color="#67B7FF" />}
+              icon={<Clock3 size={15} color="#2788D8" />}
               value={isHindi ? service.responseHi : service.response}
               label={t("Response time", "जवाब का समय")}
             />
@@ -850,8 +1164,14 @@ export default function DynamicHomeServiceBooking() {
 
           <SectionHeader
             number="01"
-            title={t(`Choose ${service.title} service`, `${service.hindiTitle} सेवा चुनें`)}
-            subtitle={t("Select the service you need", "अपनी जरूरत के अनुसार सेवा चुनें")}
+            title={t(
+              `Choose ${service.title} service`,
+              `${service.hindiTitle} सेवा चुनें`
+            )}
+            subtitle={t(
+              "Select the service you need",
+              "अपनी जरूरत के अनुसार सेवा चुनें"
+            )}
           />
 
           <View style={styles.serviceGrid}>
@@ -862,9 +1182,17 @@ export default function DynamicHomeServiceBooking() {
                 <Pressable
                   key={item.id}
                   onPress={() => setSelectedService(item.id)}
-                  style={[styles.serviceCard, active && styles.serviceCardActive]}
+                  style={[
+                    styles.serviceCard,
+                    active && styles.serviceCardActive,
+                  ]}
                 >
-                  <View style={[styles.serviceIcon, active && styles.serviceIconActive]}>
+                  <View
+                    style={[
+                      styles.serviceIcon,
+                      active && styles.serviceIconActive,
+                    ]}
+                  >
                     {service.icon}
                   </View>
 
@@ -873,8 +1201,13 @@ export default function DynamicHomeServiceBooking() {
                       {isHindi ? item.titleHi : item.title}
                     </Text>
 
-                    <Text style={styles.serviceSubtitle} numberOfLines={2}>
-                      {isHindi ? item.subtitleHi : item.subtitle}
+                    <Text
+                      style={styles.serviceSubtitle}
+                      numberOfLines={2}
+                    >
+                      {isHindi
+                        ? item.subtitleHi
+                        : item.subtitle}
                     </Text>
 
                     <Text style={styles.servicePrice}>
@@ -882,7 +1215,12 @@ export default function DynamicHomeServiceBooking() {
                     </Text>
                   </View>
 
-                  <View style={[styles.radio, active && styles.radioActive]}>
+                  <View
+                    style={[
+                      styles.radio,
+                      active && styles.radioActive,
+                    ]}
+                  >
                     {active && <View style={styles.radioInner} />}
                   </View>
                 </Pressable>
@@ -894,8 +1232,14 @@ export default function DynamicHomeServiceBooking() {
 
           <SectionHeader
             number="02"
-            title={t("What do you need help with?", "आपको किस समस्या में सहायता चाहिए?")}
-            subtitle={t("Choose the closest matching problem", "अपनी समस्या चुनें")}
+            title={t(
+              "What do you need help with?",
+              "आपको किस समस्या में सहायता चाहिए?"
+            )}
+            subtitle={t(
+              "Choose the closest matching problem",
+              "अपनी समस्या चुनें"
+            )}
           />
 
           <View style={styles.problemWrap}>
@@ -906,10 +1250,21 @@ export default function DynamicHomeServiceBooking() {
                 <Pressable
                   key={problem.en}
                   onPress={() => setSelectedProblem(problem)}
-                  style={[styles.problemChip, active && styles.problemChipActive]}
+                  style={[
+                    styles.problemChip,
+                    active && styles.problemChipActive,
+                  ]}
                 >
-                  {active && <Check size={13} color="#090B0F" />}
-                  <Text style={[styles.problemText, active && styles.problemTextActive]}>
+                  {active && (
+                    <Check size={13} color="#392B09" />
+                  )}
+
+                  <Text
+                    style={[
+                      styles.problemText,
+                      active && styles.problemTextActive,
+                    ]}
+                  >
                     {isHindi ? problem.hi : problem.en}
                   </Text>
                 </Pressable>
@@ -922,7 +1277,10 @@ export default function DynamicHomeServiceBooking() {
           <SectionHeader
             number="03"
             title={t("Choose date", "तारीख चुनें")}
-            subtitle={t("Select your preferred service date", "अपनी पसंदीदा सर्विस तारीख चुनें")}
+            subtitle={t(
+              "Select your preferred service date",
+              "अपनी पसंदीदा सर्विस तारीख चुनें"
+            )}
           />
 
           <ScrollView
@@ -937,21 +1295,41 @@ export default function DynamicHomeServiceBooking() {
                 <Pressable
                   key={item.key}
                   onPress={() => setSelectedDate(item.key)}
-                  style={[styles.dateCard, active && styles.dateCardActive]}
+                  style={[
+                    styles.dateCard,
+                    active && styles.dateCardActive,
+                  ]}
                 >
-                  <Text style={[styles.dateDay, active && styles.dateDayActive]}>
+                  <Text
+                    style={[
+                      styles.dateDay,
+                      active && styles.dateDayActive,
+                    ]}
+                  >
                     {item.day}
                   </Text>
-                  <Text style={[styles.dateNumber, active && styles.dateNumberActive]}>
+
+                  <Text
+                    style={[
+                      styles.dateNumber,
+                      active && styles.dateNumberActive,
+                    ]}
+                  >
                     {item.date}
                   </Text>
-                  <Text style={[styles.dateMonth, active && styles.dateMonthActive]}>
+
+                  <Text
+                    style={[
+                      styles.dateMonth,
+                      active && styles.dateMonthActive,
+                    ]}
+                  >
                     {item.month}
                   </Text>
 
                   {active && (
                     <View style={styles.dateCheck}>
-                      <Check size={10} color="#080B10" />
+                      <Check size={10} color="#392B09" />
                     </View>
                   )}
                 </Pressable>
@@ -964,7 +1342,10 @@ export default function DynamicHomeServiceBooking() {
           <SectionHeader
             number="04"
             title={t("Choose time slot", "समय चुनें")}
-            subtitle={t("When should the professional visit?", "प्रोफेशनल किस समय आएं?")}
+            subtitle={t(
+              "When should the professional visit?",
+              "प्रोफेशनल किस समय आएं?"
+            )}
           />
 
           <View style={styles.timeGrid}>
@@ -975,13 +1356,28 @@ export default function DynamicHomeServiceBooking() {
                 <Pressable
                   key={time}
                   onPress={() => setSelectedTime(time)}
-                  style={[styles.timeCard, active && styles.timeCardActive]}
+                  style={[
+                    styles.timeCard,
+                    active && styles.timeCardActive,
+                  ]}
                 >
-                  <Clock3 size={16} color={active ? "#090B0F" : MUTED} />
-                  <Text style={[styles.timeText, active && styles.timeTextActive]}>
+                  <Clock3
+                    size={16}
+                    color={active ? "#392B09" : MUTED}
+                  />
+
+                  <Text
+                    style={[
+                      styles.timeText,
+                      active && styles.timeTextActive,
+                    ]}
+                  >
                     {time}
                   </Text>
-                  {active && <Check size={16} color="#090B0F" />}
+
+                  {active && (
+                    <Check size={16} color="#392B09" />
+                  )}
                 </Pressable>
               );
             })}
@@ -992,7 +1388,10 @@ export default function DynamicHomeServiceBooking() {
           <SectionHeader
             number="05"
             title={t("Your details", "आपकी जानकारी")}
-            subtitle={t("Share your name and mobile number", "अपना नाम और मोबाइल नंबर दर्ज करें")}
+            subtitle={t(
+              "Share your name and mobile number",
+              "अपना नाम और मोबाइल नंबर दर्ज करें"
+            )}
           />
 
           <View style={styles.locationCard}>
@@ -1004,27 +1403,44 @@ export default function DynamicHomeServiceBooking() {
               <TextInput
                 value={customerName}
                 onChangeText={setCustomerName}
-                placeholder={t("Enter customer full name", "ग्राहक का पूरा नाम दर्ज करें")}
-                placeholderTextColor="#657387"
+                placeholder={t(
+                  "Enter customer full name",
+                  "ग्राहक का पूरा नाम दर्ज करें"
+                )}
+                placeholderTextColor="#9AA6B5"
                 autoCapitalize="words"
                 style={styles.customerInput}
               />
 
               <View style={styles.inputDivider} />
 
-              <Text style={[styles.locationLabel, { marginTop: 12 }]}>
-                {t("Customer Mobile Number *", "ग्राहक का मोबाइल नंबर *")}
+              <Text
+                style={[
+                  styles.locationLabel,
+                  { marginTop: 12 },
+                ]}
+              >
+                {t(
+                  "Customer Mobile Number *",
+                  "ग्राहक का मोबाइल नंबर *"
+                )}
               </Text>
 
               <View style={styles.phoneInputRow}>
                 <Text style={styles.countryCode}>+91</Text>
+
                 <TextInput
                   value={customerPhone}
                   onChangeText={(value) =>
-                    setCustomerPhone(value.replace(/\D/g, "").slice(0, 10))
+                    setCustomerPhone(
+                      value.replace(/\D/g, "").slice(0, 10)
+                    )
                   }
-                  placeholder={t("Enter 10-digit mobile number", "10 अंकों का मोबाइल नंबर दर्ज करें")}
-                  placeholderTextColor="#657387"
+                  placeholder={t(
+                    "Enter 10-digit mobile number",
+                    "10 अंकों का मोबाइल नंबर दर्ज करें"
+                  )}
+                  placeholderTextColor="#9AA6B5"
                   keyboardType="phone-pad"
                   maxLength={10}
                   style={styles.phoneInput}
@@ -1045,7 +1461,10 @@ export default function DynamicHomeServiceBooking() {
           <SectionHeader
             number="06"
             title={t("Service location", "सेवा का पता")}
-            subtitle={t("Enter the complete address for your visit", "अपना पूरा पता दर्ज करें")}
+            subtitle={t(
+              "Enter the complete address for your visit",
+              "अपना पूरा पता दर्ज करें"
+            )}
           />
 
           <View style={styles.locationCard}>
@@ -1065,19 +1484,25 @@ export default function DynamicHomeServiceBooking() {
                   "House no., street, area, city",
                   "मकान नंबर, गली, क्षेत्र और शहर"
                 )}
-                placeholderTextColor="#657387"
+                placeholderTextColor="#9AA6B5"
                 multiline
                 textAlignVertical="top"
                 style={styles.addressInput}
               />
 
               <Pressable
-                onPress={() => setAddress("Ujjain, Madhya Pradesh")}
+                onPress={() =>
+                  setAddress("Ujjain, Madhya Pradesh")
+                }
                 style={styles.currentLocationButton}
               >
                 <Navigation size={14} color={GOLD_LIGHT} />
+
                 <Text style={styles.currentLocationText}>
-                  {t("Use Ujjain as address", "उज्जैन को पता चुनें")}
+                  {t(
+                    "Use Ujjain as address",
+                    "उज्जैन को पता चुनें"
+                  )}
                 </Text>
               </Pressable>
             </View>
@@ -1088,7 +1513,10 @@ export default function DynamicHomeServiceBooking() {
           <SectionHeader
             number="07"
             title={t("Additional details", "अतिरिक्त जानकारी")}
-            subtitle={t("Optional — add more information", "वैकल्पिक — अतिरिक्त जानकारी दें")}
+            subtitle={t(
+              "Optional — add more information",
+              "वैकल्पिक — अतिरिक्त जानकारी दें"
+            )}
           />
 
           <View style={styles.notesCard}>
@@ -1099,7 +1527,7 @@ export default function DynamicHomeServiceBooking() {
                 `Describe your ${service.title.toLowerCase()} requirement...`,
                 `${service.hindiTitle} से जुड़ी अपनी जरूरत बताएं...`
               )}
-              placeholderTextColor="#657387"
+              placeholderTextColor="#9AA6B5"
               multiline
               textAlignVertical="top"
               style={styles.notesInput}
@@ -1123,10 +1551,17 @@ export default function DynamicHomeServiceBooking() {
 
               <View style={styles.benefitHeaderText}>
                 <Text style={styles.benefitTitle}>
-                  {t("Why book with OurHub?", "OurHub से बुकिंग क्यों करें?")}
+                  {t(
+                    "Why book with OurHub?",
+                    "OurHub से बुकिंग क्यों करें?"
+                  )}
                 </Text>
+
                 <Text style={styles.benefitSubtitle}>
-                  {t("Reliable service at your doorstep", "आपके घर पर भरोसेमंद सर्विस")}
+                  {t(
+                    "Reliable service at your doorstep",
+                    "आपके घर पर भरोसेमंद सर्विस"
+                  )}
                 </Text>
               </View>
             </View>
@@ -1138,17 +1573,29 @@ export default function DynamicHomeServiceBooking() {
                 `सत्यापित ${service.hindiTitle} प्रोफेशनल`
               )}
             />
+
             <BenefitRow
               icon={<ShieldCheck size={17} color={GOLD_LIGHT} />}
-              text={t("Transparent estimated pricing", "पारदर्शी अनुमानित कीमत")}
+              text={t(
+                "Transparent estimated pricing",
+                "पारदर्शी अनुमानित कीमत"
+              )}
             />
+
             <BenefitRow
-              icon={<Clock3 size={17} color="#67B7FF" />}
-              text={t("Convenient appointment time slots", "सुविधाजनक अपॉइंटमेंट समय")}
+              icon={<Clock3 size={17} color="#2788D8" />}
+              text={t(
+                "Convenient appointment time slots",
+                "सुविधाजनक अपॉइंटमेंट समय"
+              )}
             />
+
             <BenefitRow
-              icon={<CheckCircle2 size={17} color="#B18CFF" />}
-              text={t("Booking support through WhatsApp", "WhatsApp के जरिए बुकिंग सहायता")}
+              icon={<CheckCircle2 size={17} color="#8B65D6" />}
+              text={t(
+                "Booking support through WhatsApp",
+                "WhatsApp के जरिए बुकिंग सहायता"
+              )}
             />
           </View>
 
@@ -1160,6 +1607,7 @@ export default function DynamicHomeServiceBooking() {
                 <Text style={styles.summaryTitle}>
                   {t("Booking summary", "बुकिंग का विवरण")}
                 </Text>
+
                 <Text style={styles.summarySubtitle}>
                   {t(
                     "Final charges may vary after inspection",
@@ -1168,12 +1616,17 @@ export default function DynamicHomeServiceBooking() {
                 </Text>
               </View>
 
-              <View style={styles.summaryIcon}>{service.icon}</View>
+              <View style={styles.summaryIcon}>
+                {service.icon}
+              </View>
             </View>
 
             <View style={styles.summaryDivider} />
 
-            <SummaryRow label={displayServiceName} value={`₹${servicePrice}`} />
+            <SummaryRow
+              label={displayServiceName}
+              value={`₹${servicePrice}`}
+            />
 
             {service.visitCharge > 0 && (
               <SummaryRow
@@ -1187,18 +1640,28 @@ export default function DynamicHomeServiceBooking() {
             <View style={styles.totalRow}>
               <View style={styles.totalTextContainer}>
                 <Text style={styles.totalLabel}>
-                  {t("Estimated starting total", "अनुमानित शुरुआती कुल राशि")}
+                  {t(
+                    "Estimated starting total",
+                    "अनुमानित शुरुआती कुल राशि"
+                  )}
                 </Text>
+
                 <Text style={styles.totalHint}>
-                  {t("Parts/taxes may vary", "पार्ट्स / टैक्स अलग हो सकते हैं")}
+                  {t(
+                    "Parts/taxes may vary",
+                    "पार्ट्स / टैक्स अलग हो सकते हैं"
+                  )}
                 </Text>
               </View>
 
-              <Text style={styles.totalPrice}>₹{estimatedTotal}</Text>
+              <Text style={styles.totalPrice}>
+                ₹{estimatedTotal}
+              </Text>
             </View>
 
             <View style={styles.whatsappNote}>
               <MessageCircle size={15} color={WHATSAPP} />
+
               <Text style={styles.whatsappNoteText}>
                 {t(
                   "Your selected details will be pre-filled in WhatsApp.",
@@ -1218,7 +1681,10 @@ export default function DynamicHomeServiceBooking() {
             <Text style={styles.bottomPriceLabel}>
               {t("Estimated from", "अनुमानित कीमत")}
             </Text>
-            <Text style={styles.bottomPriceValue}>₹{estimatedTotal}</Text>
+
+            <Text style={styles.bottomPriceValue}>
+              ₹{estimatedTotal}
+            </Text>
           </View>
 
           <Pressable
@@ -1241,11 +1707,19 @@ export default function DynamicHomeServiceBooking() {
               style={styles.bookButtonGradient}
             >
               <MessageCircle size={19} color="#FFFFFF" />
+
               <Text style={styles.bookButtonText}>
                 {isOpeningWhatsApp
-                  ? t("Opening WhatsApp...", "WhatsApp खुल रहा है...")
-                  : t("Request Booking", "बुकिंग अनुरोध भेजें")}
+                  ? t(
+                      "Opening WhatsApp...",
+                      "WhatsApp खुल रहा है..."
+                    )
+                  : t(
+                      "Request Booking",
+                      "बुकिंग अनुरोध भेजें"
+                    )}
               </Text>
+
               {!isOpeningWhatsApp && (
                 <ArrowRight size={18} color="#FFFFFF" />
               )}
@@ -1273,11 +1747,19 @@ function SectionHeader({
   return (
     <View style={styles.sectionHeader}>
       <View style={styles.sectionNumber}>
-        <Text style={styles.sectionNumberText}>{number}</Text>
+        <Text style={styles.sectionNumberText}>
+          {number}
+        </Text>
       </View>
+
       <View style={styles.sectionHeaderText}>
-        <Text style={styles.sectionTitle}>{title}</Text>
-        <Text style={styles.sectionSubtitle}>{subtitle}</Text>
+        <Text style={styles.sectionTitle}>
+          {title}
+        </Text>
+
+        <Text style={styles.sectionSubtitle}>
+          {subtitle}
+        </Text>
       </View>
     </View>
   );
@@ -1295,8 +1777,14 @@ function QuickInfo({
   return (
     <View style={styles.quickItem}>
       {icon}
-      <Text style={styles.quickValue}>{value}</Text>
-      <Text style={styles.quickLabel}>{label}</Text>
+
+      <Text style={styles.quickValue}>
+        {value}
+      </Text>
+
+      <Text style={styles.quickLabel}>
+        {label}
+      </Text>
     </View>
   );
 }
@@ -1310,9 +1798,15 @@ function BenefitRow({
 }) {
   return (
     <View style={styles.benefitRow}>
-      <View style={styles.benefitIcon}>{icon}</View>
-      <Text style={styles.benefitText}>{text}</Text>
-      <CheckCircle2 size={15} color="#33465B" />
+      <View style={styles.benefitIcon}>
+        {icon}
+      </View>
+
+      <Text style={styles.benefitText}>
+        {text}
+      </Text>
+
+      <CheckCircle2 size={15} color="#CBD5E1" />
     </View>
   );
 }
@@ -1326,8 +1820,13 @@ function SummaryRow({
 }) {
   return (
     <View style={styles.summaryRow}>
-      <Text style={styles.summaryRowLabel}>{label}</Text>
-      <Text style={styles.summaryRowValue}>{value}</Text>
+      <Text style={styles.summaryRowLabel}>
+        {label}
+      </Text>
+
+      <Text style={styles.summaryRowValue}>
+        {value}
+      </Text>
     </View>
   );
 }
@@ -1337,14 +1836,24 @@ function SummaryRow({
 /* -------------------------------------------------------------------------- */
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: BG },
-  flex: { flex: 1 },
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+  },
+
+  flex: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+  },
 
   scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 24,
+    backgroundColor: "#FFFFFF",
   },
+
+  /* HEADER */
 
   header: {
     minHeight: 68,
@@ -1352,58 +1861,67 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: BG,
+    backgroundColor: "#FFFFFF",
     borderBottomWidth: 1,
-    borderBottomColor: "#0E1B2B",
+    borderBottomColor: "#EDF0F4",
   },
+
   iconButton: {
     width: 42,
     height: 42,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#0A1422",
+    backgroundColor: "#F6F8FB",
     borderWidth: 1,
-    borderColor: "#17283B",
+    borderColor: "#E6EAF0",
   },
+
   headerCenter: {
     flex: 1,
     alignItems: "center",
     paddingHorizontal: 8,
   },
+
   headerTitle: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 16,
     fontWeight: "800",
   },
+
   headerOnline: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     marginTop: 4,
   },
+
   onlineDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: GREEN,
+    backgroundColor: "#20B86A",
   },
+
   onlineText: {
-    color: "#8090A4",
+    color: "#718096",
     fontSize: 10,
     fontWeight: "600",
   },
+
+  /* HERO */
 
   heroCard: {
     height: 230,
     borderRadius: 22,
     overflow: "hidden",
     position: "relative",
-    backgroundColor: CARD,
+    backgroundColor: "#E8EDF3",
     borderWidth: 1,
-    borderColor: "#1A2A3E",
+    borderColor: "#E6EAF0",
     marginBottom: 12,
   },
+
   heroImage: {
     position: "absolute",
     top: 0,
@@ -1413,6 +1931,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
+
   heroOverlay: {
     position: "absolute",
     top: 0,
@@ -1420,227 +1939,271 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
   },
+
   heroBadge: {
     position: "absolute",
     left: 13,
     top: 13,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(3,8,18,0.88)",
+    backgroundColor: "rgba(255,255,255,0.94)",
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: "rgba(233,185,52,0.35)",
+    borderColor: "#E9D49B",
   },
+
   heroBadgeIcon: {
     width: 23,
     height: 23,
     borderRadius: 12,
-    backgroundColor: "rgba(233,185,52,0.12)",
+    backgroundColor: "#FFF5D9",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 6,
   },
+
   heroBadgeText: {
-    color: GOLD_LIGHT,
+    color: "#9B7418",
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.6,
   },
+
   heroContent: {
     position: "absolute",
     left: 15,
     right: 15,
     bottom: 14,
   },
+
   heroTitleRow: {
     flexDirection: "row",
     alignItems: "flex-end",
   },
+
   heroTitleContainer: {
     flex: 1,
     paddingRight: 8,
   },
+
   heroTitle: {
-    color: WHITE,
+    color: "#FFFFFF",
     fontSize: 24,
     lineHeight: 30,
     fontWeight: "900",
     letterSpacing: -0.4,
   },
+
   heroDescription: {
-    color: "#C1CBD7",
+    color: "#F0F3F7",
     fontSize: 11,
     marginTop: 4,
   },
+
   verifiedRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     marginTop: 7,
   },
+
   verifiedText: {
-    color: "#D0D8E2",
+    color: "#FFFFFF",
     fontSize: 10.5,
     fontWeight: "600",
   },
+
   ratingBox: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "rgba(3,8,18,0.9)",
+    backgroundColor: "rgba(15,23,42,0.85)",
     borderRadius: 12,
     paddingHorizontal: 9,
     paddingVertical: 7,
     borderWidth: 1,
-    borderColor: "rgba(233,185,52,0.35)",
+    borderColor: "#D6A52A",
   },
+
   ratingText: {
-    color: WHITE,
+    color: "#FFFFFF",
     fontSize: 13,
     fontWeight: "900",
   },
 
+  /* QUICK INFO */
+
   quickInfo: {
     minHeight: 67,
     borderRadius: 17,
-    backgroundColor: "#081321",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#14263A",
+    borderColor: "#E6EAF0",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-around",
     marginBottom: 28,
   },
+
   quickItem: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 8,
   },
+
   quickValue: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 11,
     fontWeight: "900",
     marginTop: 4,
   },
+
   quickLabel: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 8,
     marginTop: 2,
   },
+
   quickDivider: {
     width: 1,
     height: 30,
-    backgroundColor: "#1A2B40",
+    backgroundColor: "#E6EAF0",
   },
+
+  /* SECTION HEADER */
 
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 14,
   },
+
   sectionNumber: {
     width: 32,
     height: 32,
     borderRadius: 11,
-    backgroundColor: "rgba(233,185,52,0.11)",
+    backgroundColor: "#FFF7E2",
     borderWidth: 1,
-    borderColor: "rgba(233,185,52,0.25)",
+    borderColor: "#F0DEAC",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 10,
   },
+
   sectionNumberText: {
-    color: GOLD_LIGHT,
+    color: "#A77A0C",
     fontSize: 10,
     fontWeight: "900",
   },
-  sectionHeaderText: { flex: 1 },
+
+  sectionHeaderText: {
+    flex: 1,
+  },
+
   sectionTitle: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 15,
     fontWeight: "800",
   },
+
   sectionSubtitle: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 10.5,
     marginTop: 3,
     lineHeight: 15,
   },
 
+  /* SERVICE CARDS */
+
   serviceGrid: {
     gap: 10,
     marginBottom: 28,
   },
+
   serviceCard: {
     minHeight: 91,
     borderRadius: 18,
     padding: 12,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: "#E6EAF0",
   },
+
   serviceCardActive: {
-    backgroundColor: "#121D29",
-    borderColor: "rgba(233,185,52,0.75)",
+    backgroundColor: "#FFFAEC",
+    borderColor: "#D6A52A",
   },
+
   serviceIcon: {
     width: 46,
     height: 46,
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#111E2D",
+    backgroundColor: "#F6F8FB",
     borderWidth: 1,
-    borderColor: "#20334A",
+    borderColor: "#E6EAF0",
     marginRight: 11,
   },
+
   serviceIconActive: {
-    backgroundColor: "rgba(233,185,52,0.13)",
-    borderColor: "rgba(233,185,52,0.4)",
+    backgroundColor: "#FFF0C5",
+    borderColor: "#E9D49B",
   },
-  serviceInfo: { flex: 1 },
+
+  serviceInfo: {
+    flex: 1,
+  },
+
   serviceTitle: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 13,
     fontWeight: "800",
   },
+
   serviceSubtitle: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 10,
     lineHeight: 15,
     marginTop: 3,
   },
+
   servicePrice: {
-    color: GOLD_LIGHT,
+    color: "#A77A0C",
     fontSize: 10.5,
     fontWeight: "800",
     marginTop: 4,
   },
+
   radio: {
     width: 21,
     height: 21,
     borderRadius: 11,
     borderWidth: 1.5,
-    borderColor: "#41536A",
+    borderColor: "#C5CED9",
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 8,
   },
+
   radioActive: {
-    borderColor: GOLD,
-    backgroundColor: GOLD,
+    borderColor: "#D6A52A",
+    backgroundColor: "#D6A52A",
   },
+
   radioInner: {
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: "#090B0F",
+    backgroundColor: "#FFFFFF",
   },
+
+  /* PROBLEM */
 
   problemWrap: {
     flexDirection: "row",
@@ -1648,70 +2211,91 @@ const styles = StyleSheet.create({
     gap: 9,
     marginBottom: 28,
   },
+
   problemChip: {
     minHeight: 40,
     paddingHorizontal: 12,
     borderRadius: 13,
     borderWidth: 1,
-    borderColor: BORDER,
-    backgroundColor: CARD,
+    borderColor: "#E2E7EE",
+    backgroundColor: "#FFFFFF",
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
   },
+
   problemChipActive: {
-    backgroundColor: GOLD,
-    borderColor: GOLD,
+    backgroundColor: "#F3C84D",
+    borderColor: "#D6A52A",
   },
+
   problemText: {
-    color: "#AAB5C5",
+    color: "#536174",
     fontSize: 10.5,
     fontWeight: "700",
   },
+
   problemTextActive: {
-    color: "#080B10",
+    color: "#392B09",
     fontWeight: "900",
   },
+
+  /* DATE */
 
   dateScroll: {
     gap: 10,
     paddingBottom: 2,
     marginBottom: 28,
   },
+
   dateCard: {
     width: 68,
     height: 88,
     borderRadius: 17,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: "#E2E7EE",
     position: "relative",
   },
+
   dateCardActive: {
-    backgroundColor: GOLD,
-    borderColor: GOLD,
+    backgroundColor: "#F3C84D",
+    borderColor: "#D6A52A",
   },
+
   dateDay: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 9.5,
     fontWeight: "700",
   },
-  dateDayActive: { color: "#4B3807" },
+
+  dateDayActive: {
+    color: "#59440D",
+  },
+
   dateNumber: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 23,
     fontWeight: "900",
     marginVertical: 2,
   },
-  dateNumberActive: { color: "#080B10" },
+
+  dateNumberActive: {
+    color: "#392B09",
+  },
+
   dateMonth: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 10,
     fontWeight: "700",
   },
-  dateMonthActive: { color: "#4B3807" },
+
+  dateMonthActive: {
+    color: "#59440D",
+  },
+
   dateCheck: {
     position: "absolute",
     right: 6,
@@ -1719,106 +2303,126 @@ const styles = StyleSheet.create({
     width: 15,
     height: 15,
     borderRadius: 8,
-    backgroundColor: "#F4C63C",
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
   },
+
+  /* TIME */
 
   timeGrid: {
     gap: 9,
     marginBottom: 28,
   },
+
   timeCard: {
     minHeight: 49,
     borderRadius: 15,
     paddingHorizontal: 13,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: "#E2E7EE",
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
   },
+
   timeCardActive: {
-    backgroundColor: GOLD,
-    borderColor: GOLD,
+    backgroundColor: "#F3C84D",
+    borderColor: "#D6A52A",
   },
+
   timeText: {
     flex: 1,
-    color: "#B1BDCC",
+    color: "#536174",
     fontSize: 11.5,
     fontWeight: "700",
   },
+
   timeTextActive: {
-    color: "#080B10",
+    color: "#392B09",
     fontWeight: "900",
   },
 
+  /* CUSTOMER AND ADDRESS */
+
   locationCard: {
     borderRadius: 19,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: "#E2E7EE",
     padding: 14,
     flexDirection: "row",
     marginBottom: 28,
   },
+
   locationIcon: {
     width: 42,
     height: 42,
     borderRadius: 13,
-    backgroundColor: "rgba(233,185,52,0.10)",
+    backgroundColor: "#FFF7E2",
     borderWidth: 1,
-    borderColor: "rgba(233,185,52,0.23)",
+    borderColor: "#F0DEAC",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 11,
   },
-  locationContent: { flex: 1 },
+
+  locationContent: {
+    flex: 1,
+  },
+
   locationLabel: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 12,
     fontWeight: "800",
   },
+
   customerInput: {
     minHeight: 46,
-    color: WHITE,
+    color: "#172337",
     fontSize: 14,
     paddingVertical: 10,
   },
+
   inputDivider: {
     height: 1,
-    backgroundColor: BORDER,
+    backgroundColor: "#E6EAF0",
     marginTop: 4,
   },
+
   phoneInputRow: {
     minHeight: 46,
     flexDirection: "row",
     alignItems: "center",
     borderBottomWidth: 1,
-    borderBottomColor: BORDER,
+    borderBottomColor: "#E6EAF0",
   },
+
   countryCode: {
-    color: GOLD_LIGHT,
+    color: "#A77A0C",
     fontSize: 14,
     fontWeight: "800",
     paddingRight: 12,
   },
+
   phoneInput: {
     flex: 1,
     minHeight: 46,
-    color: WHITE,
+    color: "#172337",
     fontSize: 14,
     paddingVertical: 8,
   },
+
   addressInput: {
     minHeight: 64,
-    color: WHITE,
+    color: "#172337",
     fontSize: 12,
     lineHeight: 19,
     paddingVertical: 8,
     paddingHorizontal: 0,
   },
+
   currentLocationButton: {
     alignSelf: "flex-start",
     flexDirection: "row",
@@ -1827,125 +2431,151 @@ const styles = StyleSheet.create({
     marginTop: 3,
     paddingVertical: 5,
   },
+
   currentLocationText: {
-    color: GOLD_LIGHT,
+    color: "#A77A0C",
     fontSize: 10.5,
     fontWeight: "800",
   },
 
+  /* NOTES */
+
   notesCard: {
     borderRadius: 18,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: "#E2E7EE",
     padding: 13,
     marginBottom: 28,
   },
+
   notesInput: {
     minHeight: 100,
-    color: WHITE,
+    color: "#172337",
     fontSize: 12,
     lineHeight: 19,
     padding: 0,
   },
+
   notesHint: {
-    color: "#78879A",
+    color: "#8592A3",
     fontSize: 9.5,
     lineHeight: 14,
     marginTop: 7,
   },
 
+  /* BENEFITS */
+
   benefitsCard: {
     borderRadius: 21,
-    backgroundColor: "#081523",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#18304A",
+    borderColor: "#E2E7EE",
     padding: 15,
     marginBottom: 16,
   },
+
   benefitHeader: {
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 13,
   },
+
   benefitHeaderIcon: {
     width: 39,
     height: 39,
     borderRadius: 12,
-    backgroundColor: "rgba(233,185,52,0.11)",
+    backgroundColor: "#FFF7E2",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 10,
   },
-  benefitHeaderText: { flex: 1 },
+
+  benefitHeaderText: {
+    flex: 1,
+  },
+
   benefitTitle: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 13,
     fontWeight: "800",
   },
+
   benefitSubtitle: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 10,
     marginTop: 3,
   },
+
   benefitRow: {
     minHeight: 40,
     flexDirection: "row",
     alignItems: "center",
     borderTopWidth: 1,
-    borderTopColor: "#122438",
+    borderTopColor: "#EDF0F4",
   },
+
   benefitIcon: {
     width: 28,
     alignItems: "flex-start",
   },
+
   benefitText: {
     flex: 1,
-    color: "#B3BFCE",
+    color: "#536174",
     fontSize: 10.5,
     fontWeight: "600",
   },
 
+  /* PRICE SUMMARY */
+
   summaryCard: {
     borderRadius: 21,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: "#E2E7EE",
     padding: 16,
   },
+
   summaryHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
+
   summaryHeaderText: {
     flex: 1,
     paddingRight: 10,
   },
+
   summaryTitle: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 15,
     fontWeight: "800",
   },
+
   summarySubtitle: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 9.5,
     lineHeight: 14,
     marginTop: 4,
   },
+
   summaryIcon: {
     width: 39,
     height: 39,
     borderRadius: 12,
-    backgroundColor: "rgba(233,185,52,0.10)",
+    backgroundColor: "#FFF7E2",
     alignItems: "center",
     justifyContent: "center",
   },
+
   summaryDivider: {
     height: 1,
-    backgroundColor: "#18293C",
+    backgroundColor: "#E6EAF0",
     marginVertical: 13,
   },
+
   summaryRow: {
     minHeight: 30,
     flexDirection: "row",
@@ -1953,88 +2583,114 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 10,
   },
+
   summaryRowLabel: {
     flex: 1,
-    color: "#9AA7B8",
+    color: "#64748B",
     fontSize: 11,
     fontWeight: "600",
   },
+
   summaryRowValue: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 12,
     fontWeight: "800",
   },
+
   totalRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 10,
   },
-  totalTextContainer: { flex: 1 },
+
+  totalTextContainer: {
+    flex: 1,
+  },
+
   totalLabel: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 12,
     fontWeight: "800",
   },
+
   totalHint: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 9.5,
     marginTop: 4,
   },
+
   totalPrice: {
-    color: GOLD_LIGHT,
+    color: "#A77A0C",
     fontSize: 23,
     fontWeight: "900",
   },
+
   whatsappNote: {
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
     padding: 10,
     borderRadius: 12,
-    backgroundColor: "rgba(37,211,102,0.07)",
+    backgroundColor: "#F0FBF5",
     borderWidth: 1,
-    borderColor: "rgba(37,211,102,0.16)",
+    borderColor: "#D4F3E0",
     marginTop: 14,
   },
+
   whatsappNoteText: {
     flex: 1,
-    color: "#A9C8B5",
+    color: "#43835E",
     fontSize: 10,
     lineHeight: 15,
   },
 
-  bottomSpace: { height: 24 },
+  /* BOTTOM BAR */
+
+  bottomSpace: {
+    height: 24,
+  },
+
   bottomBar: {
     minHeight: 80,
     paddingHorizontal: 15,
     paddingTop: 9,
     paddingBottom: Platform.OS === "ios" ? 10 : 8,
-    backgroundColor: "#07111E",
+    backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
-    borderTopColor: "#1A2A3E",
+    borderTopColor: "#E6EAF0",
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
   },
-  bottomPrice: { flex: 0.72 },
+
+  bottomPrice: {
+    flex: 0.72,
+  },
+
   bottomPriceLabel: {
-    color: MUTED,
+    color: "#718096",
     fontSize: 9,
   },
+
   bottomPriceValue: {
-    color: WHITE,
+    color: "#172337",
     fontSize: 19,
     fontWeight: "900",
     marginTop: 3,
   },
+
   bookButton: {
     flex: 1.5,
     height: 52,
     borderRadius: 16,
     overflow: "hidden",
   },
-  bookButtonLoading: { opacity: 0.75 },
+
+  bookButtonLoading: {
+    opacity: 0.75,
+  },
+
   bookButtonGradient: {
     flex: 1,
     flexDirection: "row",
@@ -2043,6 +2699,7 @@ const styles = StyleSheet.create({
     gap: 7,
     paddingHorizontal: 8,
   },
+
   bookButtonText: {
     color: "#FFFFFF",
     fontSize: 12,

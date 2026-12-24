@@ -1,6 +1,5 @@
 
 import { useMemo, useState, type ReactNode } from "react";
-
 import { router } from "expo-router";
 
 import {
@@ -26,9 +25,8 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
-  Star,
   X,
-  Zap
+  Zap,
 } from "lucide-react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -44,22 +42,36 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import { useLanguage } from "@/context/LanguageContext";
 
 // --------------------------------------------------
-// OURHUB PREMIUM COLORS
+// PREMIUM WHITE + SOFT IVORY + GOLD THEME
 // --------------------------------------------------
 
 const C = {
-  background: "#030B16",
-  navy: "#071321",
-  card: "#0B1B2D",
-  cardLight: "#10243A",
-  gold: "#F4C542",
-  goldLight: "#FFD96A",
+  // Main background: pure white
+  background: "#FFFFFF",
+
+  // Very light section shades
+  backgroundWarm: "#FFFCF6",
+  backgroundCool: "#F8FAFD",
+  backgroundSoft: "#FAFBFD",
+
+  navy: "#172B45",
+  card: "#FFFFFF",
+  cardLight: "#FCFCFD",
+
+  // Gold accents
+  gold: "#B88722",
+  goldLight: "#D4A63C",
+  goldSoft: "#FFF9EC",
+  goldBorder: "#F1E7D2",
+
   white: "#FFFFFF",
-  text: "#E8EEF7",
-  muted: "#91A2B6",
-  border: "rgba(244,197,66,0.24)",
-  overlay: "rgba(0,0,0,0.78)",
-  green: "#35D39A",
+  text: "#263449",
+  muted: "#7B8798",
+
+  border: "#EDF0F4",
+  overlay: "rgba(15,23,42,0.42)",
+
+  green: "#159B70",
 };
 
 // --------------------------------------------------
@@ -81,8 +93,7 @@ const QUICK_CATEGORIES = [
     route: "/pooja",
     Icon: Flower2,
   },
-
-   {
+  {
     id: "web",
     en: "Web Development",
     hi: "वेब डेवलपमेंट",
@@ -91,7 +102,7 @@ const QUICK_CATEGORIES = [
     route: "/web-development-details",
     Icon: Code2,
   },
-    {
+  {
     id: "events",
     en: "Event Management",
     hi: "इवेंट मैनेजमेंट",
@@ -268,7 +279,7 @@ export default function Home() {
           <Icon
             size={25}
             color={C.gold}
-            strokeWidth={2.2}
+            strokeWidth={2.1}
           />
         </View>
 
@@ -292,8 +303,8 @@ export default function Home() {
       edges={["top", "left", "right"]}
     >
       <StatusBar
-        barStyle="light-content"
-        backgroundColor={C.background}
+        barStyle="dark-content"
+        animated={true}
       />
 
       {/* HEADER */}
@@ -309,7 +320,6 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-
         {/* SEARCH BAR */}
 
         <View style={styles.searchSection}>
@@ -325,7 +335,6 @@ export default function Home() {
         {/* QUICK CATEGORY SHORTCUTS */}
 
         <View style={styles.quickSection}>
-
           <View style={styles.quickHeader}>
             <View>
               <Text style={styles.sectionEyebrow}>
@@ -372,7 +381,7 @@ export default function Home() {
                 <Grid2X2
                   size={25}
                   color={C.gold}
-                  strokeWidth={2.2}
+                  strokeWidth={2.1}
                 />
               </View>
 
@@ -392,7 +401,6 @@ export default function Home() {
         {/* TRUST STRIP */}
 
         <View style={styles.trustStrip}>
-
           <TrustItem
             icon={
               <ShieldCheck
@@ -426,7 +434,6 @@ export default function Home() {
             }
             title={t.fast}
           />
-
         </View>
 
         {/* POPULAR SERVICES */}
@@ -437,7 +444,6 @@ export default function Home() {
             language={lang}
             onMoreClick={() => setCategoriesOpen(true)}
           />
-
         </View>
 
         {/* MOST BOOKED SERVICES */}
@@ -452,7 +458,7 @@ export default function Home() {
         {/* WHY CHOOSE US */}
 
         <View style={styles.contentSection}>
-          <WhyChooseUs  />
+          <WhyChooseUs />
         </View>
 
         {/* TESTIMONIALS */}
@@ -478,7 +484,6 @@ export default function Home() {
             color={C.gold}
           />
         </View>
-
       </ScrollView>
 
       {/* ALL CATEGORIES MODAL */}
@@ -491,14 +496,12 @@ export default function Home() {
         onRequestClose={() => setCategoriesOpen(false)}
       >
         <View style={styles.modalRoot}>
-
           <Pressable
             style={styles.modalOverlay}
             onPress={() => setCategoriesOpen(false)}
           />
 
           <View style={styles.categoriesSheet}>
-
             {/* HANDLE */}
 
             <View style={styles.sheetHandle} />
@@ -506,7 +509,6 @@ export default function Home() {
             {/* MODAL HEADER */}
 
             <View style={styles.modalHeader}>
-
               <View style={styles.modalTitleArea}>
                 <Text style={styles.modalEyebrow}>
                   {t.explore}
@@ -525,10 +527,9 @@ export default function Home() {
               >
                 <X
                   size={20}
-                  color={C.white}
+                  color={C.text}
                 />
               </TouchableOpacity>
-
             </View>
 
             {/* CATEGORY GRID */}
@@ -600,16 +601,12 @@ export default function Home() {
               />
 
               <Text style={styles.modalFooterText}>
-                {t.tagline || (isHindi
-                  ? "OurHub के साथ अपनी जरूरत की सेवाएं पाएं"
-                  : "Find the services you need with OurHub")}
+                {t.tagline}
               </Text>
             </View>
-
           </View>
         </View>
       </Modal>
-
     </SafeAreaView>
   );
 }
@@ -644,21 +641,21 @@ function TrustItem({
 // --------------------------------------------------
 
 const styles = StyleSheet.create({
-
   safeArea: {
     flex: 1,
-    backgroundColor: C.background,
+    backgroundColor: "#FFFFFF",
   },
 
   screen: {
     flex: 1,
-    backgroundColor: C.background,
+    backgroundColor: "#FFFFFF",
   },
 
   scrollContent: {
     paddingHorizontal: 13,
-    paddingTop: 10,
+    paddingTop: 12,
     paddingBottom: 35,
+    backgroundColor: "#FFFFFF",
   },
 
   pressed: {
@@ -669,20 +666,28 @@ const styles = StyleSheet.create({
   // SEARCH
 
   searchSection: {
-    marginBottom: 17,
+    marginBottom: 19,
   },
 
   // QUICK CATEGORIES
 
   quickSection: {
-    marginBottom: 17,
+    marginBottom: 19,
+    padding: 13,
+    borderRadius: 19,
+
+    // Very light ivory shade
+    backgroundColor: "#FFFCF6",
+
+    borderWidth: 1,
+    borderColor: "#F2EBDD",
   },
 
   quickHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 11,
+    marginBottom: 13,
     paddingHorizontal: 2,
   },
 
@@ -695,7 +700,7 @@ const styles = StyleSheet.create({
   },
 
   quickHeading: {
-    color: C.white,
+    color: C.navy,
     fontSize: 15,
     fontWeight: "900",
   },
@@ -708,8 +713,8 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: C.border,
-    backgroundColor: C.card,
+    borderColor: "#EFE5D2",
+    backgroundColor: "#FFFFFF",
   },
 
   viewAllSmallText: {
@@ -719,28 +724,37 @@ const styles = StyleSheet.create({
   },
 
   quickList: {
-    gap: 8,
+    gap: 9,
     paddingVertical: 2,
   },
 
   quickCategory: {
-    width: 73,
-    minHeight: 89,
+    width: 76,
+    minHeight: 91,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 5,
     paddingVertical: 10,
     borderRadius: 15,
-    backgroundColor: C.card,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.19)",
+    borderColor: "#F0EBDD",
+
+    shadowColor: "#9B865C",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.035,
+    shadowRadius: 5,
+    elevation: 1,
   },
 
   quickIconBox: {
-    width: 39,
-    height: 39,
-    borderRadius: 12,
-    backgroundColor: "rgba(244,197,66,0.09)",
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+
+    // Soft gold icon background
+    backgroundColor: "#FFF8E9",
+
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 7,
@@ -757,7 +771,7 @@ const styles = StyleSheet.create({
   // HERO
 
   heroSection: {
-    marginBottom: 17,
+    marginBottom: 19,
   },
 
   // TRUST STRIP
@@ -765,13 +779,19 @@ const styles = StyleSheet.create({
   trustStrip: {
     flexDirection: "row",
     alignItems: "center",
-    paddingVertical: 13,
+    paddingVertical: 14,
     paddingHorizontal: 5,
-    marginBottom: 23,
-    borderRadius: 16,
-    backgroundColor: C.card,
+    marginBottom: 24,
+    borderRadius: 17,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.15)",
+    borderColor: "#EDF0F4",
+
+    shadowColor: "#253858",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.045,
+    shadowRadius: 8,
+    elevation: 2,
   },
 
   trustItem: {
@@ -792,13 +812,13 @@ const styles = StyleSheet.create({
   trustDivider: {
     width: 1,
     height: 30,
-    backgroundColor: C.border,
+    backgroundColor: "#EDF0F4",
   },
 
   // POPULAR SERVICES
 
   popularSection: {
-    marginBottom: 24,
+    marginBottom: 25,
   },
 
   sectionHeadingRow: {
@@ -816,7 +836,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 17,
     fontWeight: "900",
   },
@@ -836,7 +856,8 @@ const styles = StyleSheet.create({
   // OTHER CONTENT
 
   contentSection: {
-    marginBottom: 24,
+    marginBottom: 25,
+    padding: 1,
   },
 
   // FOOTER BRAND
@@ -846,9 +867,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 9,
-    paddingVertical: 15,
+    paddingVertical: 17,
+
     borderTopWidth: 1,
-    borderTopColor: C.border,
+    borderTopColor: "#F0F1F4",
+
     marginTop: 5,
   },
 
@@ -879,12 +902,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 17,
     paddingTop: 12,
     paddingBottom: 24,
-    backgroundColor: "#081625",
+
+    backgroundColor: "#FFFFFF",
+
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
+
     borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: C.border,
+    borderColor: "#E9EDF2",
   },
 
   sheetHandle: {
@@ -892,7 +918,7 @@ const styles = StyleSheet.create({
     height: 4,
     borderRadius: 5,
     alignSelf: "center",
-    backgroundColor: "#65758A",
+    backgroundColor: "#DDE2E9",
     marginBottom: 19,
   },
 
@@ -916,7 +942,7 @@ const styles = StyleSheet.create({
   },
 
   modalTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 21,
     fontWeight: "900",
   },
@@ -925,11 +951,11 @@ const styles = StyleSheet.create({
     width: 37,
     height: 37,
     borderRadius: 12,
-    backgroundColor: C.cardLight,
+    backgroundColor: "#F8F9FB",
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#EDF0F4",
   },
 
   // CATEGORY GRID
@@ -943,31 +969,42 @@ const styles = StyleSheet.create({
 
   categoryCard: {
     width: "48.5%",
-    minHeight: 126,
+    minHeight: 130,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 8,
     paddingVertical: 13,
-    marginBottom: 10,
-    borderRadius: 17,
-    backgroundColor: C.card,
+    marginBottom: 11,
+    borderRadius: 18,
+
+    backgroundColor: "#FFFFFF",
+
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.25)",
+    borderColor: "#EDF0F4",
+
     position: "relative",
+
+    shadowColor: "#253858",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.035,
+    shadowRadius: 6,
+    elevation: 1,
   },
 
   categoryIconBox: {
-    width: 43,
-    height: 43,
-    borderRadius: 13,
+    width: 45,
+    height: 45,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(244,197,66,0.09)",
-    marginBottom: 8,
+
+    backgroundColor: "#FFF8E9",
+
+    marginBottom: 9,
   },
 
   categoryName: {
-    color: C.white,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "900",
     textAlign: "center",
@@ -993,12 +1030,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 38,
-    backgroundColor: C.card,
+
+    backgroundColor: "#FFFFFF",
+
     borderRadius: 17,
+    borderWidth: 1,
+    borderColor: "#EDF0F4",
   },
 
   emptyTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 15,
     fontWeight: "900",
     marginTop: 12,
@@ -1018,8 +1059,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 7,
     paddingTop: 13,
+
     borderTopWidth: 1,
-    borderTopColor: C.border,
+    borderTopColor: "#EDF0F4",
   },
 
   modalFooterText: {
@@ -1028,5 +1070,4 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textAlign: "center",
   },
-
 });

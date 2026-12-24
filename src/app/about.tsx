@@ -27,24 +27,41 @@ import {
   Users,
 } from "lucide-react-native";
 
-// IMPORTANT:
-// Apne existing LanguageContext ka import path check karein.
 import { useLanguage } from "../../src/context/LanguageContext";
 
-const GOLD = "#DFAE45";
-const GOLD_LIGHT = "#F2CB70";
-const BG = "#071321";
-const CARD = "#0C1725";
-const BORDER = "#202D3D";
-const MUTED = "#96A3B5";
-const WHITE = "#F8FAFC";
+// --------------------------------------------------
+// PREMIUM WHITE THEME
+// --------------------------------------------------
+
+const GOLD = "#D5A52D";
+const GOLD_LIGHT = "#E8BF5B";
+const GOLD_SOFT = "#FFF7E5";
+
+const BG = "#F6F8FC";
+const CARD = "#FFFFFF";
+const CARD_SOFT = "#F9FAFC";
+
+const NAVY = "#142B45";
+const NAVY_DARK = "#0D2036";
+
+const BORDER = "#E6EBF2";
+const MUTED = "#718096";
+const WHITE = "#FFFFFF";
+
+const GREEN = "#16A36A";
+
+// --------------------------------------------------
+// TRANSLATIONS
+// --------------------------------------------------
 
 const translations = {
   en: {
     brand: "OURHUB",
     tagline: "ALL SERVICES. ONE HUB.",
+
     heroTitle: "Your trusted destination for",
     heroHighlight: "professional services.",
+
     heroDescription:
       "Discover and book everyday services through one convenient platform designed around trust, simplicity and reliability.",
 
@@ -70,6 +87,7 @@ const translations = {
     missionEyebrow: "OUR MISSION",
     missionSmall: "Simple. Convenient. Reliable.",
     missionTitle: "Making service booking simpler.",
+
     missionDescription:
       "We aim to create a trusted marketplace where customers can easily discover, compare and book professional services with greater confidence and convenience.",
 
@@ -112,12 +130,15 @@ const translations = {
     ],
 
     categoryLabel: "Our category",
+
     moreTitle: "More possibilities, one hub",
+
     moreDescription:
       "Our goal is to keep making service discovery simpler as the platform grows.",
 
     benefitsEyebrow: "BUILT AROUND TRUST",
     benefitsTitle: "Why Choose OurHub?",
+
     benefitsSubtitle:
       "Designed with customer confidence in mind.",
 
@@ -145,19 +166,25 @@ const translations = {
     ],
 
     visionEyebrow: "OUR VISION",
+
     visionTitle:
       "Building a trusted service ecosystem for India.",
+
     visionDescription:
       "We envision OurHub becoming a trusted destination where customers can access quality services and professionals can build sustainable businesses through genuine opportunities.",
+
     visionTag: "ONE HUB. ENDLESS POSSIBILITIES.",
 
     commitmentTitle: "Our Commitment",
+
     commitmentDescription:
       "We are committed to building a transparent and reliable platform where customers can make informed booking decisions and service providers can grow through genuine opportunities.",
 
     footerTagline: "ALL SERVICES. ONE HUB.",
+
     footerDescription:
       "Discover services. Connect with professionals. Get things done.",
+
     footerBottom: "Made for everyday convenience.",
   },
 
@@ -167,6 +194,7 @@ const translations = {
 
     heroTitle: "आपकी भरोसेमंद मंज़िल",
     heroHighlight: "हर प्रोफेशनल सेवा के लिए।",
+
     heroDescription:
       "एक ही सुविधाजनक प्लेटफॉर्म पर अपनी रोज़मर्रा की ज़रूरतों के लिए सेवाएँ खोजें और बुक करें। हमारा उद्देश्य है विश्वास, सरलता और बेहतर अनुभव।",
 
@@ -191,12 +219,16 @@ const translations = {
 
     missionEyebrow: "हमारा मिशन",
     missionSmall: "सरल। सुविधाजनक। भरोसेमंद।",
-    missionTitle: "सेवाओं की बुकिंग को आसान बनाना।",
+
+    missionTitle:
+      "सेवाओं की बुकिंग को आसान बनाना।",
+
     missionDescription:
       "हमारा उद्देश्य एक भरोसेमंद प्लेटफॉर्म बनाना है, जहाँ ग्राहक आसानी से प्रोफेशनल सेवाएँ खोज सकें, उनकी तुलना कर सकें और पूरे विश्वास के साथ बुकिंग कर सकें।",
 
     serviceEyebrow: "एक ही प्लेटफॉर्म",
     serviceTitle: "हमारी सेवाएँ",
+
     serviceSubtitle:
       "अनेक ज़रूरतें, एक ही सुविधाजनक प्लेटफॉर्म।",
 
@@ -234,12 +266,15 @@ const translations = {
     ],
 
     categoryLabel: "हमारी सेवा श्रेणी",
+
     moreTitle: "अधिक सुविधाएँ, एक ही प्लेटफॉर्म",
+
     moreDescription:
       "हमारा लक्ष्य है कि प्लेटफॉर्म के विस्तार के साथ आपकी सेवाएँ खोजने का अनुभव और भी आसान बने।",
 
     benefitsEyebrow: "विश्वास हमारी प्राथमिकता",
     benefitsTitle: "OurHub ही क्यों चुनें?",
+
     benefitsSubtitle:
       "आपके भरोसे और सुविधा को ध्यान में रखकर बनाया गया।",
 
@@ -267,22 +302,33 @@ const translations = {
     ],
 
     visionEyebrow: "हमारा विज़न",
+
     visionTitle:
       "भारत के लिए एक भरोसेमंद सेवा इकोसिस्टम बनाना।",
+
     visionDescription:
       "हम OurHub को ऐसा भरोसेमंद प्लेटफॉर्म बनाना चाहते हैं, जहाँ ग्राहकों को बेहतर सेवाएँ मिलें और प्रोफेशनल्स वास्तविक अवसरों के माध्यम से अपना व्यवसाय आगे बढ़ा सकें।",
+
     visionTag: "एक प्लेटफॉर्म। असीमित संभावनाएँ।",
 
     commitmentTitle: "हमारी प्रतिबद्धता",
+
     commitmentDescription:
       "हम एक पारदर्शी और विश्वसनीय प्लेटफॉर्म बनाने के लिए प्रतिबद्ध हैं, जहाँ ग्राहक सोच-समझकर बुकिंग का निर्णय ले सकें और सेवा प्रदाताओं को आगे बढ़ने के वास्तविक अवसर मिल सकें।",
 
     footerTagline: "सभी सेवाएँ। एक ही प्लेटफॉर्म।",
+
     footerDescription:
       "सेवाएँ खोजें। प्रोफेशनल्स से जुड़ें। अपने काम पूरे करें।",
-    footerBottom: "आपकी रोज़मर्रा की सुविधा के लिए बनाया गया।",
+
+    footerBottom:
+      "आपकी रोज़मर्रा की सुविधा के लिए बनाया गया।",
   },
 };
+
+// --------------------------------------------------
+// ICONS
+// --------------------------------------------------
 
 const serviceIcons = [
   Sparkles,
@@ -300,6 +346,10 @@ const benefitIcons = [
   Headphones,
 ];
 
+// --------------------------------------------------
+// SECTION HEADING
+// --------------------------------------------------
+
 function SectionHeading({
   eyebrow,
   title,
@@ -313,17 +363,28 @@ function SectionHeading({
     <View style={styles.sectionHeading}>
       <View style={styles.eyebrowRow}>
         <View style={styles.eyebrowLine} />
-        <Text style={styles.eyebrow}>{eyebrow}</Text>
+
+        <Text style={styles.eyebrow}>
+          {eyebrow}
+        </Text>
       </View>
 
-      <Text style={styles.sectionTitle}>{title}</Text>
+      <Text style={styles.sectionTitle}>
+        {title}
+      </Text>
 
       {subtitle ? (
-        <Text style={styles.sectionSubtitle}>{subtitle}</Text>
+        <Text style={styles.sectionSubtitle}>
+          {subtitle}
+        </Text>
       ) : null}
     </View>
   );
 }
+
+// --------------------------------------------------
+// ICON TILE
+// --------------------------------------------------
 
 function IconTile({
   icon: Icon,
@@ -336,20 +397,24 @@ function IconTile({
 }) {
   return (
     <View style={[styles.iconTile, tileStyle]}>
-      <Icon size={size} color={GOLD} strokeWidth={1.8} />
+      <Icon
+        size={size}
+        color={GOLD}
+        strokeWidth={1.8}
+      />
     </View>
   );
 }
 
+// --------------------------------------------------
+// MAIN SCREEN
+// --------------------------------------------------
+
 export default function AboutScreen() {
   const { width } = useWindowDimensions();
 
-  // Global language context
   const languageContext = useLanguage();
 
-  // Supports both common context formats:
-  // language = "en" / "hi"
-  // language = { language: "en" / "hi" }
   const language =
     (languageContext as any)?.language === "hi" ||
     (languageContext as any)?.lang === "hi"
@@ -372,10 +437,13 @@ export default function AboutScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top"]}>
+    <SafeAreaView
+      style={styles.safeArea}
+      edges={["top"]}
+    >
       <StatusBar
-        barStyle="light-content"
-        backgroundColor={BG}
+        barStyle="dark-content"
+        
       />
 
       <ScrollView
@@ -386,8 +454,9 @@ export default function AboutScreen() {
       >
 
         {/* HERO */}
+
         <LinearGradient
-          colors={["#172335", "#0D1928", "#09121E"]}
+          colors={["#FFFFFF", "#FFFDF8", "#FFF8E9"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.hero}
@@ -398,13 +467,14 @@ export default function AboutScreen() {
             <View style={styles.heroLogo}>
               <Sparkles
                 size={29}
-                color={GOLD_LIGHT}
+                color={GOLD}
                 strokeWidth={1.7}
               />
             </View>
 
             <View style={styles.liveBadge}>
               <View style={styles.liveDot} />
+
               <Text style={styles.liveBadgeText}>
                 {t.brand}
               </Text>
@@ -413,6 +483,7 @@ export default function AboutScreen() {
 
           <View style={styles.pill}>
             <Sparkles size={12} color={GOLD} />
+
             <Text style={styles.pillText}>
               {t.tagline}
             </Text>
@@ -458,6 +529,7 @@ export default function AboutScreen() {
         </LinearGradient>
 
         {/* WHO WE ARE */}
+
         <View style={styles.section}>
           <SectionHeading
             eyebrow={t.whoEyebrow}
@@ -469,24 +541,7 @@ export default function AboutScreen() {
             <View style={styles.introAccent} />
 
             <Text style={styles.bodyText}>
-              {language === "hi" ? (
-                <>
-                  OurHub Services में आपका स्वागत है। यह एक
-                  मल्टी-सर्विस प्लेटफॉर्म है, जिसे प्रोफेशनल
-                  सेवाओं को आसानी से खोजने और बुक करने के लिए
-                  बनाया गया है।
-                </>
-              ) : (
-                <>
-                  Welcome to{" "}
-                  <Text style={styles.bodyStrong}>
-                    OurHub Services
-                  </Text>
-                  , a multi-service platform created to make
-                  professional services easier to discover
-                  and book.
-                </>
-              )}
+              {t.intro1}
             </Text>
 
             <Text style={styles.bodyText}>
@@ -504,9 +559,10 @@ export default function AboutScreen() {
         </View>
 
         {/* MISSION */}
+
         <View style={styles.section}>
           <LinearGradient
-            colors={["#152235", "#0D1827"]}
+            colors={["#FFFFFF", "#FFF9EC"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.featureCard}
@@ -542,6 +598,7 @@ export default function AboutScreen() {
         </View>
 
         {/* SERVICES */}
+
         <View style={styles.section}>
           <SectionHeading
             eyebrow={t.serviceEyebrow}
@@ -614,6 +671,7 @@ export default function AboutScreen() {
         </View>
 
         {/* WHY OURHUB */}
+
         <View style={styles.section}>
           <SectionHeading
             eyebrow={t.benefitsEyebrow}
@@ -660,9 +718,10 @@ export default function AboutScreen() {
         </View>
 
         {/* VISION */}
+
         <View style={styles.section}>
           <LinearGradient
-            colors={["#1A2028", "#111923", "#0A121D"]}
+            colors={["#FFFFFF", "#F8FAFD", "#FFF9ED"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.visionCard}
@@ -698,12 +757,13 @@ export default function AboutScreen() {
         </View>
 
         {/* COMMITMENT */}
+
         <View style={styles.section}>
           <View style={styles.commitmentCard}>
             <View style={styles.commitmentIcon}>
               <CheckCircle2
                 size={24}
-                color="#55D6A0"
+                color={GREEN}
                 strokeWidth={1.8}
               />
             </View>
@@ -721,9 +781,10 @@ export default function AboutScreen() {
         </View>
 
         {/* BRAND FOOTER */}
+
         <View style={styles.brandCard}>
           <LinearGradient
-            colors={["#182335", "#0D1724", "#09121D"]}
+            colors={["#FFFFFF", "#FFFDF7", "#FFF8E9"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.brandGradient}
@@ -731,7 +792,7 @@ export default function AboutScreen() {
             <View style={styles.brandLogo}>
               <Globe2
                 size={29}
-                color={GOLD_LIGHT}
+                color={GOLD}
                 strokeWidth={1.7}
               />
             </View>
@@ -766,6 +827,10 @@ export default function AboutScreen() {
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -783,18 +848,20 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
 
+  // HERO
+
   hero: {
     position: "relative",
     overflow: "hidden",
-    borderRadius: 28,
+    borderRadius: 26,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.25)",
+    borderColor: "#F0E4C5",
     padding: 22,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.25,
-    shadowRadius: 22,
-    elevation: 7,
+    elevation: 3,
+    shadowColor: "#B9A46D",
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.09,
+    shadowRadius: 15,
   },
 
   heroGlow: {
@@ -804,7 +871,8 @@ const styles = StyleSheet.create({
     borderRadius: 90,
     top: -85,
     right: -55,
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "#FFF1C9",
+    opacity: 0.65,
   },
 
   heroTopRow: {
@@ -820,9 +888,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 19,
-    backgroundColor: "rgba(223,174,69,0.11)",
+    backgroundColor: GOLD_SOFT,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.28)",
+    borderColor: "#F0E1B8",
   },
 
   liveBadge: {
@@ -833,21 +901,21 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
-    backgroundColor: "rgba(223,174,69,0.06)",
+    borderColor: "#F0E2C0",
+    backgroundColor: "#FFF9EC",
   },
 
   liveDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: GOLD,
+    backgroundColor: GREEN,
   },
 
   liveBadgeText: {
-    color: GOLD_LIGHT,
+    color: NAVY,
     fontSize: 10,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: 1.1,
   },
 
@@ -858,22 +926,22 @@ const styles = StyleSheet.create({
     gap: 7,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.24)",
-    backgroundColor: "rgba(223,174,69,0.07)",
+    borderColor: "#F0E2C0",
+    backgroundColor: GOLD_SOFT,
     paddingHorizontal: 11,
     paddingVertical: 8,
     marginBottom: 17,
   },
 
   pillText: {
-    color: GOLD_LIGHT,
+    color: "#977018",
     fontSize: 10,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: 0.7,
   },
 
   heroTitle: {
-    color: WHITE,
+    color: NAVY_DARK,
     fontSize: 31,
     fontWeight: "900",
     lineHeight: 42,
@@ -886,7 +954,7 @@ const styles = StyleSheet.create({
   },
 
   goldText: {
-    color: GOLD_LIGHT,
+    color: "#B9871B",
   },
 
   heroDescription: {
@@ -898,7 +966,7 @@ const styles = StyleSheet.create({
 
   heroDivider: {
     height: 1,
-    backgroundColor: "rgba(255,255,255,0.09)",
+    backgroundColor: "#EAE5D9",
     marginTop: 23,
     marginBottom: 19,
   },
@@ -916,7 +984,7 @@ const styles = StyleSheet.create({
   },
 
   statValue: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 19,
     fontWeight: "900",
   },
@@ -931,8 +999,10 @@ const styles = StyleSheet.create({
   statDivider: {
     height: 34,
     width: 1,
-    backgroundColor: "rgba(255,255,255,0.12)",
+    backgroundColor: BORDER,
   },
+
+  // SECTIONS
 
   section: {
     marginTop: 32,
@@ -957,17 +1027,17 @@ const styles = StyleSheet.create({
   },
 
   eyebrow: {
-    color: GOLD,
+    color: "#A77A17",
     fontSize: 10,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: 1.2,
   },
 
   sectionTitle: {
-    color: WHITE,
+    color: NAVY_DARK,
     fontSize: 23,
     lineHeight: 34,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: -0.3,
   },
 
@@ -978,6 +1048,8 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 
+  // INTRO
+
   introCard: {
     position: "relative",
     overflow: "hidden",
@@ -987,6 +1059,11 @@ const styles = StyleSheet.create({
     backgroundColor: CARD,
     padding: 18,
     gap: 14,
+    elevation: 2,
+    shadowColor: NAVY,
+    shadowOpacity: 0.035,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
 
   introAccent: {
@@ -1001,23 +1078,23 @@ const styles = StyleSheet.create({
   },
 
   bodyText: {
-    color: "#A4AFBE",
+    color: "#586B80",
     fontSize: 13,
     lineHeight: 24,
   },
 
   bodyStrong: {
-    color: WHITE,
-    fontWeight: "800",
+    color: NAVY,
+    fontWeight: "900",
   },
 
   highlightBox: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 11,
-    backgroundColor: "rgba(223,174,69,0.07)",
+    backgroundColor: GOLD_SOFT,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.15)",
+    borderColor: "#F0E5C8",
     borderRadius: 15,
     padding: 13,
     marginTop: 2,
@@ -1025,11 +1102,13 @@ const styles = StyleSheet.create({
 
   highlightText: {
     flex: 1,
-    color: "#E8D7AE",
+    color: NAVY,
     fontSize: 12,
     lineHeight: 21,
-    fontWeight: "600",
+    fontWeight: "700",
   },
+
+  // ICONS
 
   iconTile: {
     width: 46,
@@ -1037,17 +1116,24 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    backgroundColor: GOLD_SOFT,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.18)",
+    borderColor: "#F0E5C8",
   },
+
+  // MISSION
 
   featureCard: {
     overflow: "hidden",
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
+    borderColor: "#EFE3C5",
     padding: 20,
+    elevation: 2,
+    shadowColor: "#B9A46D",
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
   },
 
   featureTop: {
@@ -1069,9 +1155,9 @@ const styles = StyleSheet.create({
   },
 
   featureEyebrow: {
-    color: GOLD,
+    color: "#A77A17",
     fontSize: 10,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: 1,
   },
 
@@ -1082,27 +1168,29 @@ const styles = StyleSheet.create({
   },
 
   featureTitle: {
-    color: WHITE,
+    color: NAVY_DARK,
     fontSize: 22,
     lineHeight: 34,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: -0.3,
   },
 
   featureDescription: {
-    color: "#A0ACBB",
+    color: "#63758A",
     fontSize: 12,
     lineHeight: 23,
     marginTop: 12,
   },
 
   featureBottomLine: {
-    height: 2,
+    height: 3,
     width: 44,
     borderRadius: 2,
     backgroundColor: GOLD,
     marginTop: 19,
   },
+
+  // SERVICES
 
   servicesGrid: {
     flexDirection: "row",
@@ -1119,6 +1207,11 @@ const styles = StyleSheet.create({
     backgroundColor: CARD,
     padding: 13,
     justifyContent: "flex-start",
+    elevation: 2,
+    shadowColor: NAVY,
+    shadowOpacity: 0.035,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
   },
 
   serviceCardTop: {
@@ -1135,21 +1228,21 @@ const styles = StyleSheet.create({
   },
 
   serviceNumber: {
-    color: "#58677A",
+    color: "#A2ADBA",
     fontSize: 10,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: 0.7,
   },
 
   serviceTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 13,
     lineHeight: 21,
-    fontWeight: "800",
+    fontWeight: "900",
   },
 
   serviceDescription: {
-    color: "#8997A9",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 19,
     marginTop: 8,
@@ -1163,13 +1256,13 @@ const styles = StyleSheet.create({
     marginTop: 13,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.07)",
+    borderTopColor: BORDER,
   },
 
   serviceExplore: {
-    color: GOLD,
+    color: "#A77A17",
     fontSize: 10,
-    fontWeight: "700",
+    fontWeight: "800",
     flexShrink: 1,
   },
 
@@ -1180,7 +1273,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
     padding: 15,
     borderRadius: 18,
-    backgroundColor: "#0D1927",
+    backgroundColor: CARD,
     borderWidth: 1,
     borderColor: BORDER,
   },
@@ -1191,7 +1284,7 @@ const styles = StyleSheet.create({
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: GOLD_SOFT,
   },
 
   categoriesNoteContent: {
@@ -1199,9 +1292,9 @@ const styles = StyleSheet.create({
   },
 
   categoriesNoteTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 12,
-    fontWeight: "800",
+    fontWeight: "900",
     lineHeight: 20,
   },
 
@@ -1211,6 +1304,8 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     marginTop: 4,
   },
+
+  // BENEFITS
 
   benefitsList: {
     gap: 11,
@@ -1224,7 +1319,12 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: "#0C1725",
+    backgroundColor: CARD,
+    elevation: 1,
+    shadowColor: NAVY,
+    shadowOpacity: 0.025,
+    shadowRadius: 7,
+    shadowOffset: { width: 0, height: 2 },
   },
 
   benefitIconWrap: {
@@ -1235,9 +1335,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 15,
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: GOLD_SOFT,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.12)",
+    borderColor: "#F0E5C8",
   },
 
   benefitNumber: {
@@ -1255,7 +1355,7 @@ const styles = StyleSheet.create({
   },
 
   benefitNumberText: {
-    color: "#11151B",
+    color: WHITE,
     fontSize: 8,
     fontWeight: "900",
   },
@@ -1266,9 +1366,9 @@ const styles = StyleSheet.create({
   },
 
   benefitTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 13,
-    fontWeight: "800",
+    fontWeight: "900",
     lineHeight: 21,
   },
 
@@ -1279,13 +1379,20 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
 
+  // VISION
+
   visionCard: {
     position: "relative",
     overflow: "hidden",
     borderRadius: 25,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
+    borderColor: "#EEE2C5",
     padding: 21,
+    elevation: 2,
+    shadowColor: "#B9A46D",
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
   },
 
   visionGlow: {
@@ -1295,7 +1402,8 @@ const styles = StyleSheet.create({
     width: 155,
     height: 155,
     borderRadius: 78,
-    backgroundColor: "rgba(223,174,69,0.08)",
+    backgroundColor: "#FFF1C9",
+    opacity: 0.65,
   },
 
   visionIcon: {
@@ -1306,7 +1414,7 @@ const styles = StyleSheet.create({
   },
 
   visionTitle: {
-    color: WHITE,
+    color: NAVY_DARK,
     fontSize: 24,
     lineHeight: 36,
     fontWeight: "900",
@@ -1321,20 +1429,22 @@ const styles = StyleSheet.create({
     gap: 7,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
-    backgroundColor: "rgba(223,174,69,0.06)",
+    borderColor: "#F0E2C0",
+    backgroundColor: GOLD_SOFT,
     paddingHorizontal: 11,
     paddingVertical: 9,
     marginTop: 19,
   },
 
   visionPillText: {
-    color: GOLD_LIGHT,
+    color: "#977018",
     fontSize: 9,
-    fontWeight: "800",
+    fontWeight: "900",
     letterSpacing: 0.3,
     flexShrink: 1,
   },
+
+  // COMMITMENT
 
   commitmentCard: {
     flexDirection: "row",
@@ -1342,8 +1452,8 @@ const styles = StyleSheet.create({
     gap: 13,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(85,214,160,0.18)",
-    backgroundColor: "rgba(85,214,160,0.045)",
+    borderColor: "#D8EEE2",
+    backgroundColor: "#F4FBF6",
     padding: 17,
   },
 
@@ -1353,7 +1463,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(85,214,160,0.09)",
+    backgroundColor: "#E5F5EA",
   },
 
   commitmentContent: {
@@ -1361,9 +1471,9 @@ const styles = StyleSheet.create({
   },
 
   commitmentTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "900",
     lineHeight: 24,
   },
 
@@ -1374,12 +1484,19 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 
+  // BRAND FOOTER
+
   brandCard: {
     overflow: "hidden",
     marginTop: 30,
     borderRadius: 26,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.24)",
+    borderColor: "#EEE2C5",
+    elevation: 3,
+    shadowColor: "#B9A46D",
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
   },
 
   brandGradient: {
@@ -1395,12 +1512,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.28)",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    borderColor: "#F0E2C0",
+    backgroundColor: GOLD_SOFT,
   },
 
   brandName: {
-    color: WHITE,
+    color: NAVY_DARK,
     fontSize: 23,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -1408,7 +1525,7 @@ const styles = StyleSheet.create({
   },
 
   brandTagline: {
-    color: GOLD_LIGHT,
+    color: "#A77A17",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 0.8,
@@ -1418,7 +1535,7 @@ const styles = StyleSheet.create({
 
   brandDivider: {
     width: 43,
-    height: 2,
+    height: 3,
     borderRadius: 2,
     backgroundColor: GOLD,
     marginTop: 18,
@@ -1441,9 +1558,9 @@ const styles = StyleSheet.create({
   },
 
   brandBottomText: {
-    color: "#A7B1BF",
+    color: MUTED,
     fontSize: 10,
-    fontWeight: "600",
+    fontWeight: "700",
     textAlign: "center",
   },
 

@@ -43,10 +43,12 @@ type TrendingSectionProps = {
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const CARD_WIDTH = Math.min(SCREEN_WIDTH * 0.64, 245);
 
-const GOLD = "#F3C75F";
-const BG = "#071424";
-const CARD = "#0D1C30";
-const MUTED = "#8C99AC";
+const GOLD = "#DFAE45";
+const GOLD_LIGHT = "#F3C75F";
+const DARK = "#172033";
+const MUTED = "#7B8494";
+const BORDER = "#F0E5D1";
+const SOFT_GOLD = "#FFF9ED";
 
 const ITEMS: PoojaItem[] = [
   {
@@ -143,7 +145,6 @@ export default function TrendingSection({
       return;
     }
 
-    // No incorrect fallback route: let the parent own the booking flow.
     console.warn(
       "TrendingSection: pass onPoojaPress from the parent pooja screen.",
     );
@@ -166,20 +167,19 @@ export default function TrendingSection({
       return;
     }
 
-    // If the parent has not supplied this optional callback,
-    // use the main View All action rather than navigating to a wrong route.
     handleViewAll();
   };
 
   return (
     <View style={styles.section}>
-      {/* Section header */}
+      {/* Section Header */}
       <View style={styles.header}>
         <View style={styles.headingContent}>
           <View style={styles.eyebrowRow}>
             <View style={styles.flameIconBox}>
-              <Flame size={16} color="#FF9A45" fill="#FF9A45" />
+              <Flame size={16} color="#F28A35" fill="#F28A35" />
             </View>
+
             <Text style={styles.eyebrow}>{text.eyebrow}</Text>
           </View>
 
@@ -201,7 +201,7 @@ export default function TrendingSection({
         </Pressable>
       </View>
 
-      {/* Online / at-home options */}
+      {/* Online / At-Home Options */}
       <View style={styles.experienceRow}>
         <Pressable
           accessibilityRole="button"
@@ -212,19 +212,26 @@ export default function TrendingSection({
           ]}
         >
           <LinearGradient
-            colors={["#172B43", "#0C1B2D"]}
+            colors={["#FFFFFF", "#FFF9ED"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.experienceGradient}
           >
-            <View style={styles.experienceIcon}>
-              <Video size={21} color={GOLD} />
+            <View style={styles.experienceTopRow}>
+              <View style={styles.experienceIcon}>
+                <Video size={21} color={GOLD} />
+              </View>
+              <ChevronRight size={17} color={GOLD} />
             </View>
+
             <View style={styles.experienceCopy}>
-              <Text style={styles.experienceTitle}>{text.onlineTitle}</Text>
-              <Text style={styles.experienceDesc}>{text.onlineDesc}</Text>
+              <Text style={styles.experienceTitle}>
+                {text.onlineTitle}
+              </Text>
+              <Text style={styles.experienceDesc}>
+                {text.onlineDesc}
+              </Text>
             </View>
-            <ChevronRight size={17} color={GOLD} />
           </LinearGradient>
         </Pressable>
 
@@ -237,24 +244,31 @@ export default function TrendingSection({
           ]}
         >
           <LinearGradient
-            colors={["#302719", "#171D29"]}
+            colors={["#FFFFFF", "#FFF8EE"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.experienceGradient}
           >
-            <View style={styles.experienceIcon}>
-              <Sparkles size={21} color="#FFCA77" />
+            <View style={styles.experienceTopRow}>
+              <View style={styles.experienceIcon}>
+                <Sparkles size={21} color={GOLD} />
+              </View>
+              <ChevronRight size={17} color={GOLD} />
             </View>
+
             <View style={styles.experienceCopy}>
-              <Text style={styles.experienceTitle}>{text.homeTitle}</Text>
-              <Text style={styles.experienceDesc}>{text.homeDesc}</Text>
+              <Text style={styles.experienceTitle}>
+                {text.homeTitle}
+              </Text>
+              <Text style={styles.experienceDesc}>
+                {text.homeDesc}
+              </Text>
             </View>
-            <ChevronRight size={17} color={GOLD} />
           </LinearGradient>
         </Pressable>
       </View>
 
-      {/* Horizontal cards */}
+      {/* Trending Pooja Cards */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -304,11 +318,12 @@ export default function TrendingSection({
                   </View>
                 )}
 
+                {/* Image readability overlay */}
                 <LinearGradient
                   colors={[
-                    "rgba(0,0,0,0.45)",
+                    "rgba(0,0,0,0.40)",
                     "rgba(5,11,20,0.02)",
-                    "rgba(5,11,20,0.96)",
+                    "rgba(5,11,20,0.82)",
                   ]}
                   locations={[0, 0.42, 1]}
                   style={StyleSheet.absoluteFill}
@@ -320,7 +335,7 @@ export default function TrendingSection({
                 </View>
 
                 <View style={styles.sacredBadge}>
-                  <Sparkles size={11} color={GOLD} />
+                  <Sparkles size={11} color={GOLD_LIGHT} />
                   <Text style={styles.sacredText}>{text.sacred}</Text>
                 </View>
 
@@ -329,12 +344,15 @@ export default function TrendingSection({
                 </View>
               </View>
 
-              {/* Details */}
+              {/* Card Details */}
               <View style={styles.cardContent}>
                 <View style={styles.ratingRow}>
                   <Star size={12} color={GOLD} fill={GOLD} />
+
                   <Text style={styles.ratingText}>{item.rating}</Text>
+
                   <View style={styles.ratingDot} />
+
                   <Text style={styles.bookedText}>
                     {item.booked} {text.booked}
                   </Text>
@@ -351,6 +369,7 @@ export default function TrendingSection({
                     <Text style={styles.priceLabel}>
                       {text.startingFrom}
                     </Text>
+
                     <Text style={styles.price}>{item.price}</Text>
                   </View>
 
@@ -360,7 +379,7 @@ export default function TrendingSection({
                 </View>
 
                 <LinearGradient
-                  colors={["#DFAE45", "#F3C75F"]}
+                  colors={[GOLD, GOLD_LIGHT]}
                   start={{ x: 0, y: 0.5 }}
                   end={{ x: 1, y: 0.5 }}
                   style={styles.bookGradient}
@@ -368,9 +387,10 @@ export default function TrendingSection({
                   <Text style={styles.bookButtonText}>
                     {text.bookNow}
                   </Text>
+
                   <ChevronRight
                     size={15}
-                    color="#101016"
+                    color={DARK}
                     strokeWidth={2.5}
                   />
                 </LinearGradient>
@@ -382,24 +402,26 @@ export default function TrendingSection({
         })}
       </ScrollView>
 
-      {/* Swipe hint */}
+      {/* Swipe Hint */}
       <View style={styles.swipeHint}>
         <View style={styles.hintLine} />
         <Text style={styles.swipeText}>{text.swipe}</Text>
-        <ChevronRight size={13} color="#747986" />
+        <ChevronRight size={13} color="#A0A6B0" />
         <View style={styles.hintLine} />
       </View>
 
-      {/* Trust note */}
+      {/* Trust Note */}
       <View style={styles.trustNote}>
         <View style={styles.trustIcon}>
-          <ShieldCheck size={19} color={GOLD} />
+          <ShieldCheck size={20} color={GOLD} />
         </View>
+
         <View style={styles.trustCopy}>
           <Text style={styles.trustTitle}>{text.trusted}</Text>
           <Text style={styles.trustDesc}>{text.secureDesc}</Text>
         </View>
-        <Sparkles size={17} color="#DFAE45" />
+
+        <Sparkles size={17} color={GOLD} />
       </View>
     </View>
   );
@@ -409,7 +431,9 @@ const styles = StyleSheet.create({
   section: {
     marginTop: 28,
     marginBottom: 16,
+    backgroundColor: "#FFFFFF",
   },
+
   header: {
     paddingHorizontal: 16,
     marginBottom: 17,
@@ -417,158 +441,200 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     justifyContent: "space-between",
   },
+
   headingContent: {
     flex: 1,
     paddingRight: 8,
   },
+
   eyebrowRow: {
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 9,
   },
+
   flameIconBox: {
     width: 29,
     height: 29,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "rgba(255,154,69,0.22)",
-    backgroundColor: "rgba(255,154,69,0.09)",
+    borderColor: "#F8E3CA",
+    backgroundColor: "#FFF5E9",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 9,
   },
+
   eyebrow: {
-    color: "#FF9A45",
+    color: "#D88A35",
     fontSize: 10,
     fontWeight: "800",
     letterSpacing: 1.4,
   },
+
   sectionTitle: {
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 25,
     fontWeight: "800",
     letterSpacing: -0.6,
   },
+
   subtitle: {
     color: MUTED,
     fontSize: 11,
     marginTop: 5,
     lineHeight: 17,
   },
+
   viewAllButton: {
     minHeight: 37,
     paddingHorizontal: 10,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.30)",
-    backgroundColor: "rgba(223,174,69,0.08)",
+    borderColor: "#EBD6AC",
+    backgroundColor: SOFT_GOLD,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 2,
     marginBottom: 2,
   },
+
   viewAllText: {
-    color: GOLD,
+    color: "#B7832D",
     fontSize: 11,
     fontWeight: "800",
   },
+
   experienceRow: {
     flexDirection: "row",
     paddingHorizontal: 16,
     gap: 10,
     marginBottom: 18,
   },
+
   experienceCard: {
     flex: 1,
     minWidth: 0,
     borderRadius: 17,
     overflow: "hidden",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.17)",
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
+    elevation: 2,
+    shadowColor: "#B58A45",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 7,
   },
+
   experiencePressed: {
     opacity: 0.82,
     transform: [{ scale: 0.985 }],
   },
+
   experienceGradient: {
-    minHeight: 104,
+    minHeight: 112,
     padding: 11,
     justifyContent: "space-between",
   },
+
+  experienceTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+
   experienceIcon: {
     width: 37,
     height: 37,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(243,199,95,0.10)",
+    backgroundColor: "#FFF5DF",
     borderWidth: 1,
-    borderColor: "rgba(243,199,95,0.18)",
+    borderColor: "#F1DDB6",
     marginBottom: 9,
   },
+
   experienceCopy: {
     flex: 1,
   },
+
   experienceTitle: {
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 12,
     fontWeight: "800",
     marginBottom: 4,
   },
+
   experienceDesc: {
-    color: "#9AA7B8",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 15,
-    marginBottom: 8,
+    marginBottom: 2,
   },
+
   cardsContainer: {
     paddingHorizontal: 16,
-    paddingBottom: 8,
+    paddingBottom: 10,
     gap: 14,
   },
+
   card: {
     width: CARD_WIDTH,
-    borderRadius: 23,
+    borderRadius: 22,
     overflow: "hidden",
-    backgroundColor: "#0A111D",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.09)",
+    borderColor: BORDER,
+    elevation: 3,
+    shadowColor: "#8F754A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.10,
+    shadowRadius: 9,
   },
+
   cardPressed: {
-    opacity: 0.92,
+    opacity: 0.94,
     transform: [{ scale: 0.985 }],
-    borderColor: "rgba(223,174,69,0.55)",
+    borderColor: GOLD,
   },
+
   imageContainer: {
     height: 174,
     width: "100%",
     overflow: "hidden",
-    backgroundColor: "#111C2A",
+    backgroundColor: "#F8F2E8",
   },
+
   cardImage: {
     width: "100%",
     height: "100%",
   },
+
   imageFallback: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "#14243A",
+    backgroundColor: "#FFF9ED",
     alignItems: "center",
     justifyContent: "center",
     padding: 12,
   },
+
   fallbackTitle: {
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 14,
     fontWeight: "800",
     marginTop: 12,
     textAlign: "center",
   },
+
   fallbackSubtitle: {
-    color: "#9BA9BC",
+    color: MUTED,
     fontSize: 10,
     marginTop: 5,
   },
+
   trendingBadge: {
     position: "absolute",
     top: 12,
@@ -580,15 +646,17 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,174,112,0.28)",
-    backgroundColor: "rgba(5,8,13,0.78)",
+    borderColor: "rgba(255,255,255,0.35)",
+    backgroundColor: "rgba(25,27,31,0.72)",
   },
+
   badgeText: {
     color: "#FFFFFF",
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.2,
   },
+
   sacredBadge: {
     position: "absolute",
     bottom: 11,
@@ -600,15 +668,17 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.28)",
-    backgroundColor: "rgba(5,8,13,0.65)",
+    borderColor: "rgba(255,255,255,0.35)",
+    backgroundColor: "rgba(25,27,31,0.68)",
   },
+
   sacredText: {
-    color: "#E4E6EA",
+    color: "#FFFFFF",
     fontSize: 8,
     fontWeight: "700",
     letterSpacing: 0.4,
   },
+
   imageArrow: {
     position: "absolute",
     bottom: 10,
@@ -617,84 +687,98 @@ const styles = StyleSheet.create({
     height: 30,
     borderRadius: 11,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.19)",
-    backgroundColor: "rgba(0,0,0,0.43)",
+    borderColor: "rgba(255,255,255,0.35)",
+    backgroundColor: "rgba(0,0,0,0.40)",
     alignItems: "center",
     justifyContent: "center",
   },
+
   cardContent: {
     paddingHorizontal: 12,
     paddingTop: 12,
     paddingBottom: 14,
+    backgroundColor: "#FFFFFF",
   },
+
   ratingRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
   },
+
   ratingText: {
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 11,
     fontWeight: "800",
   },
+
   ratingDot: {
     width: 3,
     height: 3,
     borderRadius: 2,
-    backgroundColor: "#666D7A",
+    backgroundColor: "#C5C9D0",
     marginHorizontal: 1,
   },
+
   bookedText: {
     color: MUTED,
     fontSize: 9,
     flexShrink: 1,
   },
+
   poojaTitle: {
     minHeight: 40,
     marginTop: 10,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 15,
     fontWeight: "800",
     lineHeight: 20,
     letterSpacing: -0.2,
   },
+
   divider: {
     height: 1,
     marginTop: 10,
     marginBottom: 12,
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: "#F0EDE7",
   },
+
   priceRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 6,
   },
+
   priceContent: {
     flex: 1,
   },
+
   priceLabel: {
-    color: "#828998",
+    color: MUTED,
     fontSize: 8,
     fontWeight: "700",
     letterSpacing: 0.6,
   },
+
   price: {
-    color: GOLD,
+    color: "#B7832D",
     fontSize: 20,
     fontWeight: "900",
     marginTop: 3,
   },
+
   priceArrow: {
     width: 35,
     height: 35,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.35)",
-    backgroundColor: "rgba(223,174,69,0.10)",
+    borderColor: "#EBD6AC",
+    backgroundColor: SOFT_GOLD,
     alignItems: "center",
     justifyContent: "center",
   },
+
   bookGradient: {
     minHeight: 41,
     borderRadius: 12,
@@ -705,21 +789,24 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 4,
   },
+
   bookButtonText: {
-    color: "#101016",
+    color: DARK,
     fontSize: 10,
     fontWeight: "900",
     flexShrink: 1,
   },
+
   bottomAccent: {
-    height: 2,
+    height: 3,
     width: "66%",
     alignSelf: "center",
-    backgroundColor: "#DFAE45",
+    backgroundColor: GOLD,
     opacity: 0.85,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
   },
+
   swipeHint: {
     flexDirection: "row",
     alignItems: "center",
@@ -727,17 +814,20 @@ const styles = StyleSheet.create({
     marginTop: 10,
     gap: 8,
   },
+
   hintLine: {
     flex: 1,
     height: 1,
-    backgroundColor: "rgba(255,255,255,0.07)",
+    backgroundColor: "#EEEAE2",
   },
+
   swipeText: {
-    color: "#747986",
+    color: "#9299A5",
     fontSize: 9,
     fontWeight: "700",
     letterSpacing: 0.8,
   },
+
   trustNote: {
     flexDirection: "row",
     alignItems: "center",
@@ -745,34 +835,46 @@ const styles = StyleSheet.create({
     marginTop: 19,
     padding: 13,
     borderRadius: 17,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFCF6",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.16)",
+    borderColor: "#F0E2C6",
     gap: 11,
+    elevation: 2,
+    shadowColor: "#B58A45",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
   },
+
   trustIcon: {
     width: 39,
     height: 39,
     borderRadius: 13,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#FFF3D9",
+    borderWidth: 1,
+    borderColor: "#F1DFB9",
     alignItems: "center",
     justifyContent: "center",
   },
+
   trustCopy: {
     flex: 1,
   },
+
   trustTitle: {
-    color: "#F5F6F8",
+    color: DARK,
     fontSize: 11,
     fontWeight: "800",
     lineHeight: 16,
   },
+
   trustDesc: {
     color: MUTED,
     fontSize: 10,
     marginTop: 4,
     lineHeight: 15,
   },
+
   pressed: {
     opacity: 0.75,
   },

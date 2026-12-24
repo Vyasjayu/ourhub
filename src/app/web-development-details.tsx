@@ -22,15 +22,21 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useLanguage } from "../context/LanguageContext";
 
-const BG = "#050B14";
-const CARD = "#0B1320";
-const CARD2 = "#101B2B";
+// --------------------------------------------------
+// PREMIUM WHITE + GOLD THEME
+// --------------------------------------------------
+
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const CARD2 = "#FFFCF6";
 const GOLD = "#DFAE45";
-const GOLD_LIGHT = "#FFD66B";
-const TEXT = "#F7F9FC";
-const MUTED = "#91A0B5";
-const BORDER = "#1B2A3D";
-const GREEN = "#22C55E";
+const GOLD_LIGHT = "#C18A25";
+const TEXT = "#172033";
+const MUTED = "#737F90";
+const BORDER = "#E9EDF3";
+const BORDER_GOLD = "#EBD9AE";
+const GREEN = "#16A36A";
+const SOFT_GOLD = "#FFF8E9";
 
 const PHONE = "918878632431";
 const WHATSAPP_URL = `https://wa.me/${PHONE}`;
@@ -184,7 +190,7 @@ const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     ),
     overview: l(
       "Showcase and sell your products online with an e-commerce store. Product management, payments, customer accounts and order tracking can be added according to the required scope.",
-      "ई-कॉमर्स स्टोर के ज़रिए अपने प्रोडक्ट्स ऑनलाइन दिखाएँ और बेचें। ज़रूरत के अनुसार प्रोडक्ट मैनेजमेंट, पेमेंट, कस्टमर अकाउंट और ऑर्डर ट्रैकिंग जोड़ी जा सकती है।"
+      "ई-कॉमर्स स्टोर के ज़रिए अपने प्रोडक्ट्स ऑनलाइन दिखाएँ और बेचें। ज़रूरत के अनुसार प्रोडक्ट मैनेजमेंट, पेमेंट, कस्टमर अकाउंट और ऑर्डर ट्रैकिंग जोड़ी जा सकती हैं।"
     ),
     features: [
       l("Product listing and categories", "प्रोडक्ट लिस्टिंग और कैटेगरी"),
@@ -331,6 +337,10 @@ const COPY = {
   },
 };
 
+// --------------------------------------------------
+// REUSABLE COMPONENTS
+// --------------------------------------------------
+
 function SectionHeading({
   eyebrow, title, subtitle,
 }: { eyebrow: string; title: string; subtitle?: string }) {
@@ -354,6 +364,10 @@ function FeatureRow({ text }: { text: string }) {
   );
 }
 
+// --------------------------------------------------
+// SCREEN
+// --------------------------------------------------
+
 export default function WebDevelopmentDetailsScreen() {
   const router = useRouter();
   const { language } = useLanguage();
@@ -363,6 +377,7 @@ export default function WebDevelopmentDetailsScreen() {
 
   const params = useLocalSearchParams<{ serviceId?: string | string[] }>();
   const paramId = params.serviceId;
+
   const serviceId =
     typeof paramId === "string"
       ? paramId
@@ -376,6 +391,7 @@ export default function WebDevelopmentDetailsScreen() {
   const contactWhatsApp = async () => {
     const message =
       `${c.quoteMessage} ${get(service.title)}.\n\n${c.quoteRequest}`;
+
     try {
       await Linking.openURL(
         `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
@@ -409,7 +425,7 @@ export default function WebDevelopmentDetailsScreen() {
 
   return (
     <View style={styles.screen}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar barStyle="dark-content" />
 
       <SafeAreaView edges={["top"]} style={styles.safeArea}>
         <View style={styles.header}>
@@ -420,14 +436,17 @@ export default function WebDevelopmentDetailsScreen() {
               if (router.canGoBack()) router.back();
               else router.replace("/web-development/web-development");
             }}
-            style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}
+            style={({ pressed }) => [
+              styles.headerButton,
+              pressed && styles.pressed,
+            ]}
           >
             <ArrowLeft size={21} color={TEXT} />
           </Pressable>
 
           <View style={styles.brand}>
             <View style={styles.brandIcon}>
-              <Sparkles size={16} color={BG} fill={BG} />
+              <Sparkles size={16} color="#FFFFFF" fill="#FFFFFF" />
             </View>
             <View>
               <Text style={styles.brandName}>OurHub</Text>
@@ -439,19 +458,26 @@ export default function WebDevelopmentDetailsScreen() {
             accessibilityRole="button"
             accessibilityLabel={c.share}
             onPress={shareService}
-            style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}
+            style={({ pressed }) => [
+              styles.headerButton,
+              pressed && styles.pressed,
+            ]}
           >
             <Share2 size={19} color={TEXT} />
           </Pressable>
         </View>
       </SafeAreaView>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
         {/* HERO */}
         <View style={styles.hero}>
           <LinearGradient
-            colors={["rgba(223,174,69,0.19)", "rgba(59,130,246,0.08)", "rgba(11,19,32,0)"]}
-            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+            colors={["#FFF3D6", "#F8FBFF", "#FFFFFF"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
           />
 
@@ -459,6 +485,7 @@ export default function WebDevelopmentDetailsScreen() {
             <View style={styles.heroIconBox}>
               <ServiceIcon size={32} color={GOLD_LIGHT} />
             </View>
+
             <View style={styles.availabilityBadge}>
               <View style={styles.availabilityDot} />
               <Text style={styles.availabilityText}>{c.open}</Text>
@@ -472,7 +499,9 @@ export default function WebDevelopmentDetailsScreen() {
 
           <Text style={styles.heroTitle}>{get(service.title)}</Text>
           <Text style={styles.heroSubtitle}>{get(service.subtitle)}</Text>
-          <Text style={styles.heroDescription}>{get(service.description)}</Text>
+          <Text style={styles.heroDescription}>
+            {get(service.description)}
+          </Text>
 
           <View style={styles.priceCard}>
             <View style={styles.priceLeft}>
@@ -486,12 +515,25 @@ export default function WebDevelopmentDetailsScreen() {
           </View>
 
           <View style={styles.heroButtons}>
-            <Pressable onPress={contactWhatsApp} style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
-              <MessageCircle size={18} color={BG} />
+            <Pressable
+              onPress={contactWhatsApp}
+              style={({ pressed }) => [
+                styles.primaryButton,
+                pressed && styles.pressed,
+              ]}
+            >
+              <MessageCircle size={18} color="#FFFFFF" />
               <Text style={styles.primaryButtonText}>{c.freeQuote}</Text>
-              <ArrowRight size={17} color={BG} />
+              <ArrowRight size={17} color="#FFFFFF" />
             </Pressable>
-            <Pressable onPress={callTeam} style={({ pressed }) => [styles.callButton, pressed && styles.pressed]}>
+
+            <Pressable
+              onPress={callTeam}
+              style={({ pressed }) => [
+                styles.callButton,
+                pressed && styles.pressed,
+              ]}
+            >
               <Phone size={18} color={GOLD_LIGHT} />
             </Pressable>
           </View>
@@ -514,10 +556,16 @@ export default function WebDevelopmentDetailsScreen() {
 
         {/* OVERVIEW */}
         <View style={styles.section}>
-          <SectionHeading eyebrow={c.overview} title={c.made} subtitle={c.overviewSub} />
+          <SectionHeading
+            eyebrow={c.overview}
+            title={c.made}
+            subtitle={c.overviewSub}
+          />
+
           <View style={styles.overviewCard}>
             <View style={styles.overviewAccent} />
             <Text style={styles.overviewText}>{get(service.overview)}</Text>
+
             <View style={styles.overviewFooter}>
               <View style={styles.overviewFooterIcon}>
                 <Sparkles size={16} color={GOLD_LIGHT} />
@@ -529,12 +577,19 @@ export default function WebDevelopmentDetailsScreen() {
 
         {/* FEATURES */}
         <View style={styles.section}>
-          <SectionHeading eyebrow={c.included} title={c.everything} subtitle={c.featureSub} />
+          <SectionHeading
+            eyebrow={c.included}
+            title={c.everything}
+            subtitle={c.featureSub}
+          />
+
           <View style={styles.featuresCard}>
             {service.features.map((feature, index) => (
               <View key={index}>
                 <FeatureRow text={get(feature)} />
-                {index < service.features.length - 1 && <View style={styles.rowDivider} />}
+                {index < service.features.length - 1 && (
+                  <View style={styles.rowDivider} />
+                )}
               </View>
             ))}
           </View>
@@ -543,14 +598,16 @@ export default function WebDevelopmentDetailsScreen() {
         {/* BENEFITS */}
         <View style={styles.section}>
           <SectionHeading eyebrow={c.advantage} title={c.why} />
+
           <View style={styles.benefitGrid}>
             {service.benefits.map((benefit, index) => {
               const icons: LucideIcon[] = [Globe, Zap, Users, ShieldCheck];
               const BenefitIcon = icons[index % icons.length];
+
               return (
                 <View key={index} style={styles.benefitCard}>
                   <LinearGradient
-                    colors={["rgba(223,174,69,0.12)", "rgba(223,174,69,0.02)"]}
+                    colors={["#FFF8E9", "#FFFFFF"]}
                     style={StyleSheet.absoluteFill}
                   />
                   <View style={styles.benefitIcon}>
@@ -568,15 +625,24 @@ export default function WebDevelopmentDetailsScreen() {
 
         {/* TECHNOLOGY */}
         <View style={styles.section}>
-          <SectionHeading eyebrow={c.technology} title={c.powered} subtitle={c.techSub} />
+          <SectionHeading
+            eyebrow={c.technology}
+            title={c.powered}
+            subtitle={c.techSub}
+          />
+
           <View style={styles.techCard}>
             <View style={styles.techHeader}>
-              <View style={styles.techHeaderIcon}><Code2 size={20} color={GOLD_LIGHT} /></View>
+              <View style={styles.techHeaderIcon}>
+                <Code2 size={20} color={GOLD_LIGHT} />
+              </View>
+
               <View style={styles.techHeaderCopy}>
                 <Text style={styles.techTitle}>{c.stack}</Text>
                 <Text style={styles.techSubtitle}>{c.flexible}</Text>
               </View>
             </View>
+
             <View style={styles.techList}>
               {service.tech.map((tech) => (
                 <View key={tech} style={styles.techChip}>
@@ -590,24 +656,44 @@ export default function WebDevelopmentDetailsScreen() {
 
         {/* PROCESS */}
         <View style={styles.section}>
-          <SectionHeading eyebrow={c.workflow} title={c.idea} subtitle={c.workflowSub} />
+          <SectionHeading
+            eyebrow={c.workflow}
+            title={c.idea}
+            subtitle={c.workflowSub}
+          />
+
           <View style={styles.processCard}>
             {service.process.map((step, index) => {
               const isLast = index === service.process.length - 1;
+
               return (
                 <View key={index} style={styles.processRow}>
                   <View style={styles.processTimeline}>
-                    <View style={[styles.processNumber, isLast && styles.processNumberLast]}>
-                      {isLast
-                        ? <Check size={16} color={BG} strokeWidth={3} />
-                        : <Text style={styles.processNumberText}>{String(index + 1).padStart(2, "0")}</Text>}
+                    <View
+                      style={[
+                        styles.processNumber,
+                        isLast && styles.processNumberLast,
+                      ]}
+                    >
+                      {isLast ? (
+                        <Check size={16} color="#FFFFFF" strokeWidth={3} />
+                      ) : (
+                        <Text style={styles.processNumberText}>
+                          {String(index + 1).padStart(2, "0")}
+                        </Text>
+                      )}
                     </View>
+
                     {!isLast && <View style={styles.processLine} />}
                   </View>
+
                   <View style={styles.processContent}>
                     <Text style={styles.processTitle}>{get(step)}</Text>
-                    <Text style={styles.processDescription}>{c.processDesc[index]}</Text>
+                    <Text style={styles.processDescription}>
+                      {c.processDesc[index]}
+                    </Text>
                   </View>
+
                   <ChevronRight size={17} color={MUTED} />
                 </View>
               );
@@ -617,10 +703,15 @@ export default function WebDevelopmentDetailsScreen() {
 
         {/* TIMELINE */}
         <View style={styles.timelineCard}>
-          <View style={styles.timelineIcon}><Rocket size={23} color={GOLD_LIGHT} /></View>
+          <View style={styles.timelineIcon}>
+            <Rocket size={23} color={GOLD_LIGHT} />
+          </View>
+
           <View style={styles.timelineContent}>
             <Text style={styles.timelineLabel}>{c.timeline}</Text>
-            <Text style={styles.timelineValue}>{get(service.timeline)}</Text>
+            <Text style={styles.timelineValue}>
+              {get(service.timeline)}
+            </Text>
             <Text style={styles.timelineNote}>{c.timelineNote}</Text>
           </View>
         </View>
@@ -628,21 +719,41 @@ export default function WebDevelopmentDetailsScreen() {
         {/* FINAL CTA */}
         <View style={styles.finalCta}>
           <LinearGradient
-            colors={["rgba(223,174,69,0.19)", "rgba(59,130,246,0.06)", "rgba(11,19,32,0)"]}
-            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+            colors={["#FFF3D8", "#F8FBFF", "#FFFFFF"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
           />
-          <View style={styles.ctaSparkle}><Sparkles size={24} color={GOLD_LIGHT} /></View>
+
+          <View style={styles.ctaSparkle}>
+            <Sparkles size={24} color={GOLD_LIGHT} />
+          </View>
+
           <Text style={styles.ctaEyebrow}>{c.ctaEyebrow}</Text>
           <Text style={styles.ctaTitle}>{c.ctaTitle}</Text>
-          <Text style={styles.ctaDescription}>{c.ctaDescription}</Text>
+          <Text style={styles.ctaDescription}>
+            {c.ctaDescription}
+          </Text>
 
-          <Pressable onPress={contactWhatsApp} style={({ pressed }) => [styles.ctaButton, pressed && styles.pressed]}>
-            <MessageCircle size={19} color={BG} />
+          <Pressable
+            onPress={contactWhatsApp}
+            style={({ pressed }) => [
+              styles.ctaButton,
+              pressed && styles.pressed,
+            ]}
+          >
+            <MessageCircle size={19} color="#FFFFFF" />
             <Text style={styles.ctaButtonText}>{c.discuss}</Text>
-            <ArrowRight size={17} color={BG} />
+            <ArrowRight size={17} color="#FFFFFF" />
           </Pressable>
-          <Pressable onPress={callTeam} style={({ pressed }) => [styles.ctaCall, pressed && styles.pressed]}>
+
+          <Pressable
+            onPress={callTeam}
+            style={({ pressed }) => [
+              styles.ctaCall,
+              pressed && styles.pressed,
+            ]}
+          >
             <Phone size={15} color={GOLD_LIGHT} />
             <Text style={styles.ctaCallText}>{c.call}</Text>
           </Pressable>
@@ -651,29 +762,41 @@ export default function WebDevelopmentDetailsScreen() {
         {/* OTHER SERVICES */}
         <View style={styles.section}>
           <SectionHeading eyebrow={c.explore} title={c.other} />
+
           <View style={styles.otherServices}>
             {Object.entries(SERVICE_DETAILS)
               .filter(([id]) => id !== serviceId)
               .map(([id, item], index, arr) => {
                 const OtherIcon = item.icon;
+
                 return (
                   <Pressable
                     key={id}
-                    onPress={() => router.replace({
-                      pathname: "/web-development-details",
-                      params: { serviceId: id },
-                    })}
+                    onPress={() =>
+                      router.replace({
+                        pathname: "/web-development-details",
+                        params: { serviceId: id },
+                      })
+                    }
                     style={({ pressed }) => [
                       styles.otherServiceRow,
                       index === arr.length - 1 && styles.lastOtherService,
                       pressed && styles.pressed,
                     ]}
                   >
-                    <View style={styles.otherServiceIcon}><OtherIcon size={20} color={GOLD_LIGHT} /></View>
-                    <View style={styles.otherServiceCopy}>
-                      <Text style={styles.otherServiceTitle}>{get(item.title)}</Text>
-                      <Text style={styles.otherServicePrice}>{c.startingAt} {item.price}</Text>
+                    <View style={styles.otherServiceIcon}>
+                      <OtherIcon size={20} color={GOLD_LIGHT} />
                     </View>
+
+                    <View style={styles.otherServiceCopy}>
+                      <Text style={styles.otherServiceTitle}>
+                        {get(item.title)}
+                      </Text>
+                      <Text style={styles.otherServicePrice}>
+                        {c.startingAt} {item.price}
+                      </Text>
+                    </View>
+
                     <ArrowRight size={17} color={MUTED} />
                   </Pressable>
                 );
@@ -681,13 +804,19 @@ export default function WebDevelopmentDetailsScreen() {
           </View>
         </View>
 
+        {/* FOOTER */}
         <View style={styles.footer}>
           <View style={styles.footerBrand}>
-            <View style={styles.brandIcon}><Sparkles size={14} color={BG} fill={BG} /></View>
+            <View style={styles.brandIcon}>
+              <Sparkles size={14} color="#FFFFFF" fill="#FFFFFF" />
+            </View>
             <Text style={styles.footerBrandText}>OurHub Services</Text>
           </View>
+
           <Text style={styles.footerText}>{c.footer}</Text>
-          <Text style={styles.copyright}>© {new Date().getFullYear()} OurHub Services</Text>
+          <Text style={styles.copyright}>
+            © {new Date().getFullYear()} OurHub Services
+          </Text>
         </View>
 
         <View style={{ height: 26 }} />
@@ -696,148 +825,845 @@ export default function WebDevelopmentDetailsScreen() {
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: BG },
-  safeArea: { backgroundColor: BG },
+  screen: {
+    flex: 1,
+    backgroundColor: BG,
+  },
+
+  safeArea: {
+    backgroundColor: BG,
+  },
+
   header: {
-    height: 64, paddingHorizontal: 16, flexDirection: "row",
-    alignItems: "center", justifyContent: "space-between",
-    borderBottomWidth: 1, borderBottomColor: "rgba(255,255,255,0.045)",
+    height: 64,
+    paddingHorizontal: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "#FFFFFF",
+    borderBottomWidth: 1,
+    borderBottomColor: "#F0F1F4",
   },
+
   headerButton: {
-    width: 42, height: 42, borderRadius: 14, alignItems: "center",
-    justifyContent: "center", backgroundColor: CARD,
-    borderWidth: 1, borderColor: BORDER,
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: BORDER,
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 7,
+    elevation: 2,
   },
-  brand: { flexDirection: "row", alignItems: "center", gap: 9 },
+
+  brand: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 9,
+  },
+
   brandIcon: {
-    width: 33, height: 33, borderRadius: 11, alignItems: "center",
-    justifyContent: "center", backgroundColor: GOLD,
+    width: 33,
+    height: 33,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: GOLD,
   },
-  brandName: { color: TEXT, fontSize: 17, fontWeight: "900" },
-  brandCaption: { color: GOLD_LIGHT, fontSize: 7, fontWeight: "800", letterSpacing: 1.6, marginTop: 1 },
-  scrollContent: { paddingHorizontal: 16, paddingTop: 16 },
+
+  brandName: {
+    color: TEXT,
+    fontSize: 17,
+    fontWeight: "900",
+  },
+
+  brandCaption: {
+    color: GOLD_LIGHT,
+    fontSize: 7,
+    fontWeight: "800",
+    letterSpacing: 1.6,
+    marginTop: 1,
+  },
+
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 12,
+  },
+
   hero: {
-    padding: 19, borderRadius: 27, overflow: "hidden", backgroundColor: CARD,
-    borderWidth: 1, borderColor: "rgba(223,174,69,0.22)",
+    padding: 19,
+    borderRadius: 27,
+    overflow: "hidden",
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    shadowColor: "#9B742D",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 3,
   },
-  heroTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+
+  heroTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+
   heroIconBox: {
-    width: 61, height: 61, borderRadius: 19, alignItems: "center",
-    justifyContent: "center", backgroundColor: "rgba(223,174,69,0.11)",
-    borderWidth: 1, borderColor: "rgba(223,174,69,0.25)",
+    width: 61,
+    height: 61,
+    borderRadius: 19,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: SOFT_GOLD,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
   },
+
   availabilityBadge: {
-    flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 9,
-    paddingVertical: 7, borderRadius: 999, backgroundColor: "rgba(34,197,94,0.07)",
-    borderWidth: 1, borderColor: "rgba(34,197,94,0.19)", flexShrink: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 7,
+    borderRadius: 999,
+    backgroundColor: "#ECFDF5",
+    borderWidth: 1,
+    borderColor: "#C8F0DB",
+    flexShrink: 1,
   },
-  availabilityDot: { width: 6, height: 6, borderRadius: 99, backgroundColor: GREEN },
-  availabilityText: { color: GREEN, fontSize: 8, fontWeight: "900", letterSpacing: 0.3, flexShrink: 1 },
-  heroTag: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6, marginTop: 22 },
-  heroTagText: { color: GOLD_LIGHT, fontSize: 9, fontWeight: "900", letterSpacing: 1.1 },
-  heroTitle: { color: TEXT, fontSize: 32, lineHeight: 39, fontWeight: "900", letterSpacing: -0.8, marginTop: 8 },
-  heroSubtitle: { color: GOLD_LIGHT, fontSize: 13, fontWeight: "700", marginTop: 4 },
-  heroDescription: { color: MUTED, fontSize: 13, lineHeight: 21, marginTop: 13 },
+
+  availabilityDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 99,
+    backgroundColor: GREEN,
+  },
+
+  availabilityText: {
+    color: GREEN,
+    fontSize: 8,
+    fontWeight: "900",
+    letterSpacing: 0.3,
+    flexShrink: 1,
+  },
+
+  heroTag: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginTop: 22,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 999,
+    backgroundColor: "#FFF8E9",
+    borderWidth: 1,
+    borderColor: "#F4E6C6",
+  },
+
+  heroTagText: {
+    color: GOLD_LIGHT,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.1,
+  },
+
+  heroTitle: {
+    color: TEXT,
+    fontSize: 32,
+    lineHeight: 39,
+    fontWeight: "900",
+    letterSpacing: -0.8,
+    marginTop: 12,
+  },
+
+  heroSubtitle: {
+    color: GOLD_LIGHT,
+    fontSize: 13,
+    fontWeight: "800",
+    marginTop: 5,
+  },
+
+  heroDescription: {
+    color: MUTED,
+    fontSize: 13,
+    lineHeight: 21,
+    marginTop: 13,
+  },
+
   priceCard: {
-    flexDirection: "row", alignItems: "center", justifyContent: "space-between",
-    marginTop: 20, padding: 14, borderRadius: 17,
-    backgroundColor: "rgba(223,174,69,0.07)", borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.19)",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 20,
+    padding: 14,
+    borderRadius: 17,
+    backgroundColor: "#FFFAEF",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
   },
-  priceLeft: { flex: 1 },
-  priceLabel: { color: MUTED, fontSize: 9, fontWeight: "900", letterSpacing: 1.2 },
-  priceValue: { color: GOLD_LIGHT, fontSize: 25, fontWeight: "900", marginTop: 3 },
-  priceNote: { color: MUTED, fontSize: 9, marginTop: 4 },
+
+  priceLeft: {
+    flex: 1,
+  },
+
+  priceLabel: {
+    color: MUTED,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+  },
+
+  priceValue: {
+    color: GOLD_LIGHT,
+    fontSize: 25,
+    fontWeight: "900",
+    marginTop: 3,
+  },
+
+  priceNote: {
+    color: MUTED,
+    fontSize: 9,
+    marginTop: 4,
+  },
+
   priceIcon: {
-    width: 45, height: 45, borderRadius: 14, backgroundColor: "rgba(223,174,69,0.09)",
-    alignItems: "center", justifyContent: "center", marginLeft: 10,
+    width: 45,
+    height: 45,
+    borderRadius: 14,
+    backgroundColor: "#FFF2D5",
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 10,
   },
-  heroButtons: { flexDirection: "row", gap: 10, marginTop: 14 },
+
+  heroButtons: {
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 14,
+  },
+
   primaryButton: {
-    flex: 1, minHeight: 49, borderRadius: 15, backgroundColor: GOLD,
-    flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8,
+    flex: 1,
+    minHeight: 49,
+    borderRadius: 15,
+    backgroundColor: GOLD,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    shadowColor: GOLD,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 7,
+    elevation: 3,
   },
-  primaryButtonText: { color: BG, fontSize: 13, fontWeight: "900" },
+
+  primaryButtonText: {
+    color: "#FFFFFF",
+    fontSize: 13,
+    fontWeight: "900",
+  },
+
   callButton: {
-    width: 51, height: 49, borderRadius: 15, alignItems: "center",
-    justifyContent: "center", backgroundColor: CARD2,
-    borderWidth: 1, borderColor: "rgba(223,174,69,0.25)",
+    width: 51,
+    height: 49,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
   },
+
   trustStrip: {
-    marginTop: 20, paddingTop: 15, borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.07)", flexDirection: "row",
-    justifyContent: "space-between", gap: 5,
+    marginTop: 20,
+    paddingTop: 15,
+    borderTopWidth: 1,
+    borderTopColor: BORDER,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 5,
   },
-  trustItem: { flexDirection: "row", alignItems: "center", gap: 5 },
-  trustText: { color: MUTED, fontSize: 9, fontWeight: "700" },
-  section: { marginTop: 32 },
-  sectionHeading: { marginBottom: 15 },
-  eyebrow: { color: GOLD_LIGHT, fontSize: 9, fontWeight: "900", letterSpacing: 1.5, marginBottom: 7 },
-  sectionTitle: { color: TEXT, fontSize: 24, lineHeight: 30, fontWeight: "900", letterSpacing: -0.45 },
-  sectionSubtitle: { color: MUTED, fontSize: 12, lineHeight: 19, marginTop: 6 },
-  overviewCard: { padding: 17, borderRadius: 20, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER, overflow: "hidden" },
-  overviewAccent: { position: "absolute", left: 0, top: 0, bottom: 0, width: 3, backgroundColor: GOLD },
-  overviewText: { color: MUTED, fontSize: 13, lineHeight: 22 },
-  overviewFooter: { marginTop: 17, paddingTop: 14, borderTopWidth: 1, borderTopColor: BORDER, flexDirection: "row", alignItems: "center", gap: 8 },
-  overviewFooterIcon: { width: 30, height: 30, borderRadius: 10, backgroundColor: "rgba(223,174,69,0.10)", alignItems: "center", justifyContent: "center" },
-  overviewFooterText: { color: TEXT, fontSize: 11, fontWeight: "700", flex: 1 },
-  featuresCard: { paddingHorizontal: 15, paddingVertical: 5, borderRadius: 20, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER },
-  featureRow: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10 },
-  featureCheck: { width: 27, height: 27, borderRadius: 9, backgroundColor: "rgba(223,174,69,0.10)", alignItems: "center", justifyContent: "center" },
-  featureText: { flex: 1, color: TEXT, fontSize: 12, lineHeight: 18, fontWeight: "600" },
-  rowDivider: { height: 1, backgroundColor: "rgba(255,255,255,0.05)" },
-  benefitGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  benefitCard: { width: "48%", minHeight: 135, padding: 14, borderRadius: 18, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER, overflow: "hidden" },
-  benefitIcon: { width: 41, height: 41, borderRadius: 13, backgroundColor: "rgba(223,174,69,0.10)", borderWidth: 1, borderColor: "rgba(223,174,69,0.16)", alignItems: "center", justifyContent: "center" },
-  benefitTitle: { color: TEXT, fontSize: 12, lineHeight: 18, fontWeight: "800", marginTop: 12 },
-  benefitArrow: { position: "absolute", right: 12, top: 14 },
-  techCard: { padding: 16, borderRadius: 20, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER },
-  techHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 16 },
-  techHeaderIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: "rgba(223,174,69,0.10)", alignItems: "center", justifyContent: "center" },
-  techHeaderCopy: { flex: 1 },
-  techTitle: { color: TEXT, fontSize: 14, fontWeight: "800" },
-  techSubtitle: { color: MUTED, fontSize: 10, marginTop: 4 },
-  techList: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  techChip: { flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 11, paddingVertical: 9, borderRadius: 11, backgroundColor: CARD2, borderWidth: 1, borderColor: BORDER },
-  techDot: { width: 6, height: 6, borderRadius: 99, backgroundColor: GOLD },
-  techText: { color: TEXT, fontSize: 10, fontWeight: "700" },
-  processCard: { padding: 16, borderRadius: 20, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER },
-  processRow: { flexDirection: "row", alignItems: "flex-start", minHeight: 82 },
-  processTimeline: { width: 39, alignItems: "center" },
-  processNumber: { width: 33, height: 33, borderRadius: 11, backgroundColor: "rgba(223,174,69,0.10)", borderWidth: 1, borderColor: "rgba(223,174,69,0.25)", alignItems: "center", justifyContent: "center" },
-  processNumberLast: { backgroundColor: GOLD, borderColor: GOLD },
-  processNumberText: { color: GOLD_LIGHT, fontSize: 10, fontWeight: "900" },
-  processLine: { width: 1, flex: 1, minHeight: 42, backgroundColor: BORDER, marginVertical: 5 },
-  processContent: { flex: 1, paddingHorizontal: 9, paddingTop: 2, paddingBottom: 18 },
-  processTitle: { color: TEXT, fontSize: 13, fontWeight: "800" },
-  processDescription: { color: MUTED, fontSize: 10, lineHeight: 16, marginTop: 5 },
-  timelineCard: { marginTop: 22, padding: 16, borderRadius: 19, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER, flexDirection: "row", alignItems: "center", gap: 13 },
-  timelineIcon: { width: 49, height: 49, borderRadius: 15, backgroundColor: "rgba(223,174,69,0.10)", alignItems: "center", justifyContent: "center" },
-  timelineContent: { flex: 1 },
-  timelineLabel: { color: MUTED, fontSize: 8, fontWeight: "900", letterSpacing: 1 },
-  timelineValue: { color: GOLD_LIGHT, fontSize: 15, fontWeight: "900", marginTop: 4 },
-  timelineNote: { color: MUTED, fontSize: 10, lineHeight: 15, marginTop: 4 },
-  finalCta: { marginTop: 30, padding: 21, borderRadius: 24, backgroundColor: CARD, borderWidth: 1, borderColor: "rgba(223,174,69,0.26)", overflow: "hidden", alignItems: "center" },
-  ctaSparkle: { width: 54, height: 54, borderRadius: 17, backgroundColor: "rgba(223,174,69,0.11)", alignItems: "center", justifyContent: "center" },
-  ctaEyebrow: { color: GOLD_LIGHT, fontSize: 8, fontWeight: "900", letterSpacing: 1.4, textAlign: "center", marginTop: 16 },
-  ctaTitle: { color: TEXT, fontSize: 24, lineHeight: 30, fontWeight: "900", textAlign: "center", marginTop: 8 },
-  ctaDescription: { color: MUTED, fontSize: 12, lineHeight: 20, textAlign: "center", marginTop: 9 },
-  ctaButton: { width: "100%", minHeight: 50, borderRadius: 15, backgroundColor: GOLD, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 19 },
-  ctaButtonText: { color: BG, fontSize: 13, fontWeight: "900" },
-  ctaCall: { flexDirection: "row", alignItems: "center", gap: 7, padding: 12, marginTop: 4 },
-  ctaCallText: { color: GOLD_LIGHT, fontSize: 11, fontWeight: "700" },
-  otherServices: { borderRadius: 19, backgroundColor: CARD, borderWidth: 1, borderColor: BORDER, paddingHorizontal: 13 },
-  otherServiceRow: { minHeight: 73, flexDirection: "row", alignItems: "center", gap: 11, borderBottomWidth: 1, borderBottomColor: "rgba(255,255,255,0.05)" },
-  lastOtherService: { borderBottomWidth: 0 },
-  otherServiceIcon: { width: 43, height: 43, borderRadius: 13, backgroundColor: "rgba(223,174,69,0.09)", alignItems: "center", justifyContent: "center" },
-  otherServiceCopy: { flex: 1 },
-  otherServiceTitle: { color: TEXT, fontSize: 12, fontWeight: "800" },
-  otherServicePrice: { color: GOLD_LIGHT, fontSize: 10, marginTop: 5 },
-  footer: { alignItems: "center", marginTop: 32, paddingTop: 23, borderTopWidth: 1, borderTopColor: BORDER },
-  footerBrand: { flexDirection: "row", alignItems: "center", gap: 8 },
-  footerBrandText: { color: TEXT, fontSize: 13, fontWeight: "800" },
-  footerText: { color: MUTED, fontSize: 11, marginTop: 9 },
-  copyright: { color: "#596779", fontSize: 9, marginTop: 12 },
-  pressed: { opacity: 0.75, transform: [{ scale: 0.985 }] },
+
+  trustItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+  },
+
+  trustText: {
+    color: MUTED,
+    fontSize: 9,
+    fontWeight: "700",
+  },
+
+  section: {
+    marginTop: 32,
+  },
+
+  sectionHeading: {
+    marginBottom: 15,
+  },
+
+  eyebrow: {
+    color: GOLD_LIGHT,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.5,
+    marginBottom: 7,
+  },
+
+  sectionTitle: {
+    color: TEXT,
+    fontSize: 24,
+    lineHeight: 30,
+    fontWeight: "900",
+    letterSpacing: -0.45,
+  },
+
+  sectionSubtitle: {
+    color: MUTED,
+    fontSize: 12,
+    lineHeight: 19,
+    marginTop: 6,
+  },
+
+  overviewCard: {
+    padding: 17,
+    borderRadius: 20,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    overflow: "hidden",
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+
+  overviewAccent: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 3,
+    backgroundColor: GOLD,
+  },
+
+  overviewText: {
+    color: MUTED,
+    fontSize: 13,
+    lineHeight: 22,
+  },
+
+  overviewFooter: {
+    marginTop: 17,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: BORDER,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+
+  overviewFooterIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    backgroundColor: SOFT_GOLD,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  overviewFooterText: {
+    color: TEXT,
+    fontSize: 11,
+    fontWeight: "700",
+    flex: 1,
+  },
+
+  featuresCard: {
+    paddingHorizontal: 15,
+    paddingVertical: 5,
+    borderRadius: 20,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+
+  featureRow: {
+    minHeight: 48,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+
+  featureCheck: {
+    width: 27,
+    height: 27,
+    borderRadius: 9,
+    backgroundColor: SOFT_GOLD,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  featureText: {
+    flex: 1,
+    color: TEXT,
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: "600",
+  },
+
+  rowDivider: {
+    height: 1,
+    backgroundColor: "#F0F2F5",
+  },
+
+  benefitGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+  },
+
+  benefitCard: {
+    width: "48%",
+    minHeight: 135,
+    padding: 14,
+    borderRadius: 18,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    overflow: "hidden",
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 9,
+    elevation: 2,
+  },
+
+  benefitIcon: {
+    width: 41,
+    height: 41,
+    borderRadius: 13,
+    backgroundColor: SOFT_GOLD,
+    borderWidth: 1,
+    borderColor: "#F3E5C7",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  benefitTitle: {
+    color: TEXT,
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: "800",
+    marginTop: 12,
+  },
+
+  benefitArrow: {
+    position: "absolute",
+    right: 12,
+    top: 14,
+  },
+
+  techCard: {
+    padding: 16,
+    borderRadius: 20,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+
+  techHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 16,
+  },
+
+  techHeaderIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 13,
+    backgroundColor: SOFT_GOLD,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  techHeaderCopy: {
+    flex: 1,
+  },
+
+  techTitle: {
+    color: TEXT,
+    fontSize: 14,
+    fontWeight: "800",
+  },
+
+  techSubtitle: {
+    color: MUTED,
+    fontSize: 10,
+    marginTop: 4,
+  },
+
+  techList: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+
+  techChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+    borderRadius: 11,
+    backgroundColor: "#FFFCF6",
+    borderWidth: 1,
+    borderColor: BORDER,
+  },
+
+  techDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 99,
+    backgroundColor: GOLD,
+  },
+
+  techText: {
+    color: TEXT,
+    fontSize: 10,
+    fontWeight: "700",
+  },
+
+  processCard: {
+    padding: 16,
+    borderRadius: 20,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+
+  processRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    minHeight: 82,
+  },
+
+  processTimeline: {
+    width: 39,
+    alignItems: "center",
+  },
+
+  processNumber: {
+    width: 33,
+    height: 33,
+    borderRadius: 11,
+    backgroundColor: SOFT_GOLD,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  processNumberLast: {
+    backgroundColor: GOLD,
+    borderColor: GOLD,
+  },
+
+  processNumberText: {
+    color: GOLD_LIGHT,
+    fontSize: 10,
+    fontWeight: "900",
+  },
+
+  processLine: {
+    width: 1,
+    flex: 1,
+    minHeight: 42,
+    backgroundColor: BORDER,
+    marginVertical: 5,
+  },
+
+  processContent: {
+    flex: 1,
+    paddingHorizontal: 9,
+    paddingTop: 2,
+    paddingBottom: 18,
+  },
+
+  processTitle: {
+    color: TEXT,
+    fontSize: 13,
+    fontWeight: "800",
+  },
+
+  processDescription: {
+    color: MUTED,
+    fontSize: 10,
+    lineHeight: 16,
+    marginTop: 5,
+  },
+
+  timelineCard: {
+    marginTop: 22,
+    padding: 16,
+    borderRadius: 19,
+    backgroundColor: "#FFFCF6",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 13,
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.04,
+    shadowRadius: 9,
+    elevation: 2,
+  },
+
+  timelineIcon: {
+    width: 49,
+    height: 49,
+    borderRadius: 15,
+    backgroundColor: "#FFF2D5",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  timelineContent: {
+    flex: 1,
+  },
+
+  timelineLabel: {
+    color: MUTED,
+    fontSize: 8,
+    fontWeight: "900",
+    letterSpacing: 1,
+  },
+
+  timelineValue: {
+    color: GOLD_LIGHT,
+    fontSize: 15,
+    fontWeight: "900",
+    marginTop: 4,
+  },
+
+  timelineNote: {
+    color: MUTED,
+    fontSize: 10,
+    lineHeight: 15,
+    marginTop: 4,
+  },
+
+  finalCta: {
+    marginTop: 30,
+    padding: 21,
+    borderRadius: 24,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    overflow: "hidden",
+    alignItems: "center",
+    shadowColor: "#9B742D",
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.08,
+    shadowRadius: 15,
+    elevation: 3,
+  },
+
+  ctaSparkle: {
+    width: 54,
+    height: 54,
+    borderRadius: 17,
+    backgroundColor: SOFT_GOLD,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  ctaEyebrow: {
+    color: GOLD_LIGHT,
+    fontSize: 8,
+    fontWeight: "900",
+    letterSpacing: 1.4,
+    textAlign: "center",
+    marginTop: 16,
+  },
+
+  ctaTitle: {
+    color: TEXT,
+    fontSize: 24,
+    lineHeight: 30,
+    fontWeight: "900",
+    textAlign: "center",
+    marginTop: 8,
+  },
+
+  ctaDescription: {
+    color: MUTED,
+    fontSize: 12,
+    lineHeight: 20,
+    textAlign: "center",
+    marginTop: 9,
+  },
+
+  ctaButton: {
+    width: "100%",
+    minHeight: 50,
+    borderRadius: 15,
+    backgroundColor: GOLD,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    marginTop: 19,
+    shadowColor: GOLD,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+
+  ctaButtonText: {
+    color: "#FFFFFF",
+    fontSize: 13,
+    fontWeight: "900",
+  },
+
+  ctaCall: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    padding: 12,
+    marginTop: 4,
+  },
+
+  ctaCallText: {
+    color: GOLD_LIGHT,
+    fontSize: 11,
+    fontWeight: "700",
+  },
+
+  otherServices: {
+    borderRadius: 19,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    paddingHorizontal: 13,
+    shadowColor: "#18243A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+
+  otherServiceRow: {
+    minHeight: 73,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: "#F0F2F5",
+  },
+
+  lastOtherService: {
+    borderBottomWidth: 0,
+  },
+
+  otherServiceIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 13,
+    backgroundColor: SOFT_GOLD,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  otherServiceCopy: {
+    flex: 1,
+  },
+
+  otherServiceTitle: {
+    color: TEXT,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+
+  otherServicePrice: {
+    color: GOLD_LIGHT,
+    fontSize: 10,
+    marginTop: 5,
+  },
+
+  footer: {
+    alignItems: "center",
+    marginTop: 32,
+    paddingTop: 23,
+    borderTopWidth: 1,
+    borderTopColor: BORDER,
+  },
+
+  footerBrand: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+
+  footerBrandText: {
+    color: TEXT,
+    fontSize: 13,
+    fontWeight: "800",
+  },
+
+  footerText: {
+    color: MUTED,
+    fontSize: 11,
+    marginTop: 9,
+  },
+
+  copyright: {
+    color: "#A0A8B5",
+    fontSize: 9,
+    marginTop: 12,
+  },
+
+  pressed: {
+    opacity: 0.78,
+    transform: [{ scale: 0.985 }],
+  },
 });

@@ -1,12 +1,31 @@
 
 import React, { useState } from "react";
+
 import {
   View,
   TextInput,
   Pressable,
   StyleSheet,
 } from "react-native";
-import { Search, Sparkles } from "lucide-react-native";
+
+import {
+  Search,
+  Sparkles,
+} from "lucide-react-native";
+
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
+const GOLD = "#C28B2C";
+const DARK = "#172033";
+const MUTED = "#64748B";
+const WHITE = "#FFFFFF";
+const BORDER = "#E8EDF3";
+
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
 
 type SearchBarProps = {
   language?: "en" | "hi";
@@ -15,7 +34,9 @@ type SearchBarProps = {
   placeholder?: string;
 };
 
-const GOLD = "#DFAE45";
+// --------------------------------------------------
+// SEARCH BAR
+// --------------------------------------------------
 
 export default function SearchBar({
   language = "en",
@@ -30,7 +51,13 @@ export default function SearchBar({
 
   const searchPlaceholder =
     placeholder ??
-    (isHindi ? "पूजा, मंदिर खोजें..." : "Search Pooja, Temple...");
+    (isHindi
+      ? "पूजा, मंदिर खोजें..."
+      : "Search Pooja, Temple...");
+
+  // ------------------------------------------------
+  // HANDLERS
+  // ------------------------------------------------
 
   const handleChangeText = (value: string) => {
     setQuery(value);
@@ -46,9 +73,14 @@ export default function SearchBar({
     onChangeText?.("");
   };
 
+  // ------------------------------------------------
+  // UI
+  // ------------------------------------------------
+
   return (
     <View style={styles.wrapper}>
-      {/* Ambient gold glow */}
+
+      {/* Soft Gold Glow */}
       <View
         pointerEvents="none"
         style={[
@@ -57,14 +89,15 @@ export default function SearchBar({
         ]}
       />
 
-      {/* Search container */}
+      {/* Search Container */}
       <View
         style={[
           styles.container,
           isFocused && styles.containerFocused,
         ]}
       >
-        {/* Search icon */}
+
+        {/* Search Icon */}
         <View
           style={[
             styles.searchIconBox,
@@ -73,12 +106,12 @@ export default function SearchBar({
         >
           <Search
             size={19}
-            color={isFocused ? GOLD : "#7D8796"}
-            strokeWidth={2}
+            color={isFocused ? GOLD : MUTED}
+            strokeWidth={2.2}
           />
         </View>
 
-        {/* Search input */}
+        {/* Search Input */}
         <TextInput
           value={query}
           onChangeText={handleChangeText}
@@ -86,9 +119,11 @@ export default function SearchBar({
           onBlur={() => setIsFocused(false)}
           onSubmitEditing={handleSubmit}
           placeholder={searchPlaceholder}
-          placeholderTextColor="#687384"
+          placeholderTextColor="#94A3B8"
           accessibilityLabel={
-            isHindi ? "पूजा या मंदिर खोजें" : "Search Pooja or Temple"
+            isHindi
+              ? "पूजा या मंदिर खोजें"
+              : "Search Pooja or Temple"
           }
           returnKeyType="search"
           autoCapitalize="none"
@@ -98,7 +133,7 @@ export default function SearchBar({
           style={styles.input}
         />
 
-        {/* Clear button or sparkle icon */}
+        {/* Clear Button / Sparkle */}
         {query.length > 0 ? (
           <Pressable
             onPress={clearSearch}
@@ -120,14 +155,14 @@ export default function SearchBar({
         ) : (
           <View style={styles.rightIconBox}>
             <Sparkles
-              size={16}
-              color="rgba(223,174,69,0.8)"
-              strokeWidth={1.8}
+              size={17}
+              color={GOLD}
+              strokeWidth={1.9}
             />
           </View>
         )}
 
-        {/* Bottom gold accent */}
+        {/* Bottom Gold Accent */}
         <View
           pointerEvents="none"
           style={[
@@ -135,10 +170,15 @@ export default function SearchBar({
             isFocused && styles.bottomAccentFocused,
           ]}
         />
+
       </View>
     </View>
   );
 }
+
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
 
 const styles = StyleSheet.create({
   wrapper: {
@@ -146,6 +186,7 @@ const styles = StyleSheet.create({
     position: "relative",
   },
 
+  // Soft background glow
   glow: {
     position: "absolute",
     top: -3,
@@ -153,82 +194,107 @@ const styles = StyleSheet.create({
     left: 10,
     right: 10,
     borderRadius: 22,
-    backgroundColor: "rgba(223,174,69,0.025)",
+    backgroundColor: "rgba(194,139,44,0.035)",
   },
 
   glowFocused: {
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "rgba(194,139,44,0.09)",
   },
 
+  // Main Search Box
   container: {
-    height: 56,
+    height: 58,
     width: "100%",
     flexDirection: "row",
     alignItems: "center",
     overflow: "hidden",
+
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
-    backgroundColor: "rgba(11,20,33,0.98)",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.2,
-    shadowRadius: 14,
-    elevation: 4,
+    borderColor: BORDER,
+
+    backgroundColor: WHITE,
+
+    shadowColor: "#172033",
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    elevation: 3,
   },
 
+  // Focused Search Box
   containerFocused: {
-    borderColor: "rgba(223,174,69,0.45)",
-    backgroundColor: "#0D1725",
+    borderColor: GOLD,
+    backgroundColor: WHITE,
+
     shadowColor: GOLD,
-    shadowOpacity: 0.09,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    shadowOpacity: 0.12,
     shadowRadius: 12,
     elevation: 5,
   },
 
+  // Search Icon Container
   searchIconBox: {
     width: 40,
     height: 40,
-    marginLeft: 10,
+    marginLeft: 9,
+
     alignItems: "center",
     justifyContent: "center",
+
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.10)",
-    backgroundColor: "rgba(223,174,69,0.06)",
+    borderColor: "#F0E7D6",
+    backgroundColor: "#FBF8F2",
   },
 
   searchIconBoxFocused: {
-    borderColor: "rgba(223,174,69,0.28)",
-    backgroundColor: "rgba(223,174,69,0.11)",
+    borderColor: "#E8D4AC",
+    backgroundColor: "#F8F1E4",
   },
 
+  // Input Text
   input: {
     flex: 1,
     minWidth: 0,
     height: "100%",
+
     paddingHorizontal: 12,
     paddingVertical: 0,
-    color: "#FFFFFF",
-    fontSize: 13,
+
+    color: DARK,
+    fontSize: 14,
     fontWeight: "500",
   },
 
+  // Right Icon
   rightIconBox: {
     width: 36,
     height: 36,
-    marginRight: 10,
+    marginRight: 9,
+
     alignItems: "center",
     justifyContent: "center",
+
     borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.035)",
+    borderWidth: 1,
+    borderColor: "#F1E8D8",
+    backgroundColor: "#FCF9F3",
   },
 
   pressed: {
     opacity: 0.65,
-    transform: [{ scale: 0.94 }],
+    transform: [{ scale: 0.93 }],
   },
 
+  // Clear Icon
   clearIcon: {
     width: 16,
     height: 16,
@@ -239,7 +305,7 @@ const styles = StyleSheet.create({
   clearLineOne: {
     position: "absolute",
     width: 14,
-    height: 1.5,
+    height: 1.8,
     borderRadius: 2,
     backgroundColor: GOLD,
     transform: [{ rotate: "45deg" }],
@@ -248,18 +314,20 @@ const styles = StyleSheet.create({
   clearLineTwo: {
     position: "absolute",
     width: 14,
-    height: 1.5,
+    height: 1.8,
     borderRadius: 2,
     backgroundColor: GOLD,
     transform: [{ rotate: "-45deg" }],
   },
 
+  // Bottom Gold Accent
   bottomAccent: {
     position: "absolute",
     bottom: 0,
     alignSelf: "center",
     width: "0%",
-    height: 1,
+    height: 2,
+    borderRadius: 5,
     backgroundColor: GOLD,
   },
 

@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   View,
@@ -28,6 +29,7 @@ type PopularPoojaProps = {
 };
 
 const GOLD = "#DFAE45";
+const DARK = "#172033";
 
 const popularPoojas = [
   {
@@ -66,30 +68,22 @@ export default function PopularPooja({
 
   return (
     <View style={styles.section}>
-      {/* =========================================================
-          SECTION HEADER
-      ========================================================= */}
+      {/* SECTION HEADER */}
 
       <View style={styles.sectionHeader}>
         <View style={styles.headingContainer}>
           <View style={styles.eyebrowRow}>
-            <Flame
-              size={13}
-              color={GOLD}
-              strokeWidth={2.3}
-            />
+            <View style={styles.eyebrowIcon}>
+              <Flame size={12} color={GOLD} strokeWidth={2.4} />
+            </View>
 
             <Text style={styles.eyebrow}>
-              {isHindi
-                ? "भक्तों की पसंद"
-                : "DEVOTEES' CHOICE"}
+              {isHindi ? "भक्तों की पसंद" : "DEVOTEES' CHOICE"}
             </Text>
           </View>
 
           <Text style={styles.heading}>
-            {isHindi
-              ? "लोकप्रिय पूजा"
-              : "Popular Pooja"}
+            {isHindi ? "लोकप्रिय पूजा" : "Popular Pooja"}
           </Text>
 
           <Text style={styles.description}>
@@ -105,9 +99,7 @@ export default function PopularPooja({
           onPress={onMoreClick}
           accessibilityRole="button"
           accessibilityLabel={
-            isHindi
-              ? "सभी पूजा देखें"
-              : "View all poojas"
+            isHindi ? "सभी पूजा देखें" : "View all poojas"
           }
           style={({ pressed }) => [
             styles.viewAllButton,
@@ -115,46 +107,32 @@ export default function PopularPooja({
           ]}
         >
           <Text style={styles.viewAllText}>
-            {isHindi
-              ? "सभी देखें"
-              : "View All"}
+            {isHindi ? "सभी देखें" : "View All"}
           </Text>
 
-          <ChevronRight
-            size={13}
-            color={GOLD}
-          />
+          <ChevronRight size={14} color={GOLD} />
         </Pressable>
       </View>
 
-      {/* =========================================================
-          POPULAR CAROUSEL
-      ========================================================= */}
+      {/* POPULAR POOJA CAROUSEL */}
 
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={
-          styles.carouselContent
-        }
+        contentContainerStyle={styles.carouselContent}
       >
         {popularPoojas.map((item) => {
-          const displayName = isHindi
-            ? item.hindi
-            : item.name;
+          const displayName = isHindi ? item.hindi : item.name;
 
           return (
             <Pressable
               key={item.id}
               onPress={() => openPooja(item)}
               accessibilityRole="button"
-              accessibilityLabel={
-                displayName
-              }
+              accessibilityLabel={displayName}
               style={({ pressed }) => [
                 styles.card,
-                pressed &&
-                  styles.cardPressed,
+                pressed && styles.cardPressed,
               ]}
             >
               {/* IMAGE */}
@@ -166,28 +144,34 @@ export default function PopularPooja({
                 />
 
                 <Image
-                  source={{
-                    uri: item.image,
-                  }}
+                  source={{ uri: item.image }}
                   style={styles.poojaImage}
                   resizeMode="contain"
-                  accessibilityLabel={
-                    displayName
-                  }
+                  accessibilityLabel={displayName}
                 />
 
-                <View
-                  style={styles.sparkleBadge}
-                >
+                <View style={styles.sparkleBadge}>
                   <Sparkles
-                    size={10}
+                    size={11}
                     color={GOLD}
                     strokeWidth={2}
                   />
                 </View>
+
+                <View style={styles.typeBadge}>
+                  <Text style={styles.typeBadgeText}>
+                    {item.type === "online"
+                      ? isHindi
+                        ? "ऑनलाइन"
+                        : "ONLINE"
+                      : isHindi
+                        ? "ऑफलाइन"
+                        : "OFFLINE"}
+                  </Text>
+                </View>
               </View>
 
-              {/* NAME */}
+              {/* CARD CONTENT */}
 
               <View style={styles.cardContent}>
                 <Text
@@ -197,85 +181,58 @@ export default function PopularPooja({
                   {displayName}
                 </Text>
 
-                <View
-                  style={styles.bookNowRow}
-                >
-                  <View
-                    style={styles.goldDot}
-                  />
+                <View style={styles.bookNowRow}>
+                  <View style={styles.goldDot} />
 
-                  <Text
-                    style={styles.bookNowText}
-                  >
-                    {isHindi
-                      ? "अभी बुक करें"
-                      : "Book Now"}
+                  <Text style={styles.bookNowText}>
+                    {isHindi ? "अभी बुक करें" : "Book Now"}
                   </Text>
 
-                  <ChevronRight
-                    size={10}
-                    color={GOLD}
-                  />
+                  <ChevronRight size={11} color={GOLD} />
                 </View>
               </View>
             </Pressable>
           );
         })}
 
-        {/* =======================================================
-            EXPLORE MORE
-        ======================================================= */}
+        {/* EXPLORE MORE */}
 
         <Pressable
           onPress={onMoreClick}
           accessibilityRole="button"
           accessibilityLabel={
-            isHindi
-              ? "सभी 50 पूजा देखें"
-              : "Explore all 50 poojas"
+            isHindi ? "सभी 50 पूजा देखें" : "Explore all 50 poojas"
           }
           style={({ pressed }) => [
             styles.moreCard,
-            pressed &&
-              styles.cardPressed,
+            pressed && styles.cardPressed,
           ]}
         >
-          <View
-            style={styles.moreImageArea}
-          >
-            <View
-              style={styles.moreIconBox}
-            >
+          <View style={styles.moreImageArea}>
+            <View style={styles.moreIconBox}>
               <Grid2X2
-                size={24}
+                size={25}
                 color={GOLD}
                 strokeWidth={1.8}
               />
+            </View>
+
+            <View style={styles.moreSparkle}>
+              <Sparkles size={12} color={GOLD} />
             </View>
           </View>
 
           <View style={styles.cardContent}>
             <Text style={styles.moreTitle}>
-              {isHindi
-                ? "और देखें"
-                : "Explore More"}
+              {isHindi ? "और देखें" : "Explore More"}
             </Text>
 
-            <View
-              style={styles.bookNowRow}
-            >
-              <Text
-                style={styles.moreSubtitle}
-              >
-                {isHindi
-                  ? "50 पूजा"
-                  : "50 Poojas"}
+            <View style={styles.bookNowRow}>
+              <Text style={styles.moreSubtitle}>
+                {isHindi ? "50 पूजा" : "50 Poojas"}
               </Text>
 
-              <ChevronRight
-                size={10}
-                color={GOLD}
-              />
+              <ChevronRight size={11} color={GOLD} />
             </View>
           </View>
         </Pressable>
@@ -284,9 +241,7 @@ export default function PopularPooja({
       {/* SWIPE HINT */}
 
       <View style={styles.swipeHint}>
-        <View
-          style={styles.activeHintLine}
-        />
+        <View style={styles.activeHintLine} />
 
         <Text style={styles.swipeHintText}>
           {isHindi
@@ -294,9 +249,7 @@ export default function PopularPooja({
             : "Swipe to explore"}
         </Text>
 
-        <View
-          style={styles.inactiveHintLine}
-        />
+        <View style={styles.inactiveHintLine} />
       </View>
     </View>
   );
@@ -306,13 +259,14 @@ const styles = StyleSheet.create({
   section: {
     width: "100%",
     marginTop: 10,
+    backgroundColor: "#FFFFFF",
   },
 
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 17,
+    marginBottom: 16,
     gap: 8,
   },
 
@@ -327,25 +281,34 @@ const styles = StyleSheet.create({
     gap: 6,
   },
 
+  eyebrowIcon: {
+    width: 21,
+    height: 21,
+    borderRadius: 7,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF6E5",
+  },
+
   eyebrow: {
-    color: GOLD,
+    color: "#B78327",
     fontSize: 9,
     fontWeight: "800",
-    letterSpacing: 1.5,
+    letterSpacing: 1.3,
   },
 
   heading: {
     marginTop: 5,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 21,
-    lineHeight: 27,
+    lineHeight: 28,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
 
   description: {
     marginTop: 3,
-    color: "#8993A3",
+    color: "#818A98",
     fontSize: 10,
     lineHeight: 15,
     fontWeight: "500",
@@ -355,81 +318,73 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 2,
-    paddingHorizontal: 10,
+    gap: 3,
+    paddingHorizontal: 11,
     paddingVertical: 9,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor:
-      "rgba(223,174,69,0.24)",
-    backgroundColor:
-      "rgba(223,174,69,0.07)",
+    borderColor: "#F0DDB8",
+    backgroundColor: "#FFFAF0",
   },
 
   viewAllText: {
-    color: GOLD,
+    color: "#B78327",
     fontSize: 9,
     fontWeight: "800",
   },
 
   carouselContent: {
     paddingHorizontal: 1,
-    paddingBottom: 5,
+    paddingBottom: 7,
     gap: 11,
   },
 
   card: {
-    width: 108,
+    width: 112,
     padding: 8,
-    borderRadius: 22,
+    borderRadius: 19,
     borderWidth: 1,
-    borderColor:
-      "rgba(255,255,255,0.075)",
-    backgroundColor: "#0D1928",
-    shadowColor: "#000000",
+    borderColor: "#F0E8DA",
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#9B7A40",
     shadowOffset: {
       width: 0,
-      height: 7,
+      height: 4,
     },
-    shadowOpacity: 0.22,
-    shadowRadius: 12,
-    elevation: 4,
+    shadowOpacity: 0.09,
+    shadowRadius: 9,
+    elevation: 3,
   },
 
   cardPressed: {
     opacity: 0.88,
-    transform: [
-      {
-        scale: 0.96,
-      },
-    ],
+    transform: [{ scale: 0.96 }],
   },
 
   imageArea: {
-    height: 92,
+    height: 94,
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
-    borderRadius: 17,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor:
-      "rgba(223,174,69,0.18)",
-    backgroundColor: "#111E30",
+    borderColor: "#F2E7D1",
+    backgroundColor: "#FFFAF0",
   },
 
   imageGlow: {
     position: "absolute",
-    width: 65,
-    height: 65,
+    width: 66,
+    height: 66,
     borderRadius: 40,
-    backgroundColor:
-      "rgba(223,174,69,0.12)",
+    backgroundColor: "#F8E8C5",
+    opacity: 0.55,
   },
 
   poojaImage: {
-    width: 72,
-    height: 72,
+    width: 76,
+    height: 76,
   },
 
   sparkleBadge: {
@@ -442,21 +397,38 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor:
-      "rgba(223,174,69,0.24)",
-    backgroundColor:
-      "rgba(4,9,16,0.8)",
+    borderColor: "#F0DDB8",
+    backgroundColor: "#FFFFFF",
+  },
+
+  typeBadge: {
+    position: "absolute",
+    bottom: 5,
+    left: 5,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 6,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#F0E5D2",
+  },
+
+  typeBadgeText: {
+    color: "#A77A2C",
+    fontSize: 6,
+    fontWeight: "900",
+    letterSpacing: 0.4,
   },
 
   cardContent: {
     paddingHorizontal: 1,
-    paddingTop: 11,
+    paddingTop: 10,
     paddingBottom: 4,
   },
 
   poojaName: {
     minHeight: 30,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 11,
     lineHeight: 15,
     fontWeight: "800",
@@ -472,45 +444,43 @@ const styles = StyleSheet.create({
   },
 
   goldDot: {
-    width: 3,
-    height: 3,
+    width: 4,
+    height: 4,
     borderRadius: 2,
     backgroundColor: GOLD,
   },
 
   bookNowText: {
-    color: "#929CAB",
+    color: "#737D8D",
     fontSize: 8,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 
   moreCard: {
-    width: 108,
+    width: 112,
     padding: 8,
-    borderRadius: 22,
+    borderRadius: 19,
     borderWidth: 1,
-    borderColor:
-      "rgba(223,174,69,0.26)",
-    backgroundColor: "#15150F",
-    shadowColor: "#000000",
+    borderColor: "#EEDDBD",
+    backgroundColor: "#FFFCF6",
+    shadowColor: "#9B7A40",
     shadowOffset: {
       width: 0,
-      height: 7,
+      height: 4,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 9,
+    elevation: 3,
   },
 
   moreImageArea: {
-    height: 92,
+    height: 94,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 17,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor:
-      "rgba(223,174,69,0.20)",
-    backgroundColor: "#1A1B17",
+    borderColor: "#F0E2C5",
+    backgroundColor: "#FFF7E8",
   },
 
   moreIconBox: {
@@ -518,17 +488,21 @@ const styles = StyleSheet.create({
     height: 49,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 17,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor:
-      "rgba(223,174,69,0.30)",
-    backgroundColor:
-      "rgba(223,174,69,0.10)",
+    borderColor: "#EBD4A7",
+    backgroundColor: "#FFFFFF",
+  },
+
+  moreSparkle: {
+    position: "absolute",
+    top: 9,
+    right: 10,
   },
 
   moreTitle: {
     minHeight: 30,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 11,
     lineHeight: 15,
     fontWeight: "800",
@@ -536,9 +510,9 @@ const styles = StyleSheet.create({
   },
 
   moreSubtitle: {
-    color: GOLD,
+    color: "#B78327",
     fontSize: 8,
-    fontWeight: "700",
+    fontWeight: "800",
   },
 
   swipeHint: {
@@ -546,19 +520,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
-    marginTop: 10,
+    marginTop: 9,
   },
 
   activeHintLine: {
     width: 19,
     height: 3,
     borderRadius: 3,
-    backgroundColor:
-      "rgba(223,174,69,0.55)",
+    backgroundColor: "rgba(223,174,69,0.65)",
   },
 
   swipeHintText: {
-    color: "#697485",
+    color: "#929AA6",
     fontSize: 8,
     fontWeight: "500",
   },
@@ -567,8 +540,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 3,
     borderRadius: 3,
-    backgroundColor:
-      "rgba(255,255,255,0.14)",
+    backgroundColor: "#E7E9ED",
   },
 
   pressed: {

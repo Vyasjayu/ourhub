@@ -21,18 +21,28 @@ import {
 
 import { useLanguage } from "@/context/LanguageContext";
 
+// --------------------------------------------------
+// PREMIUM WHITE & GOLD THEME
+// --------------------------------------------------
+
 const C = {
-  background: "#071321",
-  card: "#0D1B2B",
-  cardLight: "#122338",
-  gold: "#F4C542",
-  goldLight: "#FFD96A",
+  background: "#FFFFFF",
+  card: "#FFFFFF",
+  cardLight: "#FBF8F0",
+  gold: "#B88722",
+  goldLight: "#D4A63C",
   white: "#FFFFFF",
-  text: "#DCE5F0",
-  muted: "#94A3B8",
-  border: "rgba(244,197,66,0.20)",
-  dot: "#334155",
+  text: "#172B45",
+  muted: "#7B8797",
+  border: "#E8ECF2",
+  softGold: "#FBF7EC",
+  dot: "#D5DBE4",
+  green: "#16865B",
 };
+
+// --------------------------------------------------
+// TESTIMONIALS
+// --------------------------------------------------
 
 const testimonials = [
   {
@@ -82,6 +92,10 @@ const testimonials = [
   },
 ];
 
+// --------------------------------------------------
+// MAIN COMPONENT
+// --------------------------------------------------
+
 export default function Testimonials() {
   const { language } = useLanguage();
   const isHindi = language === "hi";
@@ -114,7 +128,10 @@ export default function Testimonials() {
       : "Your feedback helps us serve you better.",
   };
 
-  // Automatic slider
+  // --------------------------------------------------
+  // AUTOMATIC SLIDER
+  // --------------------------------------------------
+
   useEffect(() => {
     const timer = setInterval(() => {
       const nextIndex = (activeIndex + 1) % testimonials.length;
@@ -130,12 +147,14 @@ export default function Testimonials() {
     return () => clearInterval(timer);
   }, [activeIndex, itemWidth]);
 
-  // Update active pagination dot
+  // --------------------------------------------------
+  // PAGINATION
+  // --------------------------------------------------
+
   const handleScrollEnd = (
     event: NativeSyntheticEvent<NativeScrollEvent>
   ) => {
     const offsetX = event.nativeEvent.contentOffset.x;
-
     const nextIndex = Math.round(offsetX / itemWidth);
 
     setActiveIndex(
@@ -143,13 +162,17 @@ export default function Testimonials() {
     );
   };
 
+  // --------------------------------------------------
+  // STAR RATING
+  // --------------------------------------------------
+
   const renderStars = (rating: number) => {
     return (
       <View style={styles.ratingRow}>
         {Array.from({ length: 5 }).map((_, index) => (
           <Star
             key={index}
-            size={14}
+            size={13}
             color={index < rating ? C.gold : C.dot}
             fill={index < rating ? C.gold : "transparent"}
             strokeWidth={2}
@@ -159,6 +182,10 @@ export default function Testimonials() {
     );
   };
 
+  // --------------------------------------------------
+  // RENDER
+  // --------------------------------------------------
+
   return (
     <View style={styles.container}>
 
@@ -167,10 +194,11 @@ export default function Testimonials() {
       <View style={styles.headingContainer}>
         <View style={styles.headingBadge}>
           <MessageSquareQuote
-            size={13}
+            size={14}
             color={C.gold}
             strokeWidth={2.2}
           />
+
           <Text style={styles.badgeText}>
             {heading.badge}
           </Text>
@@ -186,11 +214,13 @@ export default function Testimonials() {
 
         <View style={styles.headingDivider}>
           <View style={styles.dividerLine} />
+
           <Star
-            size={12}
+            size={13}
             color={C.gold}
             fill={C.gold}
           />
+
           <View style={styles.dividerLine} />
         </View>
       </View>
@@ -244,7 +274,7 @@ export default function Testimonials() {
 
           const opacity = scrollX.interpolate({
             inputRange,
-            outputRange: [0.75, 1, 0.75],
+            outputRange: [0.78, 1, 0.78],
             extrapolate: "clamp",
           });
 
@@ -259,6 +289,7 @@ export default function Testimonials() {
                 },
               ]}
             >
+
               {/* CARD TOP */}
 
               <View style={styles.cardTop}>
@@ -266,12 +297,13 @@ export default function Testimonials() {
                   <Quote
                     size={23}
                     color={C.gold}
-                    fill="rgba(244,197,66,0.12)"
+                    fill="#F2E4C4"
                   />
                 </View>
 
                 <View style={styles.ratingBadge}>
                   {renderStars(item.rating)}
+
                   <Text style={styles.ratingText}>
                     5.0
                   </Text>
@@ -308,8 +340,9 @@ export default function Testimonials() {
                   <View style={styles.locationRow}>
                     <MapPin
                       size={11}
-                      color={C.muted}
+                      color={C.gold}
                     />
+
                     <Text style={styles.city}>
                       {item.city}
                     </Text>
@@ -326,7 +359,7 @@ export default function Testimonials() {
                 </View>
               </View>
 
-              {/* CARD BOTTOM DECORATION */}
+              {/* CARD DECORATION */}
 
               <View style={styles.cardGlow} />
             </Animated.View>
@@ -348,7 +381,7 @@ export default function Testimonials() {
         ))}
       </View>
 
-      {/* BOTTOM FEEDBACK STRIP */}
+      {/* FEEDBACK STRIP */}
 
       <View style={styles.feedbackStrip}>
         <View style={styles.feedbackIcon}>
@@ -381,13 +414,18 @@ export default function Testimonials() {
   );
 }
 
+// --------------------------------------------------
+// PREMIUM WHITE THEME STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   container: {
     marginTop: 26,
     marginBottom: 20,
+    backgroundColor: C.background,
   },
 
-  // Heading
+  // HEADING
 
   headingContainer: {
     alignItems: "center",
@@ -402,20 +440,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     paddingVertical: 7,
     borderRadius: 30,
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.softGold,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#EBDDBD",
   },
 
   badgeText: {
     color: C.gold,
     fontSize: 10,
     fontWeight: "900",
-    letterSpacing: 1.2,
+    letterSpacing: 1.1,
   },
 
   title: {
-    color: C.white,
+    color: C.text,
     fontSize: 23,
     lineHeight: 31,
     fontWeight: "900",
@@ -442,10 +480,10 @@ const styles = StyleSheet.create({
   dividerLine: {
     width: 35,
     height: 1,
-    backgroundColor: C.border,
+    backgroundColor: "#E8D8B5",
   },
 
-  // Review Card
+  // REVIEW CARD
 
   card: {
     backgroundColor: C.card,
@@ -455,6 +493,15 @@ const styles = StyleSheet.create({
     borderColor: C.border,
     overflow: "hidden",
     minHeight: 205,
+
+    shadowColor: "#172B45",
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    elevation: 3,
   },
 
   cardTop: {
@@ -464,10 +511,10 @@ const styles = StyleSheet.create({
   },
 
   quoteIcon: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     borderRadius: 13,
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.softGold,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -478,10 +525,10 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 9,
     paddingVertical: 7,
-    backgroundColor: "rgba(244,197,66,0.09)",
+    backgroundColor: "#FFFCF5",
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.13)",
+    borderColor: "#F0E5CD",
   },
 
   ratingRow: {
@@ -507,11 +554,11 @@ const styles = StyleSheet.create({
 
   cardDivider: {
     height: 1,
-    backgroundColor: "rgba(148,163,184,0.13)",
+    backgroundColor: C.border,
     marginVertical: 14,
   },
 
-  // User Details
+  // CUSTOMER DETAILS
 
   userRow: {
     flexDirection: "row",
@@ -524,7 +571,7 @@ const styles = StyleSheet.create({
     height: 43,
     borderRadius: 15,
     borderWidth: 1.5,
-    borderColor: C.gold,
+    borderColor: C.goldLight,
     backgroundColor: C.cardLight,
   },
 
@@ -534,7 +581,7 @@ const styles = StyleSheet.create({
   },
 
   userName: {
-    color: C.white,
+    color: C.text,
     fontSize: 13,
     fontWeight: "800",
   },
@@ -557,13 +604,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 7,
     borderRadius: 9,
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.softGold,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.15)",
+    borderColor: "#EBDDBD",
   },
 
   serviceText: {
-    color: C.goldLight,
+    color: C.gold,
     fontSize: 9,
     fontWeight: "800",
   },
@@ -573,12 +620,12 @@ const styles = StyleSheet.create({
     width: 95,
     height: 95,
     borderRadius: 50,
-    backgroundColor: "rgba(244,197,66,0.035)",
+    backgroundColor: "#FFF9EC",
     top: -55,
     right: -35,
   },
 
-  // Pagination
+  // PAGINATION
 
   pagination: {
     flexDirection: "row",
@@ -601,7 +648,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.gold,
   },
 
-  // Feedback Strip
+  // FEEDBACK STRIP
 
   feedbackStrip: {
     flexDirection: "row",
@@ -609,18 +656,27 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     paddingHorizontal: 13,
     paddingVertical: 12,
-    backgroundColor: C.card,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.13)",
+    borderColor: "#E8ECF2",
     borderRadius: 16,
     gap: 11,
+
+    shadowColor: "#172B45",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.045,
+    shadowRadius: 8,
+    elevation: 2,
   },
 
   feedbackIcon: {
-    width: 37,
-    height: 37,
+    width: 38,
+    height: 38,
     borderRadius: 12,
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.softGold,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -630,7 +686,7 @@ const styles = StyleSheet.create({
   },
 
   feedbackTitle: {
-    color: C.white,
+    color: C.text,
     fontSize: 11,
     fontWeight: "800",
   },
@@ -642,10 +698,10 @@ const styles = StyleSheet.create({
   },
 
   feedbackStars: {
-    width: 29,
-    height: 29,
+    width: 30,
+    height: 30,
     borderRadius: 10,
-    backgroundColor: "rgba(244,197,66,0.10)",
+    backgroundColor: C.softGold,
     justifyContent: "center",
     alignItems: "center",
   },

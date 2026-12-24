@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   Alert,
@@ -32,15 +31,30 @@ import {
 
 import { useLanguage } from "../../src/context/LanguageContext";
 
-const GOLD = "#DFAE45";
-const BG = "#07111D";
-const CARD = "#0C1725";
-const MUTED = "#98A3B3";
-const GREEN = "#34D399";
-const RED = "#F87171";
+// --------------------------------------------------
+// COLORS - PREMIUM WHITE THEME
+// --------------------------------------------------
+
+const GOLD = "#C9962D";
+const GOLD_LIGHT = "#E0B34D";
+
+const BG = "#F5F7FB";
+const CARD = "#FFFFFF";
+const TEXT = "#172B45";
+const MUTED = "#68778B";
+const SUBTLE = "#8995A6";
+const BORDER = "#E7ECF3";
+
+const GREEN = "#159B69";
+const RED = "#DC5555";
+const BLUE = "#4778B8";
 
 const EMAIL = "support@ourhubservices.com";
 const PHONE = "+918878632431";
+
+// --------------------------------------------------
+// TRANSLATIONS
+// --------------------------------------------------
 
 const translations = {
   en: {
@@ -320,11 +334,23 @@ const translations = {
   },
 };
 
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
+
+type Language = "en" | "hi";
+
 type IconComponent = React.ComponentType<{
   size?: number;
   color?: string;
   strokeWidth?: number;
 }>;
+
+type Rule = (typeof translations.en.rules)[number];
+
+// --------------------------------------------------
+// REUSABLE COMPONENTS
+// --------------------------------------------------
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <Text style={styles.eyebrow}>{children}</Text>;
@@ -343,7 +369,9 @@ function SectionTitle({
     <View style={styles.sectionHeading}>
       <Eyebrow>{eyebrow}</Eyebrow>
       <Text style={styles.sectionTitle}>{title}</Text>
-      {subtitle ? <Text style={styles.sectionSubtitle}>{subtitle}</Text> : null}
+      {subtitle ? (
+        <Text style={styles.sectionSubtitle}>{subtitle}</Text>
+      ) : null}
     </View>
   );
 }
@@ -363,7 +391,11 @@ function IconBox({
     <View
       style={[
         styles.iconBox,
-        { width: boxSize, height: boxSize, borderRadius: 15 },
+        {
+          width: boxSize,
+          height: boxSize,
+          borderRadius: 15,
+        },
       ]}
     >
       <Icon size={size} color={color} strokeWidth={1.8} />
@@ -385,13 +417,7 @@ function Panel({
   return <View style={[styles.panel, style]}>{children}</View>;
 }
 
-function RuleCard({
-  rule,
-  isHindi,
-}: {
-  rule: (typeof translations.en.rules)[number];
-  isHindi: boolean;
-}) {
+function RuleCard({ rule }: { rule: Rule }) {
   const index = translations.en.rules.findIndex(
     (item) => item.time === rule.time
   );
@@ -406,14 +432,17 @@ function RuleCard({
     <View
       style={[
         styles.ruleCard,
-        { borderColor: `${accent}30`, backgroundColor: `${accent}08` },
+        {
+          borderColor: `${accent}35`,
+          backgroundColor: CARD,
+        },
       ]}
     >
       <View
         style={[
           styles.ruleIcon,
           {
-            borderColor: `${accent}30`,
+            borderColor: `${accent}35`,
             backgroundColor: `${accent}12`,
           },
         ]}
@@ -424,7 +453,13 @@ function RuleCard({
       <View style={styles.ruleContent}>
         <View style={styles.ruleMeta}>
           <Text style={styles.timeLabel}>{rule.time}</Text>
-          <View style={[styles.badge, { backgroundColor: `${accent}16` }]}>
+
+          <View
+            style={[
+              styles.badge,
+              { backgroundColor: `${accent}15` },
+            ]}
+          >
             <Text style={[styles.badgeText, { color: accent }]}>
               {rule.badge}
             </Text>
@@ -455,6 +490,7 @@ function ProcessStep({
         <View style={styles.stepNumber}>
           <Text style={styles.stepNumberText}>{number}</Text>
         </View>
+
         {!last && <View style={styles.stepLine} />}
       </View>
 
@@ -466,12 +502,16 @@ function ProcessStep({
   );
 }
 
+// --------------------------------------------------
+// MAIN SCREEN
+// --------------------------------------------------
+
 export default function CancellationPolicyScreen() {
   const router = useRouter();
   const { language } = useLanguage();
 
   const isHindi = language === "hi";
-  const t = isHindi ? translations.hi : translations.en;
+  const t = translations[isHindi ? "hi" : "en"];
 
   const openLink = async (url: string) => {
     try {
@@ -489,7 +529,10 @@ export default function CancellationPolicyScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar
+        barStyle="dark-content"
+        
+      />
 
       <ScrollView
         style={styles.screen}
@@ -497,14 +540,19 @@ export default function CancellationPolicyScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* HERO */}
+
         <LinearGradient
-          colors={["#172536", "#0C1724", "#080F18"]}
+          colors={["#FFFFFF", "#FFFCF4", "#FFF8E8"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.hero}
         >
           <View style={styles.heroTop}>
-            <IconBox icon={CalendarClock} size={27} boxSize={58} />
+            <IconBox
+              icon={CalendarClock}
+              size={27}
+              boxSize={58}
+            />
 
             <View style={styles.trustPill}>
               <ShieldCheck size={13} color={GREEN} />
@@ -530,10 +578,12 @@ export default function CancellationPolicyScreen() {
               <CalendarClock size={19} color={GOLD} />
               <Text style={styles.statText}>{t.stat1}</Text>
             </View>
+
             <View style={styles.statCard}>
               <WalletCards size={19} color={GOLD} />
               <Text style={styles.statText}>{t.stat2}</Text>
             </View>
+
             <View style={styles.statCard}>
               <ShieldCheck size={19} color={GOLD} />
               <Text style={styles.statText}>{t.stat3}</Text>
@@ -542,9 +592,11 @@ export default function CancellationPolicyScreen() {
         </LinearGradient>
 
         {/* INTRODUCTION */}
+
         <Panel style={styles.introPanel}>
           <View style={styles.inlineHeading}>
             <IconBox icon={FileCheck2} />
+
             <View style={styles.flexOne}>
               <Eyebrow>{t.introEyebrow}</Eyebrow>
               <Text style={styles.cardHeading}>{t.introTitle}</Text>
@@ -557,6 +609,7 @@ export default function CancellationPolicyScreen() {
         </Panel>
 
         {/* CANCELLATION TIMELINE */}
+
         <View style={styles.section}>
           <SectionTitle
             eyebrow={t.cancellationEyebrow}
@@ -566,26 +619,26 @@ export default function CancellationPolicyScreen() {
 
           <View style={styles.ruleList}>
             {t.rules.map((rule) => (
-              <RuleCard
-                key={rule.time}
-                rule={rule}
-                isHindi={isHindi}
-              />
+              <RuleCard key={rule.time} rule={rule} />
             ))}
           </View>
         </View>
 
         {/* 24 HOUR HIGHLIGHT */}
+
         <LinearGradient
-          colors={["#192535", "#0B1420"]}
+          colors={["#FFFDF8", "#FFF6E5"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.highlightCard}
         >
           <IconBox icon={Clock3} size={25} boxSize={56} />
+
           <View style={styles.flexOne}>
             <Eyebrow>{t.rememberEyebrow}</Eyebrow>
-            <Text style={styles.highlightTitle}>{t.rememberTitle}</Text>
+            <Text style={styles.highlightTitle}>
+              {t.rememberTitle}
+            </Text>
             <Text style={styles.smallText}>
               {t.rememberDescription}
             </Text>
@@ -593,6 +646,7 @@ export default function CancellationPolicyScreen() {
         </LinearGradient>
 
         {/* HOW TO CANCEL */}
+
         <View style={styles.section}>
           <SectionTitle
             eyebrow={t.processEyebrow}
@@ -613,12 +667,13 @@ export default function CancellationPolicyScreen() {
         </View>
 
         {/* PROVIDER CANCELLATION */}
+
         <Panel
           style={[
             styles.featurePanel,
             {
-              borderColor: `${GREEN}25`,
-              backgroundColor: `${GREEN}07`,
+              borderColor: `${GREEN}35`,
+              backgroundColor: "#F4FBF7",
             },
           ]}
         >
@@ -626,17 +681,27 @@ export default function CancellationPolicyScreen() {
             <View
               style={[
                 styles.iconBox,
-                { backgroundColor: `${GREEN}14`, borderColor: `${GREEN}20` },
+                {
+                  backgroundColor: `${GREEN}12`,
+                  borderColor: `${GREEN}30`,
+                },
               ]}
             >
-              <UserRoundX size={21} color={GREEN} strokeWidth={1.8} />
+              <UserRoundX
+                size={21}
+                color={GREEN}
+                strokeWidth={1.8}
+              />
             </View>
 
             <View style={styles.flexOne}>
               <Text style={[styles.eyebrow, { color: GREEN }]}>
                 {t.providerEyebrow}
               </Text>
-              <Text style={styles.cardHeading}>{t.providerTitle}</Text>
+
+              <Text style={styles.cardHeading}>
+                {t.providerTitle}
+              </Text>
             </View>
           </View>
 
@@ -648,12 +713,20 @@ export default function CancellationPolicyScreen() {
         </Panel>
 
         {/* CANCELLATION CHARGES */}
+
         <Panel style={styles.sectionPanel}>
           <View style={styles.inlineHeading}>
-            <IconBox icon={WalletCards} boxSize={42} size={20} />
+            <IconBox
+              icon={WalletCards}
+              boxSize={42}
+              size={20}
+            />
+
             <View style={styles.flexOne}>
               <Eyebrow>{t.chargesEyebrow}</Eyebrow>
-              <Text style={styles.cardHeading}>{t.chargesTitle}</Text>
+              <Text style={styles.cardHeading}>
+                {t.chargesTitle}
+              </Text>
             </View>
           </View>
 
@@ -661,19 +734,23 @@ export default function CancellationPolicyScreen() {
 
           <View style={styles.noticeBox}>
             <AlertCircle size={18} color={GOLD} />
+
             <View style={styles.flexOne}>
-              <Text style={styles.smallText}>{t.chargesNotice}</Text>
+              <Text style={styles.smallText}>
+                {t.chargesNotice}
+              </Text>
             </View>
           </View>
         </Panel>
 
         {/* NO SHOW */}
+
         <Panel
           style={[
             styles.featurePanel,
             {
-              borderColor: `${RED}25`,
-              backgroundColor: `${RED}06`,
+              borderColor: `${RED}30`,
+              backgroundColor: "#FFF7F7",
             },
           ]}
         >
@@ -681,16 +758,27 @@ export default function CancellationPolicyScreen() {
             <View
               style={[
                 styles.iconBox,
-                { backgroundColor: `${RED}14`, borderColor: `${RED}20` },
+                {
+                  backgroundColor: `${RED}12`,
+                  borderColor: `${RED}30`,
+                },
               ]}
             >
-              <MapPin size={21} color={RED} strokeWidth={1.8} />
+              <MapPin
+                size={21}
+                color={RED}
+                strokeWidth={1.8}
+              />
             </View>
+
             <View style={styles.flexOne}>
               <Text style={[styles.eyebrow, { color: RED }]}>
                 {t.noShowEyebrow}
               </Text>
-              <Text style={styles.cardHeading}>{t.noShowTitle}</Text>
+
+              <Text style={styles.cardHeading}>
+                {t.noShowTitle}
+              </Text>
             </View>
           </View>
 
@@ -702,6 +790,7 @@ export default function CancellationPolicyScreen() {
         </Panel>
 
         {/* EXCEPTIONS */}
+
         <View style={styles.section}>
           <SectionTitle
             eyebrow={t.exceptionsEyebrow}
@@ -717,6 +806,7 @@ export default function CancellationPolicyScreen() {
                     {index + 1}
                   </Text>
                 </View>
+
                 <View style={styles.flexOne}>
                   <Text style={styles.bodyText}>{item}</Text>
                 </View>
@@ -726,15 +816,21 @@ export default function CancellationPolicyScreen() {
         </View>
 
         {/* REFUND CONNECTION */}
+
         <LinearGradient
-          colors={["#172332", "#0A121C"]}
+          colors={["#FFFFFF", "#F5F8FD"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
           style={styles.refundPanel}
         >
           <View style={styles.inlineHeading}>
             <IconBox icon={RefreshCcw} />
+
             <View style={styles.flexOne}>
               <Eyebrow>{t.refundEyebrow}</Eyebrow>
-              <Text style={styles.cardHeading}>{t.refundTitle}</Text>
+              <Text style={styles.cardHeading}>
+                {t.refundTitle}
+              </Text>
             </View>
           </View>
 
@@ -744,6 +840,7 @@ export default function CancellationPolicyScreen() {
 
           <View style={styles.refundTimeBox}>
             <Clock3 size={20} color={GOLD} />
+
             <View style={styles.flexOne}>
               <Text style={styles.smallText}>
                 {t.refundTimeline}
@@ -753,10 +850,18 @@ export default function CancellationPolicyScreen() {
         </LinearGradient>
 
         {/* IMPORTANT */}
+
         <Panel style={styles.importantPanel}>
           <View style={styles.inlineHeading}>
-            <IconBox icon={AlertCircle} boxSize={42} size={20} />
-            <Text style={styles.cardHeading}>{t.importantTitle}</Text>
+            <IconBox
+              icon={AlertCircle}
+              boxSize={42}
+              size={20}
+            />
+
+            <Text style={styles.cardHeading}>
+              {t.importantTitle}
+            </Text>
           </View>
 
           <BodyText>{t.importantText1}</BodyText>
@@ -767,16 +872,26 @@ export default function CancellationPolicyScreen() {
         </Panel>
 
         {/* SUPPORT CTA */}
+
         <LinearGradient
-          colors={["#172536", "#0A121C", "#080F17"]}
+          colors={["#FFFFFF", "#FFF9ED", "#F8FAFD"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
           style={styles.supportCard}
         >
           <View style={styles.supportIcon}>
-            <HelpCircle size={27} color={GOLD} strokeWidth={1.8} />
+            <HelpCircle
+              size={27}
+              color={GOLD}
+              strokeWidth={1.8}
+            />
           </View>
 
           <Eyebrow>{t.supportEyebrow}</Eyebrow>
-          <Text style={styles.supportTitle}>{t.supportTitle}</Text>
+
+          <Text style={styles.supportTitle}>
+            {t.supportTitle}
+          </Text>
 
           <Text style={styles.supportDescription}>
             {t.supportDescription}
@@ -793,6 +908,7 @@ export default function CancellationPolicyScreen() {
               accessibilityLabel={t.emailButton}
             >
               <Mail size={17} color={GOLD} />
+
               <Text style={styles.emailButtonText}>
                 {t.emailButton}
               </Text>
@@ -811,7 +927,8 @@ export default function CancellationPolicyScreen() {
                 <Text style={styles.callButtonText}>
                   {t.callButton}
                 </Text>
-                <ArrowRight size={16} color="#080B10" />
+
+                <ArrowRight size={16} color="#FFFFFF" />
               </View>
             </Pressable>
           </View>
@@ -822,17 +939,30 @@ export default function CancellationPolicyScreen() {
           </View>
 
           <View style={styles.contactDetails}>
-            <Text style={styles.contactText}>+91 88786 32431</Text>
+            <Text style={styles.contactText}>
+              +91 88786 32431
+            </Text>
           </View>
         </LinearGradient>
 
         {/* RELATED POLICIES */}
+
         <Panel style={styles.relatedPanel}>
           <View style={styles.inlineHeading}>
-            <IconBox icon={FileCheck2} boxSize={40} size={19} />
+            <IconBox
+              icon={FileCheck2}
+              boxSize={40}
+              size={19}
+            />
+
             <View style={styles.flexOne}>
-              <Text style={styles.cardTitle}>{t.relatedTitle}</Text>
-              <Text style={styles.miniText}>{t.relatedSubtitle}</Text>
+              <Text style={styles.cardTitle}>
+                {t.relatedTitle}
+              </Text>
+
+              <Text style={styles.miniText}>
+                {t.relatedSubtitle}
+              </Text>
             </View>
           </View>
 
@@ -844,7 +974,10 @@ export default function CancellationPolicyScreen() {
             ]}
             accessibilityRole="button"
           >
-            <Text style={styles.policyLinkText}>{t.termsLink}</Text>
+            <Text style={styles.policyLinkText}>
+              {t.termsLink}
+            </Text>
+
             <ArrowRight size={16} color={GOLD} />
           </Pressable>
 
@@ -856,21 +989,34 @@ export default function CancellationPolicyScreen() {
             ]}
             accessibilityRole="button"
           >
-            <Text style={styles.policyLinkText}>{t.refundLink}</Text>
+            <Text style={styles.policyLinkText}>
+              {t.refundLink}
+            </Text>
+
             <ArrowRight size={16} color={GOLD} />
           </Pressable>
         </Panel>
 
         {/* BRAND FOOTER */}
+
         <View style={styles.footer}>
           <View style={styles.brandMark}>
             <Text style={styles.brandMarkText}>OH</Text>
           </View>
 
-          <Text style={styles.brandName}>OurHub Services</Text>
-          <Text style={styles.brandTagline}>{t.footerTagline}</Text>
+          <Text style={styles.brandName}>
+            OurHub Services
+          </Text>
+
+          <Text style={styles.brandTagline}>
+            {t.footerTagline}
+          </Text>
+
           <View style={styles.footerDivider} />
-          <Text style={styles.footerCaption}>{t.footerCaption}</Text>
+
+          <Text style={styles.footerCaption}>
+            {t.footerCaption}
+          </Text>
         </View>
 
         <View style={styles.bottomSpace} />
@@ -879,65 +1025,86 @@ export default function CancellationPolicyScreen() {
   );
 }
 
+// --------------------------------------------------
+// STYLES - PREMIUM WHITE THEME
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: BG,
   },
+
   screen: {
     flex: 1,
     backgroundColor: BG,
   },
+
   content: {
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 24,
   },
+
   flexOne: {
     flex: 1,
     minWidth: 0,
   },
 
+  // HERO
+
   hero: {
     padding: 20,
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: `${GOLD}35`,
+    borderColor: `${GOLD}45`,
     overflow: "hidden",
+    backgroundColor: CARD,
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.10,
+    shadowRadius: 14,
+    elevation: 3,
   },
+
   heroTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 10,
   },
+
   iconBox: {
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: `${GOLD}12`,
+    backgroundColor: `${GOLD}13`,
     borderWidth: 1,
-    borderColor: `${GOLD}28`,
+    borderColor: `${GOLD}35`,
   },
+
   trustPill: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
     borderWidth: 1,
-    borderColor: `${GREEN}30`,
-    backgroundColor: `${GREEN}0C`,
+    borderColor: `${GREEN}35`,
+    backgroundColor: "#EFFAF4",
     borderRadius: 30,
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
+
   trustText: {
     color: GREEN,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.8,
   },
+
   heroCopy: {
     marginTop: 27,
   },
+
   eyebrow: {
     color: GOLD,
     fontSize: 10,
@@ -945,119 +1112,149 @@ const styles = StyleSheet.create({
     letterSpacing: 1.6,
     lineHeight: 16,
   },
+
   heroTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 33,
     fontWeight: "900",
     lineHeight: 39,
     letterSpacing: -0.9,
     marginTop: 9,
   },
+
   goldText: {
     color: GOLD,
   },
+
   heroDescription: {
     color: MUTED,
     fontSize: 12,
     lineHeight: 21,
     marginTop: 14,
   },
+
   statsRow: {
     flexDirection: "row",
     gap: 8,
     marginTop: 23,
   },
+
   statCard: {
     flex: 1,
     minHeight: 78,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: "rgba(255,255,255,0.035)",
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
     paddingHorizontal: 3,
     paddingVertical: 10,
   },
+
   statText: {
-    color: "#ADB6C3",
+    color: TEXT,
     fontSize: 8,
     fontWeight: "800",
     textAlign: "center",
     letterSpacing: 0.25,
   },
 
+  // COMMON PANELS
+
   panel: {
     backgroundColor: CARD,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
+    borderColor: BORDER,
     padding: 17,
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.055,
+    shadowRadius: 9,
+    elevation: 2,
   },
+
   introPanel: {
     marginTop: 22,
     padding: 18,
   },
+
   inlineHeading: {
     flexDirection: "row",
     alignItems: "center",
     gap: 13,
     marginBottom: 14,
   },
+
   cardHeading: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 17,
     fontWeight: "800",
     lineHeight: 23,
     marginTop: 3,
   },
+
   cardTitle: {
-    color: "#F6F8FB",
+    color: TEXT,
     fontSize: 13,
     fontWeight: "800",
     lineHeight: 19,
   },
+
   bodyText: {
-    color: "#A0AABA",
+    color: MUTED,
     fontSize: 11,
     lineHeight: 20,
   },
+
   whiteBold: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontWeight: "800",
   },
+
   goldBold: {
-    color: "#E7B94F",
+    color: GOLD,
     fontWeight: "800",
   },
+
   paragraphGap: {
     marginTop: 12,
   },
 
+  // SECTION
+
   section: {
     marginTop: 30,
   },
+
   sectionHeading: {
     marginBottom: 15,
   },
+
   sectionTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 22,
     lineHeight: 29,
     fontWeight: "800",
     marginTop: 4,
     letterSpacing: -0.4,
   },
+
   sectionSubtitle: {
-    color: "#7F8B9C",
+    color: MUTED,
     fontSize: 11,
     lineHeight: 18,
     marginTop: 6,
   },
+
+  // RULE CARDS
+
   ruleList: {
     gap: 11,
   },
+
   ruleCard: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1065,7 +1262,13 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 21,
     borderWidth: 1,
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 7,
+    elevation: 1,
   },
+
   ruleIcon: {
     width: 44,
     height: 44,
@@ -1074,10 +1277,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderWidth: 1,
   },
+
   ruleContent: {
     flex: 1,
     minWidth: 0,
   },
+
   ruleMeta: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1085,98 +1290,127 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 7,
   },
+
   timeLabel: {
-    color: "#8C97A7",
+    color: SUBTLE,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.8,
     paddingTop: 4,
   },
+
   badge: {
     borderRadius: 20,
     paddingHorizontal: 8,
     paddingVertical: 5,
   },
+
   badgeText: {
     fontSize: 7,
     fontWeight: "900",
     letterSpacing: 0.35,
   },
 
+  // HIGHLIGHT
+
   highlightCard: {
     marginTop: 24,
     padding: 17,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: `${GOLD}35`,
+    borderColor: `${GOLD}45`,
     flexDirection: "row",
     alignItems: "center",
     gap: 14,
+    shadowColor: "#B9A16E",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 9,
+    elevation: 2,
   },
+
   highlightTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 20,
     fontWeight: "900",
     marginTop: 4,
   },
+
   smallText: {
-    color: "#9AA5B4",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 18,
   },
 
+  // PROCESS STEPS
+
   stepsList: {
     gap: 10,
   },
+
   stepRow: {
     flexDirection: "row",
     alignItems: "stretch",
     gap: 12,
   },
+
   stepRail: {
     width: 40,
     alignItems: "center",
   },
+
   stepNumber: {
     width: 39,
     height: 39,
     borderRadius: 13,
-    backgroundColor: "#101D2B",
+    backgroundColor: "#FFF8E9",
     borderWidth: 1,
-    borderColor: `${GOLD}40`,
+    borderColor: `${GOLD}50`,
     alignItems: "center",
     justifyContent: "center",
     zIndex: 1,
   },
+
   stepNumberText: {
     color: GOLD,
     fontSize: 10,
     fontWeight: "900",
   },
+
   stepLine: {
     width: 1,
     flex: 1,
     minHeight: 20,
-    backgroundColor: `${GOLD}30`,
+    backgroundColor: `${GOLD}50`,
   },
+
   stepCard: {
     flex: 1,
     backgroundColor: CARD,
     borderRadius: 19,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
+    borderColor: BORDER,
     padding: 14,
     marginBottom: 2,
     gap: 5,
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 7,
+    elevation: 1,
   },
+
+  // FEATURE PANELS
 
   featurePanel: {
     marginTop: 23,
     padding: 18,
   },
+
   sectionPanel: {
     marginTop: 16,
   },
+
   noticeBox: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1185,9 +1419,11 @@ const styles = StyleSheet.create({
     padding: 13,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: `${GOLD}25`,
-    backgroundColor: `${GOLD}08`,
+    borderColor: `${GOLD}35`,
+    backgroundColor: "#FFFAEF",
   },
+
+  // EXCEPTIONS
 
   exceptionRow: {
     flexDirection: "row",
@@ -1195,6 +1431,7 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 8,
   },
+
   exceptionNumber: {
     width: 25,
     height: 25,
@@ -1202,22 +1439,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: `${GOLD}35`,
-    backgroundColor: `${GOLD}0C`,
+    borderColor: `${GOLD}45`,
+    backgroundColor: "#FFF8E9",
   },
+
   exceptionNumberText: {
     color: GOLD,
     fontSize: 10,
     fontWeight: "900",
   },
 
+  // REFUND PANEL
+
   refundPanel: {
     marginTop: 25,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: `${GOLD}35`,
+    borderColor: BORDER,
     padding: 18,
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.055,
+    shadowRadius: 9,
+    elevation: 2,
   },
+
   refundTimeBox: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1226,54 +1472,69 @@ const styles = StyleSheet.create({
     marginTop: 16,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: `${GOLD}25`,
-    backgroundColor: `${GOLD}08`,
+    borderColor: `${GOLD}35`,
+    backgroundColor: "#FFFAEF",
   },
+
   importantPanel: {
     marginTop: 23,
-    borderColor: `${GOLD}35`,
-    backgroundColor: "#111A24",
+    borderColor: `${GOLD}45`,
+    backgroundColor: "#FFFEFB",
   },
+
+  // SUPPORT
 
   supportCard: {
     marginTop: 26,
     padding: 21,
     borderRadius: 26,
     borderWidth: 1,
-    borderColor: `${GOLD}35`,
+    borderColor: `${GOLD}45`,
     alignItems: "center",
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 3,
   },
+
   supportIcon: {
     width: 56,
     height: 56,
     borderRadius: 18,
-    backgroundColor: `${GOLD}13`,
+    backgroundColor: "#FFF5DE",
+    borderWidth: 1,
+    borderColor: `${GOLD}35`,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 16,
   },
+
   supportTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 23,
     lineHeight: 30,
     fontWeight: "900",
     textAlign: "center",
     marginTop: 5,
   },
+
   supportDescription: {
-    color: "#9AA5B4",
+    color: MUTED,
     fontSize: 11,
     lineHeight: 20,
     textAlign: "center",
     marginTop: 10,
     maxWidth: 310,
   },
+
   supportButtons: {
     width: "100%",
     flexDirection: "row",
     gap: 10,
     marginTop: 20,
   },
+
   emailButton: {
     flex: 1,
     minHeight: 49,
@@ -1284,14 +1545,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(255,255,255,0.04)",
+    borderColor: `${GOLD}50`,
+    backgroundColor: "#FFFFFF",
   },
+
   emailButtonText: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 10,
     fontWeight: "800",
   },
+
   callButton: {
     flex: 1,
     minHeight: 49,
@@ -1299,18 +1562,26 @@ const styles = StyleSheet.create({
     backgroundColor: GOLD,
     justifyContent: "center",
     paddingHorizontal: 13,
+    shadowColor: GOLD,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    elevation: 2,
   },
+
   callButtonInner: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
   },
+
   callButtonText: {
-    color: "#101010",
+    color: "#FFFFFF",
     fontSize: 10,
     fontWeight: "900",
   },
+
   contactDetails: {
     flexDirection: "row",
     alignItems: "center",
@@ -1318,21 +1589,26 @@ const styles = StyleSheet.create({
     gap: 7,
     marginTop: 14,
   },
+
   contactText: {
-    color: "#8591A1",
+    color: MUTED,
     fontSize: 10,
   },
 
+  // RELATED POLICIES
+
   relatedPanel: {
     marginTop: 20,
-    backgroundColor: "#0A131F",
+    backgroundColor: CARD,
   },
+
   miniText: {
-    color: "#778497",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 16,
     marginTop: 3,
   },
+
   policyLink: {
     flexDirection: "row",
     alignItems: "center",
@@ -1343,70 +1619,86 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 13,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: "rgba(255,255,255,0.02)",
+    borderColor: BORDER,
+    backgroundColor: "#FAFBFD",
     marginTop: 9,
   },
+
   policyLinkText: {
-    color: "#C2CAD5",
+    color: TEXT,
     fontSize: 11,
     fontWeight: "700",
     flex: 1,
   },
+
   pressed: {
     opacity: 0.72,
   },
 
+  // FOOTER
+
   footer: {
     alignItems: "center",
-    backgroundColor: "#0A131F",
+    backgroundColor: CARD,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
+    borderColor: BORDER,
     borderRadius: 23,
     padding: 21,
     marginTop: 18,
+    shadowColor: "#A7B1C2",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
   },
+
   brandMark: {
     width: 37,
     height: 37,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: `${GOLD}55`,
-    backgroundColor: `${GOLD}12`,
+    backgroundColor: "#FFF8E9",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 10,
   },
+
   brandMarkText: {
     color: GOLD,
     fontSize: 13,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
+
   brandName: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 14,
     fontWeight: "900",
   },
+
   brandTagline: {
-    color: "#7D8999",
+    color: GOLD,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 2,
     marginTop: 5,
   },
+
   footerDivider: {
     width: 43,
     height: 1,
     backgroundColor: `${GOLD}70`,
     marginTop: 16,
   },
+
   footerCaption: {
-    color: "#657184",
+    color: MUTED,
     fontSize: 9,
     marginTop: 12,
     textAlign: "center",
   },
+
   bottomSpace: {
     height: 18,
   },

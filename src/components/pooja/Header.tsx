@@ -7,27 +7,45 @@ import {
   StyleSheet,
   StatusBar,
 } from "react-native";
+
 import { useRouter } from "expo-router";
+
 import {
   ArrowLeft,
   Bell,
   Sparkles,
 } from "lucide-react-native";
 
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
+const GOLD = "#C28B2C";
+const GOLD_LIGHT = "#F8F1E4";
+const DARK = "#172033";
+const MUTED = "#64748B";
+const WHITE = "#FFFFFF";
+const BORDER = "#E8EDF3";
+
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
+
 type HeaderProps = {
   language?: "en" | "hi";
   onNotificationsPress?: () => void;
 };
 
-const GOLD = "#DFAE45";
-const BG = "#071424";
-const BUTTON_BG = "#0B1421";
+// --------------------------------------------------
+// HEADER COMPONENT
+// --------------------------------------------------
 
 export default function Header({
   language = "en",
   onNotificationsPress,
 }: HeaderProps) {
   const router = useRouter();
+
   const isHindi = language === "hi";
 
   const title = isHindi ? "पूजा बुकिंग" : "Pooja Booking";
@@ -35,6 +53,10 @@ export default function Header({
   const notificationLabel = isHindi
     ? "सूचनाएँ"
     : "Notifications";
+
+  // ------------------------------------------------
+  // NAVIGATION
+  // ------------------------------------------------
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -44,22 +66,29 @@ export default function Header({
     }
   };
 
+  // ------------------------------------------------
+  // UI
+  // ------------------------------------------------
+
   return (
     <View style={styles.container}>
-      {/* Ambient gold glow */}
+      <StatusBar barStyle="dark-content" />
+
+      {/* Subtle background decoration */}
       <View
         pointerEvents="none"
         style={styles.ambientGlow}
       />
 
-      {/* Main header row */}
+      {/* Header */}
       <View style={styles.headerRow}>
-        {/* Back button */}
+
+        {/* Back Button */}
         <Pressable
           onPress={handleBack}
           accessibilityRole="button"
           accessibilityLabel={backLabel}
-          hitSlop={6}
+          hitSlop={8}
           style={({ pressed }) => [
             styles.iconButton,
             pressed && styles.buttonPressed,
@@ -67,24 +96,28 @@ export default function Header({
         >
           <ArrowLeft
             size={21}
-            color={GOLD}
+            color={DARK}
             strokeWidth={2.2}
           />
         </Pressable>
 
-        {/* Center branding */}
+        {/* Center Branding */}
         <View
           pointerEvents="none"
           style={styles.centerBrand}
         >
+          {/* Brand */}
           <View style={styles.brandRow}>
-            <View style={styles.brandLineLeft} />
+            <View style={styles.brandLine} />
 
-            <Text style={styles.brandText}>OURHUB</Text>
+            <Text style={styles.brandText}>
+              OURHUB
+            </Text>
 
-            <View style={styles.brandLineRight} />
+            <View style={styles.brandLine} />
           </View>
 
+          {/* Page Title */}
           <Text
             numberOfLines={1}
             adjustsFontSizeToFit
@@ -93,25 +126,26 @@ export default function Header({
             {title}
           </Text>
 
+          {/* Gold Accent */}
           <View style={styles.accentRow}>
             <View style={styles.accentLine} />
 
             <Sparkles
-              size={10}
+              size={11}
               color={GOLD}
-              strokeWidth={2}
+              strokeWidth={2.2}
             />
 
             <View style={styles.accentLine} />
           </View>
         </View>
 
-        {/* Notification button */}
+        {/* Notification Button */}
         <Pressable
           onPress={onNotificationsPress}
           accessibilityRole="button"
           accessibilityLabel={notificationLabel}
-          hitSlop={6}
+          hitSlop={8}
           style={({ pressed }) => [
             styles.iconButton,
             pressed && styles.buttonPressed,
@@ -123,47 +157,55 @@ export default function Header({
             strokeWidth={2}
           />
 
-          {/* Notification indicator */}
+          {/* Notification Indicator */}
           <View style={styles.notificationOuter}>
             <View style={styles.notificationDot} />
           </View>
         </Pressable>
       </View>
 
-      {/* Bottom premium divider */}
+      {/* Premium Bottom Divider */}
       <View style={styles.bottomDivider}>
         <View style={styles.dividerLine} />
+        <View style={styles.dividerAccent} />
       </View>
     </View>
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   container: {
     position: "relative",
     overflow: "hidden",
-    backgroundColor: "transparent",
+    backgroundColor: WHITE,
+    paddingTop: 2,
   },
 
   ambientGlow: {
     position: "absolute",
-    top: -75,
+    top: -95,
     alignSelf: "center",
-    width: 220,
+    width: 230,
     height: 150,
-    borderRadius: 100,
-    backgroundColor: "rgba(223,174,69,0.075)",
+    borderRadius: 120,
+    backgroundColor: "rgba(194,139,44,0.055)",
   },
 
+  // Header Row
   headerRow: {
-    minHeight: 58,
+    minHeight: 66,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 3,
-    paddingVertical: 3,
+    paddingHorizontal: 4,
+    paddingVertical: 4,
   },
 
+  // Icon Buttons
   iconButton: {
     width: 44,
     height: 44,
@@ -172,25 +214,30 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.20)",
-    backgroundColor: BUTTON_BG,
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.20,
-    shadowRadius: 10,
-    elevation: 3,
+    borderColor: BORDER,
+    backgroundColor: WHITE,
+
+    shadowColor: "#172033",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.07,
+    shadowRadius: 7,
+    elevation: 2,
   },
 
   buttonPressed: {
-    backgroundColor: "#243044",
+    backgroundColor: GOLD_LIGHT,
     borderColor: GOLD,
     transform: [{ scale: 0.94 }],
   },
 
+  // Center Branding
   centerBrand: {
     position: "absolute",
-    left: 52,
-    right: 52,
+    left: 54,
+    right: 54,
     top: 3,
     bottom: 3,
     alignItems: "center",
@@ -201,80 +248,90 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 7,
+    gap: 8,
   },
 
-  brandLineLeft: {
-    width: 15,
+  brandLine: {
+    width: 17,
     height: 1,
-    backgroundColor: "rgba(223,174,69,0.50)",
-  },
-
-  brandLineRight: {
-    width: 15,
-    height: 1,
-    backgroundColor: "rgba(223,174,69,0.50)",
+    backgroundColor: "rgba(194,139,44,0.55)",
   },
 
   brandText: {
     color: GOLD,
     fontSize: 9,
-    fontWeight: "800",
-    letterSpacing: 3,
+    fontWeight: "900",
+    letterSpacing: 3.2,
   },
 
+  // Page Title
   title: {
     maxWidth: "100%",
-    marginTop: 4,
-    color: "#FFFFFF",
-    fontSize: 16,
+    marginTop: 3,
+    color: DARK,
+    fontSize: 17,
     fontWeight: "800",
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
     textAlign: "center",
   },
 
+  // Decorative Accent
   accentRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 5,
-    marginTop: 5,
+    gap: 6,
+    marginTop: 4,
   },
 
   accentLine: {
-    width: 20,
+    width: 22,
     height: 1,
     backgroundColor: GOLD,
-    opacity: 0.75,
+    opacity: 0.65,
   },
 
+  // Notification Dot
   notificationOuter: {
     position: "absolute",
-    right: 8,
-    top: 7,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+    right: 7,
+    top: 6,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: BUTTON_BG,
+    backgroundColor: WHITE,
   },
 
   notificationDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: "#F04452",
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: "#E5484D",
+    borderWidth: 0.5,
+    borderColor: WHITE,
   },
 
+  // Bottom Divider
   bottomDivider: {
-    marginTop: 7,
+    position: "relative",
+    marginTop: 5,
     alignItems: "center",
+    justifyContent: "center",
   },
 
   dividerLine: {
     width: "100%",
     height: StyleSheet.hairlineWidth,
-    backgroundColor: "rgba(255,255,255,0.09)",
+    backgroundColor: "#E9E2D5",
+  },
+
+  dividerAccent: {
+    position: "absolute",
+    width: 48,
+    height: 2,
+    borderRadius: 2,
+    backgroundColor: GOLD,
   },
 });

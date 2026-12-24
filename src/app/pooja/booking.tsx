@@ -32,18 +32,19 @@ import {
   Video,
 } from "lucide-react-native";
 
-const GOLD = "#D4AF37";
-const GOLD_LIGHT = "#F2D675";
-const BG = "#071321";
-const CARD = "#0D1B2B";
-const CARD_2 = "#081523";
-const BORDER = "#223247";
-const BORDER_GOLD = "#5A4A24";
-const MUTED = "#93A4B8";
-const WHITE = "#F7F8FA";
+const GOLD = "#D4A63C";
+const GOLD_LIGHT = "#F3D982";
+const GOLD_PALE = "#FFF8E8";
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const CARD_2 = "#FFFCF6";
+const BORDER = "#E8EAF0";
+const BORDER_GOLD = "#EAD9AC";
+const MUTED = "#7B8494";
+const DARK = "#172033";
+const WHITE = "#FFFFFF";
+const INPUT_BG = "#F8F9FB";
 
-// IMPORTANT: WhatsApp number in international format.
-// 8878632431 => India +91
 const WHATSAPP_NUMBER = "918878632431";
 
 type PoojaType = "online" | "offline";
@@ -591,13 +592,10 @@ export default function PoojaBookingScreen() {
   const [devotees, setDevotees] = useState("2");
 
   const [serviceType, setServiceType] = useState<PoojaType>(
-    rawType === "online"
-      ? "online"
-      : selectedPooja?.type || "offline"
+    rawType === "online" ? "online" : selectedPooja?.type || "offline"
   );
 
   const [notes, setNotes] = useState("");
-
   const [datePickerOpen, setDatePickerOpen] = useState(false);
   const [timePickerOpen, setTimePickerOpen] = useState(false);
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
@@ -605,7 +603,6 @@ export default function PoojaBookingScreen() {
 
   const t = COPY[language];
   const isHindi = language === "hi";
-
   const cities = ["Ujjain", "Indore", "Ratlam", "Other"];
 
   const formatDate = (date: Date) =>
@@ -635,6 +632,7 @@ export default function PoojaBookingScreen() {
 
   const updateServiceType = (type: PoojaType) => {
     setServiceType(type);
+
     if (type === "online") {
       setLocation(selectedCity === "Other" ? "" : selectedCity);
     } else {
@@ -753,11 +751,6 @@ export default function PoojaBookingScreen() {
     try {
       setSubmitting(true);
 
-      /*
-       * ------------------------------------------
-       * 1. Save booking locally
-       * ------------------------------------------
-       */
       try {
         const previous = await AsyncStorage.getItem("ourhub_pooja_bookings");
         let existingBookings: unknown[] = [];
@@ -774,21 +767,10 @@ export default function PoojaBookingScreen() {
           JSON.stringify([booking, ...existingBookings])
         );
       } catch (storageError) {
-        // A local-storage issue must not prevent the WhatsApp booking request.
         console.warn("Could not save local pooja booking:", storageError);
       }
 
-      /*
-       * ------------------------------------------
-       * 2. Encode WhatsApp message
-       * ------------------------------------------
-       */
       const encodedMessage = encodeURIComponent(message);
-
-      /*
-       * IMPORTANT:
-       * No markdown brackets here.
-       */
 
       const whatsappAppUrl =
         `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
@@ -796,53 +778,29 @@ export default function PoojaBookingScreen() {
       const whatsappWebUrl =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
 
-      /*
-       * ------------------------------------------
-       * 3. Try WhatsApp application first
-       * ------------------------------------------
-       */
       try {
-        // Try the installed WhatsApp app directly. canOpenURL can return
-        // false on Android when the scheme is not declared in package visibility.
         await Linking.openURL(whatsappAppUrl);
         return;
       } catch (error) {
         console.log("WhatsApp app open failed; trying web link:", error);
       }
 
-      /*
-       * ------------------------------------------
-       * 4. Fallback to WhatsApp Web
-       * ------------------------------------------
-       */
       try {
         await Linking.openURL(whatsappWebUrl);
         return;
       } catch (error) {
-        console.log(
-          "WhatsApp web open failed:",
-          error
-        );
+        console.log("WhatsApp web open failed:", error);
       }
 
       Alert.alert(
-        isHindi
-          ? "WhatsApp उपलब्ध नहीं है"
-          : "WhatsApp unavailable",
+        isHindi ? "WhatsApp उपलब्ध नहीं है" : "WhatsApp unavailable",
         isHindi
           ? "कृपया WhatsApp इंस्टॉल करें या अपने ब्राउज़र में WhatsApp खोलें।"
           : "Please install WhatsApp or open WhatsApp in your browser."
       );
     } catch (error) {
-      console.error(
-        "Pooja booking error:",
-        error
-      );
-
-      Alert.alert(
-        isHindi ? "त्रुटि" : "Error",
-        t.error
-      );
+      console.error("Pooja booking error:", error);
+      Alert.alert(isHindi ? "त्रुटि" : "Error", t.error);
     } finally {
       setSubmitting(false);
     }
@@ -851,44 +809,25 @@ export default function PoojaBookingScreen() {
   if (!selectedPooja) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <Stack.Screen
-          options={{ headerShown: false }}
-        />
+        <Stack.Screen options={{ headerShown: false }} />
 
-        <StatusBar
-          barStyle="light-content"
-          backgroundColor={BG}
-        />
+        <StatusBar barStyle="dark-content" />
 
         <View style={styles.errorContainer}>
           <View style={styles.errorIcon}>
-            <Sparkles
-              size={42}
-              color={GOLD}
-              strokeWidth={1.8}
-            />
+            <Sparkles size={42} color={GOLD} strokeWidth={1.8} />
           </View>
 
-          <Text style={styles.errorTitle}>
-            {t.notFound}
-          </Text>
+          <Text style={styles.errorTitle}>{t.notFound}</Text>
 
-          <Text style={styles.mutedText}>
-            {t.chooseAgain}
-          </Text>
+          <Text style={styles.mutedText}>{t.chooseAgain}</Text>
 
           <Pressable
             style={styles.errorBackButton}
             onPress={() => router.back()}
           >
-            <ArrowLeft
-              size={18}
-              color={BG}
-            />
-
-            <Text style={styles.primaryButtonText}>
-              {t.back}
-            </Text>
+            <ArrowLeft size={18} color={DARK} />
+            <Text style={styles.primaryButtonText}>{t.back}</Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -900,14 +839,9 @@ export default function PoojaBookingScreen() {
       style={styles.safeArea}
       edges={["top", "left", "right"]}
     >
-      <Stack.Screen
-        options={{ headerShown: false }}
-      />
+      <Stack.Screen options={{ headerShown: false }} />
 
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor={BG}
-      />
+      <StatusBar barStyle="dark-content" />
 
       <KeyboardAvoidingView
         style={styles.flex}
@@ -921,31 +855,25 @@ export default function PoojaBookingScreen() {
             accessibilityRole="button"
             accessibilityLabel={t.back}
           >
-            <ArrowLeft
-              size={21}
-              color={WHITE}
-            />
+            <ArrowLeft size={21} color={DARK} />
           </Pressable>
 
           <View style={styles.headerTitleWrap}>
-            <Text style={styles.headerTitle}>
-              {t.booking}
-            </Text>
+            <Text style={styles.headerTitle}>{t.booking}</Text>
 
             <View style={styles.headerBrandRow}>
               <View style={styles.headerDot} />
-
-              <Text style={styles.headerSubtitle}>
-                OurHub Services
-              </Text>
+              <Text style={styles.headerSubtitle}>OurHub Services</Text>
             </View>
           </View>
 
           <Pressable
-            onPress={() => setLanguage((current) => current === "hi" ? "en" : "hi")}
+            onPress={() =>
+              setLanguage((current) => current === "hi" ? "en" : "hi")
+            }
             style={({ pressed }) => [
               styles.languageButton,
-              pressed && { opacity: 0.75, transform: [{ scale: 0.97 }] },
+              pressed && styles.pressed,
             ]}
             accessibilityRole="button"
             accessibilityLabel={t.language}
@@ -955,9 +883,7 @@ export default function PoojaBookingScreen() {
         </View>
 
         <ScrollView
-          contentContainerStyle={
-            styles.scrollContent
-          }
+          contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -966,30 +892,19 @@ export default function PoojaBookingScreen() {
             <View style={styles.heroGlow} />
 
             <View style={styles.heroIcon}>
-              <Sparkles
-                size={27}
-                color={GOLD}
-                strokeWidth={1.8}
-              />
+              <Sparkles size={27} color={GOLD} strokeWidth={1.8} />
             </View>
 
             <View style={styles.heroContent}>
               <Text style={styles.eyebrow}>
-                {isHindi
-                  ? "पवित्र अनुष्ठान"
-                  : "SACRED RITUALS"}
+                {isHindi ? "पवित्र अनुष्ठान" : "SACRED RITUALS"}
               </Text>
 
               <Text style={styles.poojaTitle}>
-                {isHindi
-                  ? selectedPooja.hindi
-                  : selectedPooja.name}
+                {isHindi ? selectedPooja.hindi : selectedPooja.name}
               </Text>
 
-              <Text
-                style={styles.poojaDescription}
-                numberOfLines={3}
-              >
+              <Text style={styles.poojaDescription} numberOfLines={3}>
                 {isHindi
                   ? selectedPooja.hindiDescription
                   : selectedPooja.description}
@@ -997,23 +912,13 @@ export default function PoojaBookingScreen() {
 
               <View style={styles.selectedTypeBadge}>
                 {serviceType === "online" ? (
-                  <Video
-                    size={13}
-                    color={GOLD}
-                  />
+                  <Video size={13} color={GOLD} />
                 ) : (
-                  <MapPin
-                    size={13}
-                    color={GOLD}
-                  />
+                  <MapPin size={13} color={GOLD} />
                 )}
 
-                <Text
-                  style={styles.selectedTypeText}
-                >
-                  {serviceType === "online"
-                    ? t.online
-                    : t.offline}
+                <Text style={styles.selectedTypeText}>
+                  {serviceType === "online" ? t.online : t.offline}
                 </Text>
               </View>
             </View>
@@ -1021,36 +926,24 @@ export default function PoojaBookingScreen() {
 
           {/* FORM HEADING */}
           <View style={styles.headingBlock}>
-            <Text style={styles.sectionTitle}>
-              {t.booking}
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              {t.subtitle}
-            </Text>
+            <Text style={styles.sectionTitle}>{t.booking}</Text>
+            <Text style={styles.sectionSubtitle}>{t.subtitle}</Text>
           </View>
 
           {/* FORM CARD */}
           <View style={styles.formCard}>
             {/* NAME */}
-            <Text style={styles.label}>
-              {t.name} *
-            </Text>
+            <Text style={styles.label}>{t.name} *</Text>
 
             <View style={styles.inputWrap}>
-              <UserRound
-                size={19}
-                color={MUTED}
-              />
+              <UserRound size={19} color={GOLD} />
 
               <TextInput
                 style={styles.input}
                 value={name}
                 onChangeText={setName}
-                placeholder={
-                  t.namePlaceholder
-                }
-                placeholderTextColor="#728196"
+                placeholder={t.namePlaceholder}
+                placeholderTextColor="#9AA2AE"
                 autoCapitalize="words"
                 returnKeyType="next"
                 maxLength={100}
@@ -1058,62 +951,38 @@ export default function PoojaBookingScreen() {
             </View>
 
             {/* MOBILE */}
-            <Text style={styles.label}>
-              {t.mobile} *
-            </Text>
+            <Text style={styles.label}>{t.mobile} *</Text>
 
             <View style={styles.inputWrap}>
-              <Text style={styles.countryCode}>
-                +91
-              </Text>
+              <Text style={styles.countryCode}>+91</Text>
 
               <TextInput
                 style={styles.input}
                 value={mobile}
                 onChangeText={(value) =>
-                  setMobile(
-                    value
-                      .replace(/\D/g, "")
-                      .slice(0, 10)
-                  )
+                  setMobile(value.replace(/\D/g, "").slice(0, 10))
                 }
-                placeholder={
-                  t.mobilePlaceholder
-                }
-                placeholderTextColor="#728196"
+                placeholder={t.mobilePlaceholder}
+                placeholderTextColor="#9AA2AE"
                 keyboardType="phone-pad"
                 maxLength={10}
               />
             </View>
 
             {/* CITY */}
-            <Text style={styles.label}>
-              {t.city} *
-            </Text>
+            <Text style={styles.label}>{t.city} *</Text>
 
             <Pressable
               style={styles.inputWrap}
-              onPress={() =>
-                setCityPickerOpen(
-                  (open) => !open
-                )
-              }
+              onPress={() => setCityPickerOpen((open) => !open)}
             >
-              <MapPin
-                size={19}
-                color={GOLD}
-              />
+              <MapPin size={19} color={GOLD} />
 
               <Text style={styles.selectText}>
-                {selectedCity === "Other"
-                  ? t.other
-                  : selectedCity}
+                {selectedCity === "Other" ? t.other : selectedCity}
               </Text>
 
-              <ChevronDown
-                size={19}
-                color={MUTED}
-              />
+              <ChevronDown size={19} color={MUTED} />
             </Pressable>
 
             {cityPickerOpen && (
@@ -1123,28 +992,16 @@ export default function PoojaBookingScreen() {
                     key={city}
                     style={[
                       styles.option,
-                      index ===
-                        cities.length - 1 &&
-                        styles.optionLast,
+                      index === cities.length - 1 && styles.optionLast,
                     ]}
-                    onPress={() =>
-                      updateCity(city)
-                    }
+                    onPress={() => updateCity(city)}
                   >
-                    <Text
-                      style={styles.optionText}
-                    >
-                      {city === "Other"
-                        ? t.other
-                        : city}
+                    <Text style={styles.optionText}>
+                      {city === "Other" ? t.other : city}
                     </Text>
 
-                    {selectedCity ===
-                      city && (
-                      <CheckCircle2
-                        size={18}
-                        color={GOLD}
-                      />
+                    {selectedCity === city && (
+                      <CheckCircle2 size={18} color={GOLD} />
                     )}
                   </Pressable>
                 ))}
@@ -1153,84 +1010,50 @@ export default function PoojaBookingScreen() {
 
             {/* LOCATION */}
             <Text style={styles.label}>
-              {serviceType === "online"
-                ? t.city
-                : t.location}
-              {serviceType === "offline"
-                ? " *"
-                : ""}
+              {serviceType === "online" ? t.city : t.location}
+              {serviceType === "offline" ? " *" : ""}
             </Text>
 
             <View style={styles.inputWrap}>
-              <MapPin
-                size={19}
-                color={MUTED}
-              />
+              <MapPin size={19} color={GOLD} />
 
               <TextInput
                 style={styles.input}
                 value={location}
                 onChangeText={setLocation}
-                placeholder={
-                  t.locationPlaceholder
-                }
-                placeholderTextColor="#728196"
+                placeholder={t.locationPlaceholder}
+                placeholderTextColor="#9AA2AE"
                 autoCapitalize="words"
-                editable={
-                  selectedCity ===
-                    "Other" ||
-                  serviceType === "offline"
-                }
+                editable={selectedCity === "Other" || serviceType === "offline"}
               />
             </View>
 
             {/* DATE */}
-            <Text style={styles.label}>
-              {t.date} *
-            </Text>
+            <Text style={styles.label}>{t.date} *</Text>
 
             <Pressable
               style={styles.inputWrap}
-              onPress={() =>
-                setDatePickerOpen(true)
-              }
+              onPress={() => setDatePickerOpen(true)}
             >
-              <CalendarDays
-                size={19}
-                color={GOLD}
-              />
+              <CalendarDays size={19} color={GOLD} />
 
               <Text style={styles.selectText}>
                 {formatDate(selectedDate)}
               </Text>
 
-              <ChevronDown
-                size={19}
-                color={MUTED}
-              />
+              <ChevronDown size={19} color={MUTED} />
             </Pressable>
 
             {datePickerOpen && (
               <DateTimePicker
                 value={selectedDate}
                 mode="date"
-                display={
-                  Platform.OS === "ios"
-                    ? "spinner"
-                    : "default"
-                }
+                display={Platform.OS === "ios" ? "spinner" : "default"}
                 minimumDate={new Date()}
-                onChange={(
-                  event,
-                  value
-                ) => {
+                onChange={(event, value) => {
                   setDatePickerOpen(false);
 
-                  if (
-                    event.type !==
-                      "dismissed" &&
-                    value
-                  ) {
+                  if (event.type !== "dismissed" && value) {
                     setSelectedDate(value);
                   }
                 }}
@@ -1238,51 +1061,30 @@ export default function PoojaBookingScreen() {
             )}
 
             {/* TIME */}
-            <Text style={styles.label}>
-              {t.time} *
-            </Text>
+            <Text style={styles.label}>{t.time} *</Text>
 
             <Pressable
               style={styles.inputWrap}
-              onPress={() =>
-                setTimePickerOpen(true)
-              }
+              onPress={() => setTimePickerOpen(true)}
             >
-              <Clock3
-                size={19}
-                color={GOLD}
-              />
+              <Clock3 size={19} color={GOLD} />
 
               <Text style={styles.selectText}>
                 {formatTime(selectedTime)}
               </Text>
 
-              <ChevronDown
-                size={19}
-                color={MUTED}
-              />
+              <ChevronDown size={19} color={MUTED} />
             </Pressable>
 
             {timePickerOpen && (
               <DateTimePicker
                 value={selectedTime}
                 mode="time"
-                display={
-                  Platform.OS === "ios"
-                    ? "spinner"
-                    : "default"
-                }
-                onChange={(
-                  event,
-                  value
-                ) => {
+                display={Platform.OS === "ios" ? "spinner" : "default"}
+                onChange={(event, value) => {
                   setTimePickerOpen(false);
 
-                  if (
-                    event.type !==
-                      "dismissed" &&
-                    value
-                  ) {
+                  if (event.type !== "dismissed" && value) {
                     setSelectedTime(value);
                   }
                 }}
@@ -1290,162 +1092,109 @@ export default function PoojaBookingScreen() {
             )}
 
             {/* DEVOTEES */}
-            <Text style={styles.label}>
-              {t.devotees} *
-            </Text>
+            <Text style={styles.label}>{t.devotees} *</Text>
 
             <View style={styles.inputWrap}>
-              <Users
-                size={19}
-                color={MUTED}
-              />
+              <Users size={19} color={GOLD} />
 
               <TextInput
                 style={styles.input}
                 value={devotees}
                 onChangeText={(value) =>
-                  setDevotees(
-                    value
-                      .replace(/\D/g, "")
-                      .slice(0, 3)
-                  )
+                  setDevotees(value.replace(/\D/g, "").slice(0, 3))
                 }
                 keyboardType="number-pad"
                 placeholder="2"
-                placeholderTextColor="#728196"
+                placeholderTextColor="#9AA2AE"
                 maxLength={3}
               />
             </View>
 
             {/* SERVICE TYPE */}
-            <Text style={styles.label}>
-              {t.serviceType} *
-            </Text>
+            <Text style={styles.label}>{t.serviceType} *</Text>
 
             <View style={styles.serviceOptions}>
               <Pressable
                 style={[
                   styles.serviceOption,
-                  serviceType === "offline" &&
-                    styles.serviceOptionActive,
+                  serviceType === "offline" && styles.serviceOptionActive,
                 ]}
                 onPress={() => updateServiceType("offline")}
               >
                 <View
                   style={[
                     styles.serviceOptionIcon,
-                    serviceType ===
-                      "offline" &&
-                      styles.serviceOptionIconActive,
+                    serviceType === "offline" && styles.serviceOptionIconActive,
                   ]}
                 >
                   <MapPin
                     size={19}
-                    color={
-                      serviceType ===
-                      "offline"
-                        ? GOLD
-                        : MUTED
-                    }
+                    color={serviceType === "offline" ? GOLD : MUTED}
                   />
                 </View>
 
-                <View
-                  style={
-                    styles.serviceOptionContent
-                  }
-                >
+                <View style={styles.serviceOptionContent}>
                   <Text
                     style={[
                       styles.serviceOptionText,
-                      serviceType ===
-                        "offline" &&
+                      serviceType === "offline" &&
                         styles.serviceOptionTextActive,
                     ]}
                   >
                     {t.offline}
                   </Text>
 
-                  <Text
-                    style={
-                      styles.serviceOptionHint
-                    }
-                  >
+                  <Text style={styles.serviceOptionHint}>
                     {isHindi
                       ? "पंडित आपके स्थान पर"
                       : "Pandit at your location"}
                   </Text>
                 </View>
 
-                {serviceType ===
-                  "offline" && (
-                  <CheckCircle2
-                    size={19}
-                    color={GOLD}
-                  />
+                {serviceType === "offline" && (
+                  <CheckCircle2 size={19} color={GOLD} />
                 )}
               </Pressable>
 
               <Pressable
                 style={[
                   styles.serviceOption,
-                  serviceType === "online" &&
-                    styles.serviceOptionActive,
+                  serviceType === "online" && styles.serviceOptionActive,
                 ]}
                 onPress={() => updateServiceType("online")}
               >
                 <View
                   style={[
                     styles.serviceOptionIcon,
-                    serviceType ===
-                      "online" &&
-                      styles.serviceOptionIconActive,
+                    serviceType === "online" && styles.serviceOptionIconActive,
                   ]}
                 >
                   <Video
                     size={19}
-                    color={
-                      serviceType ===
-                      "online"
-                        ? GOLD
-                        : MUTED
-                    }
+                    color={serviceType === "online" ? GOLD : MUTED}
                   />
                 </View>
 
-                <View
-                  style={
-                    styles.serviceOptionContent
-                  }
-                >
+                <View style={styles.serviceOptionContent}>
                   <Text
                     style={[
                       styles.serviceOptionText,
-                      serviceType ===
-                        "online" &&
+                      serviceType === "online" &&
                         styles.serviceOptionTextActive,
                     ]}
                   >
                     {t.online}
                   </Text>
 
-                  <Text
-                    style={
-                      styles.serviceOptionHint
-                    }
-                  >
+                  <Text style={styles.serviceOptionHint}>
                     {isHindi
                       ? "वीडियो कॉल के माध्यम से"
                       : "Through video call"}
                   </Text>
                 </View>
 
-                {serviceType ===
-                  "online" && (
-                  <CheckCircle2
-                    size={19}
-                    color={GOLD}
-                  />
+                {serviceType === "online" && (
+                  <CheckCircle2 size={19} color={GOLD} />
                 )}
               </Pressable>
             </View>
@@ -1455,42 +1204,31 @@ export default function PoojaBookingScreen() {
               <View style={styles.helperDot} />
 
               <Text style={styles.helperText}>
-                {serviceType === "online"
-                  ? t.onlineInfo
-                  : t.offlineInfo}
+                {serviceType === "online" ? t.onlineInfo : t.offlineInfo}
               </Text>
             </View>
 
             {/* NOTES */}
-            <Text style={styles.label}>
-              {t.notes}
-            </Text>
+            <Text style={styles.label}>{t.notes}</Text>
 
             <TextInput
               style={styles.notesInput}
               value={notes}
               onChangeText={setNotes}
-              placeholder={
-                t.notesPlaceholder
-              }
-              placeholderTextColor="#728196"
+              placeholder={t.notesPlaceholder}
+              placeholderTextColor="#9AA2AE"
               multiline
               textAlignVertical="top"
               maxLength={500}
             />
 
-            <Text style={styles.characterCount}>
-              {notes.length}/500
-            </Text>
+            <Text style={styles.characterCount}>{notes.length}/500</Text>
           </View>
 
           {/* TRUST */}
           <View style={styles.trustCard}>
             <View style={styles.trustIcon}>
-              <ShieldCheck
-                size={20}
-                color={GOLD}
-              />
+              <ShieldCheck size={20} color={GOLD} />
             </View>
 
             <View style={styles.trustContent}>
@@ -1500,9 +1238,7 @@ export default function PoojaBookingScreen() {
                   : "Your information is secure"}
               </Text>
 
-              <Text style={styles.trustText}>
-                {t.secure}
-              </Text>
+              <Text style={styles.trustText}>{t.secure}</Text>
             </View>
           </View>
 
@@ -1510,26 +1246,18 @@ export default function PoojaBookingScreen() {
           <Pressable
             style={({ pressed }) => [
               styles.primaryButton,
-              pressed &&
-                styles.primaryButtonPressed,
-              submitting &&
-                styles.buttonDisabled,
+              pressed && styles.primaryButtonPressed,
+              submitting && styles.buttonDisabled,
             ]}
             onPress={submitBooking}
             disabled={submitting}
           >
             <View style={styles.buttonIcon}>
-              <MessageCircle
-                size={20}
-                color={BG}
-                strokeWidth={2.8}
-              />
+              <MessageCircle size={20} color={DARK} strokeWidth={2.8} />
             </View>
 
             <View style={styles.buttonTextWrap}>
-              <Text
-                style={styles.primaryButtonText}
-              >
+              <Text style={styles.primaryButtonText}>
                 {submitting
                   ? isHindi
                     ? "WhatsApp खोला जा रहा है..."
@@ -1539,20 +1267,14 @@ export default function PoojaBookingScreen() {
 
               {!submitting && (
                 <Text style={styles.buttonSubText}>
-                  {isHindi
-                    ? "बुकिंग रिक्वेस्ट भेजें"
-                    : "Send booking request"}
+                  {isHindi ? "बुकिंग रिक्वेस्ट भेजें" : "Send booking request"}
                 </Text>
               )}
             </View>
 
             {!submitting && (
               <View style={styles.buttonArrow}>
-                <MessageCircle
-                  size={18}
-                  color={BG}
-                  strokeWidth={2.5}
-                />
+                <MessageCircle size={18} color={DARK} strokeWidth={2.5} />
               </View>
             )}
           </Pressable>
@@ -1565,20 +1287,13 @@ export default function PoojaBookingScreen() {
           </Text>
 
           <View style={styles.bottomBrand}>
-            <Sparkles
-              size={13}
-              color={GOLD}
-            />
+            <Sparkles size={13} color={GOLD} />
 
-            <Text style={styles.bottomBrandText}>
-              OurHub Services
-            </Text>
+            <Text style={styles.bottomBrandText}>OurHub Services</Text>
 
             <View style={styles.bottomBrandDot} />
 
-            <Text style={styles.bottomBrandText}>
-              All Services, One Hub
-            </Text>
+            <Text style={styles.bottomBrandText}>All Services, One Hub</Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -1589,6 +1304,11 @@ export default function PoojaBookingScreen() {
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
+  },
+
+  pressed: {
+    opacity: 0.75,
+    transform: [{ scale: 0.97 }],
   },
 
   safeArea: {
@@ -1603,9 +1323,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#1A2B3D",
+    borderBottomColor: "#F0E9DA",
     gap: 12,
-    backgroundColor: "#060F1B",
+    backgroundColor: WHITE,
   },
 
   backButton: {
@@ -1613,10 +1333,15 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "#2B3C50",
+    borderColor: BORDER,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: CARD,
+    backgroundColor: WHITE,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 5,
+    elevation: 2,
   },
 
   headerTitleWrap: {
@@ -1625,7 +1350,7 @@ const styles = StyleSheet.create({
   },
 
   headerTitle: {
-    color: WHITE,
+    color: DARK,
     fontSize: 18,
     fontWeight: "900",
   },
@@ -1657,13 +1382,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#79652B",
+    borderColor: BORDER_GOLD,
     borderRadius: 13,
-    backgroundColor: "#19180F",
+    backgroundColor: GOLD_PALE,
   },
 
   languageText: {
-    color: GOLD_LIGHT,
+    color: "#986F16",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1672,6 +1397,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 17,
     paddingTop: 18,
     paddingBottom: 48,
+    backgroundColor: "#FFFFFF",
   },
 
   heroCard: {
@@ -1680,16 +1406,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     padding: 18,
-    backgroundColor: "#0D1B2B",
+    backgroundColor: "#FFFCF5",
     borderWidth: 1,
-    borderColor: "#66552A",
+    borderColor: BORDER_GOLD,
     borderRadius: 25,
     marginBottom: 25,
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.22,
-    shadowRadius: 18,
-    elevation: 5,
+    shadowColor: "#B48A32",
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.09,
+    shadowRadius: 15,
+    elevation: 3,
   },
 
   heroGlow: {
@@ -1699,17 +1425,17 @@ const styles = StyleSheet.create({
     borderRadius: 65,
     right: -50,
     top: -55,
-    backgroundColor: "#2B2514",
-    opacity: 0.65,
+    backgroundColor: "#F7E8C1",
+    opacity: 0.48,
   },
 
   heroIcon: {
     width: 60,
     height: 60,
     borderRadius: 20,
-    backgroundColor: "#272516",
+    backgroundColor: "#FFF4D9",
     borderWidth: 1,
-    borderColor: "#4E4221",
+    borderColor: "#EEDBAA",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 14,
@@ -1721,7 +1447,7 @@ const styles = StyleSheet.create({
   },
 
   eyebrow: {
-    color: GOLD,
+    color: "#A77B1D",
     fontSize: 9.5,
     letterSpacing: 1.6,
     fontWeight: "900",
@@ -1729,7 +1455,7 @@ const styles = StyleSheet.create({
   },
 
   poojaTitle: {
-    color: WHITE,
+    color: DARK,
     fontSize: 19,
     fontWeight: "900",
     lineHeight: 25,
@@ -1751,13 +1477,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 9,
-    backgroundColor: "#211F16",
+    backgroundColor: GOLD_PALE,
     borderWidth: 1,
-    borderColor: "#3F371D",
+    borderColor: "#F0DDAE",
   },
 
   selectedTypeText: {
-    color: GOLD_LIGHT,
+    color: "#946C18",
     fontSize: 10,
     fontWeight: "900",
   },
@@ -1767,7 +1493,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: WHITE,
+    color: DARK,
     fontSize: 25,
     fontWeight: "900",
     letterSpacing: -0.6,
@@ -1781,20 +1507,20 @@ const styles = StyleSheet.create({
   },
 
   formCard: {
-    backgroundColor: "#0B1928",
+    backgroundColor: WHITE,
     borderWidth: 1,
-    borderColor: "#26384C",
+    borderColor: "#ECEEF2",
     borderRadius: 23,
     padding: 17,
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.16,
-    shadowRadius: 16,
-    elevation: 3,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.055,
+    shadowRadius: 14,
+    elevation: 2,
   },
 
   label: {
-    color: "#E2E8F0",
+    color: DARK,
     fontSize: 13,
     fontWeight: "800",
     marginTop: 17,
@@ -1810,19 +1536,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 15,
-    backgroundColor: "#081422",
+    backgroundColor: INPUT_BG,
   },
 
   input: {
     flex: 1,
-    color: WHITE,
+    color: DARK,
     fontSize: 14,
     paddingVertical: 12,
     minWidth: 0,
   },
 
   countryCode: {
-    color: GOLD,
+    color: "#A77B1D",
     fontSize: 14,
     fontWeight: "900",
     paddingRight: 10,
@@ -1832,9 +1558,10 @@ const styles = StyleSheet.create({
 
   selectText: {
     flex: 1,
-    color: WHITE,
+    color: DARK,
     fontSize: 14,
     paddingVertical: 14,
+    fontWeight: "600",
   },
 
   optionsBox: {
@@ -1843,7 +1570,12 @@ const styles = StyleSheet.create({
     borderColor: BORDER,
     borderRadius: 14,
     overflow: "hidden",
-    backgroundColor: CARD_2,
+    backgroundColor: WHITE,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
   },
 
   option: {
@@ -1853,7 +1585,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     borderBottomWidth: 1,
-    borderBottomColor: BORDER,
+    borderBottomColor: "#F0F1F4",
   },
 
   optionLast: {
@@ -1861,7 +1593,7 @@ const styles = StyleSheet.create({
   },
 
   optionText: {
-    color: WHITE,
+    color: DARK,
     fontSize: 14,
     fontWeight: "600",
   },
@@ -1880,12 +1612,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: CARD_2,
+    backgroundColor: "#FAFBFC",
   },
 
   serviceOptionActive: {
     borderColor: GOLD,
-    backgroundColor: "#211F16",
+    backgroundColor: "#FFFAED",
   },
 
   serviceOptionIcon: {
@@ -1894,11 +1626,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#111D2A",
+    backgroundColor: "#F0F2F5",
   },
 
   serviceOptionIconActive: {
-    backgroundColor: "#302916",
+    backgroundColor: "#FFF0C8",
   },
 
   serviceOptionContent: {
@@ -1912,11 +1644,11 @@ const styles = StyleSheet.create({
   },
 
   serviceOptionTextActive: {
-    color: WHITE,
+    color: DARK,
   },
 
   serviceOptionHint: {
-    color: "#687A90",
+    color: "#8992A0",
     fontSize: 10.5,
     marginTop: 3,
     fontWeight: "600",
@@ -1929,9 +1661,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 10,
     borderRadius: 12,
-    backgroundColor: "#0A1725",
+    backgroundColor: "#FFFAED",
     borderWidth: 1,
-    borderColor: "#182A3D",
+    borderColor: "#F1E3C2",
   },
 
   helperDot: {
@@ -1945,7 +1677,7 @@ const styles = StyleSheet.create({
 
   helperText: {
     flex: 1,
-    color: MUTED,
+    color: "#766B55",
     fontSize: 11,
     lineHeight: 17,
   },
@@ -1955,15 +1687,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: CARD_2,
+    backgroundColor: INPUT_BG,
     paddingHorizontal: 13,
     paddingVertical: 12,
-    color: WHITE,
+    color: DARK,
     fontSize: 14,
   },
 
   characterCount: {
-    color: "#62738A",
+    color: "#9AA1AC",
     fontSize: 9.5,
     textAlign: "right",
     marginTop: 5,
@@ -1976,16 +1708,16 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     padding: 13,
     borderRadius: 16,
-    backgroundColor: "#0A1725",
+    backgroundColor: "#FFFCF5",
     borderWidth: 1,
-    borderColor: "#1B2B3D",
+    borderColor: "#EFE3C8",
   },
 
   trustIcon: {
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: "#211F16",
+    backgroundColor: "#FFF2D2",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 10,
@@ -1996,7 +1728,7 @@ const styles = StyleSheet.create({
   },
 
   trustTitle: {
-    color: WHITE,
+    color: DARK,
     fontSize: 12,
     fontWeight: "800",
     marginBottom: 3,
@@ -2013,18 +1745,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 14,
-    backgroundColor: "#E7C454",
+    backgroundColor: "#EAC45D",
     borderRadius: 19,
     borderWidth: 1,
-    borderColor: "#F7DF8D",
-    shadowColor: GOLD,
+    borderColor: "#F1D789",
+    shadowColor: "#B88B27",
     shadowOffset: {
       width: 0,
-      height: 8,
+      height: 7,
     },
-    shadowOpacity: 0.18,
-    shadowRadius: 14,
-    elevation: 6,
+    shadowOpacity: 0.17,
+    shadowRadius: 13,
+    elevation: 4,
   },
 
   primaryButtonPressed: {
@@ -2038,7 +1770,7 @@ const styles = StyleSheet.create({
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(7,19,33,0.10)",
+    backgroundColor: "rgba(255,255,255,0.38)",
   },
 
   buttonTextWrap: {
@@ -2047,13 +1779,13 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: BG,
+    color: DARK,
     fontSize: 15,
     fontWeight: "900",
   },
 
   buttonSubText: {
-    color: "rgba(7,19,33,0.62)",
+    color: "#66542D",
     fontSize: 10,
     fontWeight: "800",
     marginTop: 2,
@@ -2065,7 +1797,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(7,19,33,0.10)",
+    backgroundColor: "rgba(255,255,255,0.38)",
   },
 
   buttonDisabled: {
@@ -2090,7 +1822,7 @@ const styles = StyleSheet.create({
   },
 
   bottomBrandText: {
-    color: "#596B80",
+    color: "#8992A0",
     fontSize: 9.5,
     fontWeight: "700",
   },
@@ -2099,7 +1831,7 @@ const styles = StyleSheet.create({
     width: 3,
     height: 3,
     borderRadius: 2,
-    backgroundColor: "#596B80",
+    backgroundColor: "#A1A8B2",
   },
 
   errorContainer: {
@@ -2107,13 +1839,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 28,
+    backgroundColor: BG,
   },
 
   errorIcon: {
     width: 82,
     height: 82,
     borderRadius: 28,
-    backgroundColor: "#211F16",
+    backgroundColor: GOLD_PALE,
     borderWidth: 1,
     borderColor: BORDER_GOLD,
     alignItems: "center",
@@ -2122,7 +1855,7 @@ const styles = StyleSheet.create({
   },
 
   errorTitle: {
-    color: WHITE,
+    color: DARK,
     fontSize: 22,
     fontWeight: "900",
     textAlign: "center",

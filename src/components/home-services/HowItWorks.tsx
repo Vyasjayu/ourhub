@@ -1,10 +1,8 @@
-
 import React from "react";
 import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   useWindowDimensions,
 } from "react-native";
 
@@ -17,15 +15,27 @@ import {
   Sparkles,
 } from "lucide-react-native";
 
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
 const C = {
-  background: "#080A0D",
-  card: "#11151B",
-  gold: "#DFAE45",
-  goldLight: "#F3C75F",
-  white: "#FFFFFF",
-  muted: "#8993A2",
-  border: "rgba(223,174,69,0.22)",
+  background: "#FFFFFF",
+  card: "#FFFFFF",
+  navy: "#172F4B",
+  navyLight: "#263F5C",
+  gold: "#C49332",
+  goldLight: "#D6A63A",
+  goldSoft: "#FBF5E9",
+  text: "#263449",
+  muted: "#718096",
+  border: "#E8EDF3",
+  line: "#E7D8B7",
 };
+
+// --------------------------------------------------
+// STEPS
+// --------------------------------------------------
 
 const steps = [
   {
@@ -58,6 +68,10 @@ const steps = [
   },
 ];
 
+// --------------------------------------------------
+// COMPONENT
+// --------------------------------------------------
+
 export default function HowItWorks() {
   const { width } = useWindowDimensions();
 
@@ -65,30 +79,39 @@ export default function HowItWorks() {
 
   return (
     <View style={styles.container}>
-      {/* Section heading */}
+
+      {/* SECTION HEADING */}
+
       <View style={styles.headingRow}>
         <View style={styles.headingIcon}>
           <Sparkles
-            size={17}
-            color={C.goldLight}
-            strokeWidth={1.8}
+            size={18}
+            color={C.gold}
+            strokeWidth={1.9}
           />
         </View>
 
         <View style={styles.headingText}>
-          <Text style={styles.heading}>How It Works</Text>
+          <Text style={styles.heading}>
+            How It Works
+          </Text>
+
           <Text style={styles.subheading}>
             Great service in 4 simple steps
           </Text>
         </View>
 
         <View style={styles.stepBadge}>
-          <Text style={styles.stepBadgeText}>4 STEPS</Text>
+          <Text style={styles.stepBadgeText}>
+            4 STEPS
+          </Text>
         </View>
       </View>
 
-      {/* Steps card */}
+      {/* STEPS CARD */}
+
       <View style={styles.card}>
+
         <View style={styles.topGlow} />
 
         <View style={styles.stepsRow}>
@@ -98,26 +121,31 @@ export default function HowItWorks() {
 
             return (
               <React.Fragment key={step.id}>
+
                 <View style={styles.step}>
-                  {/* Icon circle */}
+
+                  {/* ICON */}
+
                   <View style={styles.iconOuter}>
                     <View style={styles.iconCircle}>
                       <Icon
                         size={compact ? 19 : 22}
-                        color={C.goldLight}
-                        strokeWidth={1.8}
+                        color={C.gold}
+                        strokeWidth={1.9}
                       />
                     </View>
                   </View>
 
-                  {/* Step number */}
+                  {/* NUMBER */}
+
                   <View style={styles.numberBadge}>
                     <Text style={styles.numberText}>
                       {String(step.id).padStart(2, "0")}
                     </Text>
                   </View>
 
-                  {/* Labels */}
+                  {/* TITLE */}
+
                   <Text
                     style={[
                       styles.stepTitle,
@@ -137,29 +165,36 @@ export default function HowItWorks() {
                   >
                     {step.subtitle}
                   </Text>
+
                 </View>
+
+                {/* CONNECTOR */}
 
                 {!isLast && (
                   <View style={styles.connector}>
                     <View style={styles.connectorLine} />
+
                     <ChevronRight
                       size={15}
                       color={C.gold}
-                      strokeWidth={2}
+                      strokeWidth={2.2}
                     />
                   </View>
                 )}
+
               </React.Fragment>
             );
           })}
         </View>
 
-        {/* Bottom information */}
+        {/* BOTTOM INFORMATION */}
+
         <View style={styles.bottomInfo}>
+
           <View style={styles.bottomIcon}>
             <CheckCircle2
-              size={15}
-              color={C.goldLight}
+              size={16}
+              color={C.gold}
               strokeWidth={2}
             />
           </View>
@@ -167,34 +202,44 @@ export default function HowItWorks() {
           <Text style={styles.bottomText}>
             Simple booking. Trusted professionals. Hassle-free service.
           </Text>
+
         </View>
+
       </View>
     </View>
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
+
   container: {
     paddingHorizontal: 16,
     paddingTop: 24,
     paddingBottom: 8,
+    backgroundColor: C.background,
   },
+
+  // HEADING
 
   headingRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 15,
+    marginBottom: 16,
   },
 
   headingIcon: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: C.goldSoft,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#F0E2C4",
   },
 
   headingText: {
@@ -203,7 +248,7 @@ const styles = StyleSheet.create({
   },
 
   heading: {
-    color: C.white,
+    color: C.navy,
     fontSize: 17,
     fontWeight: "900",
     letterSpacing: -0.35,
@@ -217,31 +262,42 @@ const styles = StyleSheet.create({
   },
 
   stepBadge: {
-    paddingHorizontal: 9,
-    paddingVertical: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
     borderRadius: 10,
-    backgroundColor: "rgba(223,174,69,0.08)",
+    backgroundColor: C.goldSoft,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#F0E2C4",
   },
 
   stepBadgeText: {
-    color: C.goldLight,
+    color: C.gold,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 0.6,
   },
 
+  // MAIN CARD
+
   card: {
     position: "relative",
     overflow: "hidden",
-    paddingTop: 20,
-    paddingBottom: 13,
+    paddingTop: 21,
+    paddingBottom: 14,
     paddingHorizontal: 10,
     borderRadius: 22,
     backgroundColor: C.card,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.16)",
+    borderColor: C.border,
+
+    shadowColor: C.navy,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.055,
+    shadowRadius: 12,
+    elevation: 2,
   },
 
   topGlow: {
@@ -249,9 +305,12 @@ const styles = StyleSheet.create({
     top: 0,
     left: "18%",
     right: "18%",
-    height: 1,
-    backgroundColor: "rgba(243,199,95,0.55)",
+    height: 2,
+    backgroundColor: C.goldLight,
+    opacity: 0.65,
   },
+
+  // STEPS
 
   stepsRow: {
     flexDirection: "row",
@@ -265,15 +324,17 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
 
+  // ICON CIRCLE
+
   iconOuter: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
+    width: 55,
+    height: 55,
+    borderRadius: 28,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.055)",
+    backgroundColor: C.goldSoft,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.24)",
+    borderColor: "#F0E2C4",
   },
 
   iconCircle: {
@@ -282,14 +343,16 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#0B0F14",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(243,199,95,0.18)",
+    borderColor: "#F3E6CA",
   },
 
+  // NUMBER BADGE
+
   numberBadge: {
-    minWidth: 23,
-    height: 17,
+    minWidth: 24,
+    height: 18,
     paddingHorizontal: 5,
     marginTop: -7,
     alignItems: "center",
@@ -297,18 +360,20 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: C.goldLight,
     borderWidth: 2,
-    borderColor: C.card,
+    borderColor: "#FFFFFF",
   },
 
   numberText: {
-    color: "#17120A",
+    color: "#FFFFFF",
     fontSize: 8,
     fontWeight: "900",
   },
 
+  // LABELS
+
   stepTitle: {
     marginTop: 9,
-    color: C.white,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "900",
     textAlign: "center",
@@ -320,7 +385,7 @@ const styles = StyleSheet.create({
 
   stepSubtitle: {
     marginTop: 3,
-    color: C.goldLight,
+    color: C.gold,
     fontSize: 9,
     fontWeight: "700",
     textAlign: "center",
@@ -331,9 +396,11 @@ const styles = StyleSheet.create({
     fontSize: 8,
   },
 
+  // CONNECTOR
+
   connector: {
     width: 15,
-    height: 54,
+    height: 55,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
@@ -344,16 +411,18 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: -3,
     right: -3,
-    top: 26,
+    top: 27,
     height: 1,
-    backgroundColor: "rgba(223,174,69,0.24)",
+    backgroundColor: C.line,
   },
+
+  // BOTTOM INFO
 
   bottomInfo: {
     marginTop: 20,
-    paddingTop: 12,
+    paddingTop: 13,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.065)",
+    borderTopColor: C.border,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -365,10 +434,11 @@ const styles = StyleSheet.create({
 
   bottomText: {
     flexShrink: 1,
-    color: "#A0A9B6",
+    color: C.muted,
     fontSize: 9,
     lineHeight: 14,
-    fontWeight: "500",
+    fontWeight: "600",
     textAlign: "center",
   },
+
 });

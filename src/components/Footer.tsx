@@ -1,13 +1,15 @@
+
 import React from "react";
 import {
   Linking,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
+
 import { router } from "expo-router";
+
 import {
   MapPin,
   Phone,
@@ -27,11 +29,24 @@ interface FooterProps {
   language?: Language;
 }
 
-const GOLD = "#E9B934";
-const BG = "#07111F";
-const CARD = "#0B1929";
+// --------------------------------------------------
+// PREMIUM WHITE THEME
+// --------------------------------------------------
+
+const GOLD = "#B88722";
+const GOLD_LIGHT = "#D4A63C";
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const CREAM = "#FBF8F0";
+const NAVY = "#172B45";
 const WHITE = "#FFFFFF";
-const MUTED = "#94A3B8";
+const MUTED = "#7B8797";
+const BORDER = "#E8ECF2";
+const GREEN = "#16865B";
+
+// --------------------------------------------------
+// FOOTER LINKS
+// --------------------------------------------------
 
 const footerLinks = [
   {
@@ -66,6 +81,10 @@ const footerLinks = [
   },
 ];
 
+// --------------------------------------------------
+// MAIN COMPONENT
+// --------------------------------------------------
+
 export default function Footer({
   language = "en",
 }: FooterProps) {
@@ -75,6 +94,7 @@ export default function Footer({
     router.push(path as any);
   };
 
+  // WHATSAPP
   const openWhatsApp = async () => {
     const message = isHindi
       ? "नमस्ते OurHub Services, मुझे आपकी सेवाओं के बारे में जानकारी चाहिए।"
@@ -85,42 +105,48 @@ export default function Footer({
     try {
       await Linking.openURL(url);
     } catch {
-      // The device may not have a compatible app installed.
+      // WhatsApp unavailable
     }
   };
 
+  // EMAIL
   const openEmail = async () => {
     try {
       await Linking.openURL(
-        "mailto:support@ourhubservices.com"
+        "mailto:ourhubservices@gmail.com"
       );
     } catch {
-      // No email application is available.
+      // Email app unavailable
     }
   };
 
+  // PHONE
   const openPhone = async () => {
     try {
       await Linking.openURL("tel:+918878632431");
     } catch {
-      // No phone application is available.
+      // Phone app unavailable
     }
   };
 
+  // WEBSITE
   const openWebsite = async () => {
     try {
       await Linking.openURL("https://ourhubservices.com");
     } catch {
-      // The website could not be opened.
+      // Website unavailable
     }
   };
 
   return (
     <View style={styles.container}>
+
       {/* TOP GOLD LINE */}
+
       <View style={styles.topGoldLine} />
 
       {/* BRAND SECTION */}
+
       <View style={styles.brandSection}>
         <View style={styles.logoRow}>
           <View style={styles.logoBox}>
@@ -129,7 +155,7 @@ export default function Footer({
 
           <View style={styles.brandTextBlock}>
             <Text style={styles.brandName}>
-              Our<Text style={styles.brandWhite}>Hub</Text>
+              Our<Text style={styles.brandNavy}>Hub</Text>
             </Text>
 
             <Text style={styles.brandCaption}>
@@ -157,19 +183,23 @@ export default function Footer({
           <Text style={styles.websiteButtonText}>
             {isHindi ? "हमारी वेबसाइट देखें" : "Visit Our Website"}
           </Text>
+
           <ArrowUpRight size={16} color={GOLD} />
         </Pressable>
       </View>
 
       {/* TRUST FEATURES */}
+
       <View style={styles.trustGrid}>
         <View style={styles.trustItem}>
           <View style={styles.trustIconBox}>
             <BadgeCheck size={20} color={GOLD} />
           </View>
+
           <Text style={styles.trustTitle}>
             {isHindi ? "वेरिफाइड" : "Verified"}
           </Text>
+
           <Text style={styles.trustSubtitle}>
             {isHindi ? "प्रोफेशनल्स" : "Professionals"}
           </Text>
@@ -179,9 +209,11 @@ export default function Footer({
           <View style={styles.trustIconBox}>
             <ShieldCheck size={20} color={GOLD} />
           </View>
+
           <Text style={styles.trustTitle}>
             {isHindi ? "भरोसेमंद" : "Trusted"}
           </Text>
+
           <Text style={styles.trustSubtitle}>
             {isHindi ? "सेवाएँ" : "Services"}
           </Text>
@@ -191,9 +223,11 @@ export default function Footer({
           <View style={styles.trustIconBox}>
             <Headphones size={20} color={GOLD} />
           </View>
+
           <Text style={styles.trustTitle}>
             {isHindi ? "सहायता" : "Support"}
           </Text>
+
           <Text style={styles.trustSubtitle}>
             {isHindi ? "हमसे संपर्क करें" : "Contact Us"}
           </Text>
@@ -201,9 +235,11 @@ export default function Footer({
       </View>
 
       {/* QUICK LINKS */}
+
       <View style={styles.section}>
         <View style={styles.sectionHeadingRow}>
           <View style={styles.headingAccent} />
+
           <Text style={styles.sectionTitle}>
             {isHindi ? "क्विक लिंक्स" : "Quick Links"}
           </Text>
@@ -223,6 +259,7 @@ export default function Footer({
               onPress={() => openPage(link.path)}
             >
               <ChevronRight size={15} color={GOLD} />
+
               <Text style={styles.linkText}>
                 {isHindi ? link.hi : link.en}
               </Text>
@@ -232,13 +269,17 @@ export default function Footer({
       </View>
 
       {/* CONTACT INFORMATION */}
+
       <View style={styles.section}>
         <View style={styles.sectionHeadingRow}>
           <View style={styles.headingAccent} />
+
           <Text style={styles.sectionTitle}>
             {isHindi ? "संपर्क जानकारी" : "Contact Information"}
           </Text>
         </View>
+
+        {/* PHONE */}
 
         <Pressable
           style={styles.contactCard}
@@ -252,6 +293,7 @@ export default function Footer({
             <Text style={styles.contactLabel}>
               {isHindi ? "फोन नंबर" : "Phone Number"}
             </Text>
+
             <Text style={styles.contactValue}>
               +91 88786 32431
             </Text>
@@ -259,6 +301,8 @@ export default function Footer({
 
           <ArrowUpRight size={16} color={MUTED} />
         </Pressable>
+
+        {/* EMAIL */}
 
         <Pressable
           style={styles.contactCard}
@@ -272,6 +316,7 @@ export default function Footer({
             <Text style={styles.contactLabel}>
               {isHindi ? "ईमेल एड्रेस" : "Email Address"}
             </Text>
+
             <Text style={styles.contactValue}>
               ourhubservices@gmail.com
             </Text>
@@ -279,6 +324,8 @@ export default function Footer({
 
           <ArrowUpRight size={16} color={MUTED} />
         </Pressable>
+
+        {/* SERVICE AREAS */}
 
         <View style={styles.contactCard}>
           <View style={styles.contactIconBox}>
@@ -289,11 +336,14 @@ export default function Footer({
             <Text style={styles.contactLabel}>
               {isHindi ? "सेवा क्षेत्र" : "Service Areas"}
             </Text>
+
             <Text style={styles.contactValue}>
               Ujjain • Ratlam • Indore
             </Text>
           </View>
         </View>
+
+        {/* WORKING HOURS */}
 
         <View style={styles.contactCard}>
           <View style={styles.contactIconBox}>
@@ -304,19 +354,24 @@ export default function Footer({
             <Text style={styles.contactLabel}>
               {isHindi ? "कार्य समय" : "Working Hours"}
             </Text>
+
             <Text style={styles.contactValue}>
               {isHindi
                 ? "सोमवार – शनिवार"
                 : "Monday – Saturday"}
             </Text>
+
             <Text style={styles.contactSubvalue}>
-              {isHindi ? "सुबह 9 बजे – रात 8 बजे" : "9:00 AM – 8:00 PM"}
+              {isHindi
+                ? "सुबह 9 बजे – रात 8 बजे"
+                : "9:00 AM – 8:00 PM"}
             </Text>
           </View>
         </View>
       </View>
 
       {/* WHATSAPP CTA */}
+
       <View style={styles.whatsappBanner}>
         <View style={styles.whatsappTextBlock}>
           <Text style={styles.whatsappTitle}>
@@ -336,7 +391,8 @@ export default function Footer({
           style={styles.whatsappButton}
           onPress={openWhatsApp}
         >
-          <MessageCircle size={17} color="#07111F" />
+          <MessageCircle size={17} color={WHITE} />
+
           <Text style={styles.whatsappButtonText}>
             WhatsApp
           </Text>
@@ -344,11 +400,12 @@ export default function Footer({
       </View>
 
       {/* BOTTOM FOOTER */}
+
       <View style={styles.bottomSection}>
         <View style={styles.bottomDivider} />
 
         <Text style={styles.bottomBrand}>
-          Our<Text style={styles.brandWhite}>Hub</Text> Services
+          Our<Text style={styles.brandNavy}>Hub</Text> Services
         </Text>
 
         <Text style={styles.bottomTagline}>
@@ -377,6 +434,10 @@ export default function Footer({
   );
 }
 
+// --------------------------------------------------
+// PREMIUM WHITE STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   container: {
     marginTop: 30,
@@ -386,7 +447,7 @@ const styles = StyleSheet.create({
     paddingBottom: 26,
     backgroundColor: BG,
     borderTopWidth: 1,
-    borderTopColor: "#D8AA3930",
+    borderTopColor: "#E8D8B5",
   },
 
   topGoldLine: {
@@ -397,6 +458,8 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 4,
     marginBottom: 26,
   },
+
+  // BRAND
 
   brandSection: {
     marginBottom: 25,
@@ -413,9 +476,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#D8AA3970",
+    borderColor: "#EBDDBD",
     borderRadius: 15,
-    backgroundColor: "#D8AA3915",
+    backgroundColor: CREAM,
   },
 
   logoText: {
@@ -435,8 +498,8 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
   },
 
-  brandWhite: {
-    color: WHITE,
+  brandNavy: {
+    color: NAVY,
   },
 
   brandCaption: {
@@ -448,7 +511,7 @@ const styles = StyleSheet.create({
   },
 
   tagline: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 16,
     fontWeight: "800",
     marginTop: 20,
@@ -471,9 +534,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderRadius: 12,
-    backgroundColor: "#D8AA3915",
+    backgroundColor: CREAM,
     borderWidth: 1,
-    borderColor: "#D8AA3945",
+    borderColor: "#EBDDBD",
   },
 
   websiteButtonText: {
@@ -482,14 +545,25 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
 
+  // TRUST GRID
+
   trustGrid: {
     flexDirection: "row",
     borderWidth: 1,
-    borderColor: "#D8AA3930",
+    borderColor: BORDER,
     borderRadius: 18,
     backgroundColor: CARD,
     paddingVertical: 16,
     marginBottom: 30,
+
+    shadowColor: NAVY,
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    elevation: 2,
   },
 
   trustItem: {
@@ -504,12 +578,12 @@ const styles = StyleSheet.create({
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#D8AA3915",
+    backgroundColor: CREAM,
     marginBottom: 8,
   },
 
   trustTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 10,
     fontWeight: "800",
     textAlign: "center",
@@ -521,6 +595,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 4,
   },
+
+  // SECTIONS
 
   section: {
     marginBottom: 29,
@@ -541,7 +617,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 17,
     fontWeight: "900",
   },
@@ -552,6 +628,8 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginBottom: 13,
   },
+
+  // QUICK LINKS
 
   linksGrid: {
     flexDirection: "row",
@@ -567,16 +645,18 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingRight: 5,
     borderBottomWidth: 1,
-    borderBottomColor: "#FFFFFF0C",
+    borderBottomColor: BORDER,
   },
 
   linkText: {
     flex: 1,
-    color: "#D8E0EA",
+    color: NAVY,
     fontSize: 11,
     fontWeight: "600",
     marginLeft: 5,
   },
+
+  // CONTACT CARDS
 
   contactCard: {
     flexDirection: "row",
@@ -586,14 +666,14 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: CARD,
     borderWidth: 1,
-    borderColor: "#FFFFFF0D",
+    borderColor: BORDER,
   },
 
   contactIconBox: {
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: "#D8AA3915",
+    backgroundColor: CREAM,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -611,7 +691,7 @@ const styles = StyleSheet.create({
   },
 
   contactValue: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -622,6 +702,8 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 
+  // WHATSAPP
+
   whatsappBanner: {
     flexDirection: "row",
     alignItems: "center",
@@ -630,8 +712,8 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "#D8AA3945",
-    backgroundColor: "#101D2B",
+    borderColor: "#D7EBDD",
+    backgroundColor: "#F5FBF6",
     marginBottom: 28,
   },
 
@@ -640,7 +722,7 @@ const styles = StyleSheet.create({
   },
 
   whatsappTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 13,
     fontWeight: "800",
     lineHeight: 19,
@@ -658,17 +740,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    backgroundColor: GOLD,
+    backgroundColor: GREEN,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 12,
   },
 
   whatsappButtonText: {
-    color: "#07111F",
+    color: WHITE,
     fontSize: 10,
     fontWeight: "900",
   },
+
+  // BOTTOM FOOTER
 
   bottomSection: {
     alignItems: "center",
@@ -677,7 +761,7 @@ const styles = StyleSheet.create({
   bottomDivider: {
     height: 1,
     width: "100%",
-    backgroundColor: "#FFFFFF14",
+    backgroundColor: BORDER,
     marginBottom: 20,
   },
 
@@ -694,7 +778,7 @@ const styles = StyleSheet.create({
   },
 
   copyright: {
-    color: "#D8E0EA",
+    color: NAVY,
     fontSize: 10,
     marginTop: 17,
     textAlign: "center",
@@ -707,7 +791,7 @@ const styles = StyleSheet.create({
   },
 
   disclaimer: {
-    color: "#77869A",
+    color: MUTED,
     fontSize: 9,
     lineHeight: 16,
     textAlign: "center",

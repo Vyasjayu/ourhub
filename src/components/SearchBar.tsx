@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+
 import {
   View,
   Text,
@@ -8,18 +9,40 @@ import {
   StyleSheet,
   Platform,
 } from "react-native";
-import { Search, X, SlidersHorizontal } from "lucide-react-native";
+
+import {
+  Search,
+  X,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react-native";
+
+// --------------------------------------------------
+// OURHUB PREMIUM WHITE + GOLD COLORS
+// --------------------------------------------------
 
 const COLORS = {
-  background: "#071321",
-  card: "#0D1B2B",
-  cardLight: "#12243A",
-  gold: "#F4C542",
-  goldLight: "#FFD96A",
-  white: "#FFFFFF",
-  muted: "#91A1B5",
-  border: "rgba(244,197,66,0.16)",
+  background: "#FFFFFF",
+  card: "#FFFFFF",
+  cardLight: "#FFFCF5",
+
+  gold: "#B88722",
+  goldLight: "#D4A63C",
+
+  navy: "#172B45",
+  white: "#172033",
+  text: "#263449",
+  muted: "#8190A3",
+
+  border: "#E7EAF0",
+  goldBorder: "#EDE1C4",
+
+  green: "#159B70",
 };
+
+// --------------------------------------------------
+// PROPS
+// --------------------------------------------------
 
 type SearchBarProps = {
   value?: string;
@@ -30,6 +53,10 @@ type SearchBarProps = {
   showFilter?: boolean;
   placeholder?: string;
 };
+
+// --------------------------------------------------
+// SEARCH BAR COMPONENT
+// --------------------------------------------------
 
 export default function SearchBar({
   value,
@@ -43,9 +70,14 @@ export default function SearchBar({
   const [internalSearch, setInternalSearch] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
-  const search = value !== undefined ? value : internalSearch;
+  const search =
+    value !== undefined ? value : internalSearch;
 
   const isHindi = language === "hi";
+
+  // ------------------------------------------------
+  // CHANGE SEARCH
+  // ------------------------------------------------
 
   const handleChange = (text: string) => {
     if (onChangeText) {
@@ -55,23 +87,49 @@ export default function SearchBar({
     }
   };
 
+  // ------------------------------------------------
+  // CLEAR SEARCH
+  // ------------------------------------------------
+
   const handleClear = () => {
     handleChange("");
     onSearch?.("");
   };
 
+  // ------------------------------------------------
+  // SUBMIT SEARCH
+  // ------------------------------------------------
+
   const handleSubmit = () => {
     onSearch?.(search.trim());
   };
 
+  // ------------------------------------------------
+  // UI
+  // ------------------------------------------------
+
   return (
     <View style={styles.container}>
-      {/* SEARCH LABEL */}
+
+      {/* ------------------------------------------
+          SEARCH HEADING
+      ------------------------------------------ */}
+
       <View style={styles.headingRow}>
-        <View>
-          <Text style={styles.heading}>
-            {isHindi ? "क्या खोज रहे हैं?" : "What are you looking for?"}
-          </Text>
+        <View style={styles.headingContent}>
+
+          <View style={styles.titleRow}>
+            <Text style={styles.heading}>
+              {isHindi
+                ? "क्या खोज रहे हैं?"
+                : "What are you looking for?"}
+            </Text>
+
+            <Sparkles
+              size={15}
+              color={COLORS.gold}
+            />
+          </View>
 
           <Text style={styles.subHeading}>
             {isHindi
@@ -80,50 +138,76 @@ export default function SearchBar({
           </Text>
         </View>
 
+        {/* EXPLORE BADGE */}
+
         <View style={styles.searchBadge}>
-          <Search size={13} color={COLORS.gold} />
+          <Search
+            size={13}
+            color={COLORS.gold}
+          />
+
           <Text style={styles.badgeText}>
             {isHindi ? "खोजें" : "EXPLORE"}
           </Text>
         </View>
       </View>
 
-      {/* SEARCH INPUT */}
+      {/* ------------------------------------------
+          SEARCH INPUT
+      ------------------------------------------ */}
+
       <View
         style={[
           styles.searchBox,
           isFocused && styles.searchBoxFocused,
         ]}
       >
+
+        {/* SEARCH ICON */}
+
         <View style={styles.searchIconBox}>
           <Search
             size={21}
-            color={isFocused ? COLORS.goldLight : COLORS.gold}
-            strokeWidth={2.4}
+            color={COLORS.gold}
+            strokeWidth={2.3}
           />
         </View>
+
+        {/* TEXT INPUT */}
 
         <TextInput
           value={search}
           onChangeText={handleChange}
+
           placeholder={
             placeholder ||
             (isHindi
               ? "सर्विस, इलेक्ट्रिशियन, प्लंबर..."
               : "Search services, electrician, plumber...")
           }
+
           placeholderTextColor={COLORS.muted}
+
           style={styles.input}
+
           returnKeyType="search"
+
           autoCorrect={false}
           autoCapitalize="none"
+
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
+
           onSubmitEditing={handleSubmit}
+
           accessibilityLabel={
-            isHindi ? "सर्विस खोजें" : "Search services"
+            isHindi
+              ? "सर्विस खोजें"
+              : "Search services"
           }
         />
+
+        {/* CLEAR BUTTON */}
 
         {search.length > 0 && (
           <TouchableOpacity
@@ -131,15 +215,24 @@ export default function SearchBar({
             style={styles.clearButton}
             activeOpacity={0.7}
             accessibilityRole="button"
-            accessibilityLabel={isHindi ? "हटाएं" : "Clear search"}
+            accessibilityLabel={
+              isHindi ? "हटाएं" : "Clear search"
+            }
           >
-            <X size={16} color={COLORS.white} />
+            <X
+              size={15}
+              color={COLORS.text}
+            />
           </TouchableOpacity>
         )}
+
+        {/* FILTER DIVIDER */}
 
         {showFilter && (
           <View style={styles.divider} />
         )}
+
+        {/* FILTER BUTTON */}
 
         {showFilter && (
           <TouchableOpacity
@@ -147,7 +240,9 @@ export default function SearchBar({
             onPress={onFilterPress}
             activeOpacity={0.75}
             accessibilityRole="button"
-            accessibilityLabel={isHindi ? "फ़िल्टर" : "Filters"}
+            accessibilityLabel={
+              isHindi ? "फ़िल्टर" : "Filters"
+            }
           >
             <SlidersHorizontal
               size={19}
@@ -158,24 +253,40 @@ export default function SearchBar({
         )}
       </View>
 
-      {/* BOTTOM HINT */}
+      {/* ------------------------------------------
+          BOTTOM HINT
+      ------------------------------------------ */}
+
       <View style={styles.bottomRow}>
+
         <View style={styles.onlineDot} />
+
         <Text style={styles.bottomText}>
           {isHindi
             ? "अपनी जरूरत की सर्विस खोजें"
             : "Discover services near your location"}
         </Text>
+
       </View>
     </View>
   );
 }
 
+// --------------------------------------------------
+// PROFESSIONAL WHITE + GOLD STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
+
+  // MAIN CONTAINER
+
   container: {
     width: "100%",
-    marginVertical: 12,
+    marginVertical: 10,
+    backgroundColor: COLORS.background,
   },
+
+  // HEADING
 
   headingRow: {
     flexDirection: "row",
@@ -184,125 +295,178 @@ const styles = StyleSheet.create({
     marginBottom: 13,
   },
 
+  headingContent: {
+    flex: 1,
+    minWidth: 0,
+  },
+
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+
   heading: {
-    color: COLORS.white,
+    color: COLORS.navy,
     fontSize: 17,
-    fontWeight: "800",
-    letterSpacing: 0.2,
+    fontWeight: "900",
+    letterSpacing: 0.1,
   },
 
   subHeading: {
     color: COLORS.muted,
     fontSize: 11,
-    marginTop: 4,
+    marginTop: 5,
     fontWeight: "500",
   },
+
+  // EXPLORE BADGE
 
   searchBadge: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    backgroundColor: "rgba(244,197,66,0.09)",
+    backgroundColor: "#FFFCF4",
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.goldBorder,
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingVertical: 7,
     borderRadius: 20,
+    marginLeft: 7,
   },
 
   badgeText: {
     color: COLORS.gold,
     fontSize: 9,
-    fontWeight: "800",
-    letterSpacing: 0.8,
+    fontWeight: "900",
+    letterSpacing: 0.7,
   },
 
+  // SEARCH BOX
+
   searchBox: {
-    minHeight: 58,
+    minHeight: 59,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.card,
+
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 17,
-    paddingHorizontal: 10,
+
+    borderRadius: 16,
+
+    paddingHorizontal: 9,
 
     ...Platform.select({
       android: {
-        elevation: 3,
+        elevation: 2,
       },
+
       ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 5 },
-        shadowOpacity: 0.18,
-        shadowRadius: 10,
+        shadowColor: "#172B45",
+        shadowOffset: {
+          width: 0,
+          height: 3,
+        },
+        shadowOpacity: 0.07,
+        shadowRadius: 8,
       },
     }),
   },
 
   searchBoxFocused: {
-    borderColor: COLORS.gold,
+    borderColor: COLORS.goldLight,
     backgroundColor: COLORS.cardLight,
   },
 
+  // SEARCH ICON BOX
+
   searchIconBox: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     borderRadius: 12,
-    backgroundColor: "rgba(244,197,66,0.10)",
+
+    backgroundColor: "#FBF6E9",
+
     alignItems: "center",
     justifyContent: "center",
+
     marginRight: 9,
   },
+
+  // INPUT
 
   input: {
     flex: 1,
     minWidth: 0,
-    color: COLORS.white,
+
+    color: COLORS.text,
+
     fontSize: 13,
-    fontWeight: "500",
+    fontWeight: "600",
+
     paddingVertical: 12,
+    paddingHorizontal: 0,
   },
+
+  // CLEAR BUTTON
 
   clearButton: {
     width: 29,
     height: 29,
     borderRadius: 10,
-    backgroundColor: "#26384D",
+
+    backgroundColor: "#F0F2F5",
+
     alignItems: "center",
     justifyContent: "center",
-    marginLeft: 5,
+
+    marginLeft: 4,
   },
+
+  // DIVIDER
 
   divider: {
     width: 1,
     height: 27,
+
     backgroundColor: COLORS.border,
-    marginHorizontal: 9,
+
+    marginHorizontal: 8,
   },
+
+  // FILTER BUTTON
 
   filterButton: {
     width: 39,
     height: 39,
+
     borderRadius: 12,
-    backgroundColor: "rgba(244,197,66,0.10)",
+
+    backgroundColor: "#FBF6E9",
+
     alignItems: "center",
     justifyContent: "center",
   },
 
+  // BOTTOM HINT
+
   bottomRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginTop: 10,
+
+    marginTop: 11,
     paddingHorizontal: 3,
+
     gap: 7,
   },
 
   onlineDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: "#35D49A",
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+
+    backgroundColor: COLORS.green,
   },
 
   bottomText: {

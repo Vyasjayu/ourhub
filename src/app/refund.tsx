@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   Alert,
@@ -32,17 +31,18 @@ import {
 import { useLanguage } from "../../src/context/LanguageContext";
 
 const COLORS = {
-  background: "#050B14",
-  card: "#0C1623",
-  cardLight: "#101B29",
-  gold: "#DFAE45",
-  goldLight: "#E7B94F",
+  background: "#F5F7FB",
+  card: "#FFFFFF",
+  cardLight: "#FAFBFD",
+  gold: "#C58D22",
+  goldLight: "#D8A43B",
   white: "#FFFFFF",
-  muted: "#929BA8",
-  mutedDark: "#647080",
-  border: "rgba(255,255,255,0.075)",
-  green: "#4ADE80",
-  red: "#F87171",
+  text: "#172B45",
+  muted: "#58677A",
+  mutedDark: "#78869A",
+  border: "#E6EAF0",
+  green: "#168653",
+  red: "#D94A4A",
 };
 
 const EMAIL = "support@ourhubservices.com";
@@ -319,30 +319,25 @@ type RuleType = "positive" | "warning" | "negative";
 const ruleIcons = [CheckCircle2, Clock3, XCircle];
 const ruleTypes: RuleType[] = ["positive", "warning", "negative"];
 
-type SectionHeadingProps = {
-  eyebrow: string;
-  title: string;
-  subtitle?: string;
-  danger?: boolean;
-};
-
 function SectionHeading({
   eyebrow,
   title,
   subtitle,
   danger = false,
-}: SectionHeadingProps) {
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  danger?: boolean;
+}) {
   return (
     <View style={styles.sectionHeading}>
-      <Text
-        style={[
-          styles.eyebrow,
-          danger && { color: COLORS.red },
-        ]}
-      >
+      <Text style={[styles.eyebrow, danger && { color: COLORS.red }]}>
         {eyebrow}
       </Text>
+
       <Text style={styles.sectionTitle}>{title}</Text>
+
       {subtitle ? (
         <Text style={styles.sectionSubtitle}>{subtitle}</Text>
       ) : null}
@@ -366,7 +361,7 @@ function IconTile({
         {
           width: size,
           height: size,
-          borderColor: `${color}25`,
+          borderColor: `${color}35`,
           backgroundColor: `${color}12`,
           borderRadius: size > 46 ? 18 : 14,
         },
@@ -391,6 +386,7 @@ function PolicyCard({
       <IconTile>
         <Icon size={20} color={COLORS.gold} strokeWidth={1.8} />
       </IconTile>
+
       <View style={styles.policyCardText}>
         <Text style={styles.cardTitle}>{title}</Text>
         <Text style={styles.bodyText}>{description}</Text>
@@ -422,8 +418,8 @@ export default function RefundPolicyScreen() {
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <StatusBar
-        barStyle="light-content"
-        backgroundColor={COLORS.background}
+        barStyle="dark-content"
+        // backgroundColor={COLORS.background}   
       />
 
       <ScrollView
@@ -433,7 +429,7 @@ export default function RefundPolicyScreen() {
       >
         {/* Hero */}
         <LinearGradient
-          colors={["#172435", "#0C1724", "#080E17"]}
+          colors={["#FFFFFF", "#FFF9EC", "#F2F6FC"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.hero}
@@ -489,6 +485,7 @@ export default function RefundPolicyScreen() {
             <IconTile>
               <FileCheck2 size={20} color={COLORS.gold} />
             </IconTile>
+
             <View style={styles.flexOne}>
               <Text style={styles.eyebrow}>{t.introEyebrow}</Text>
               <Text style={styles.cardHeading}>{t.introTitle}</Text>
@@ -510,6 +507,7 @@ export default function RefundPolicyScreen() {
         <View style={styles.stack}>
           {t.rules.map((rule, index) => {
             const type = ruleTypes[index];
+
             const color =
               type === "positive"
                 ? COLORS.green
@@ -528,10 +526,12 @@ export default function RefundPolicyScreen() {
                 <View style={styles.ruleContent}>
                   <View style={styles.ruleTitleRow}>
                     <Text style={styles.ruleTitle}>{rule.title}</Text>
+
                     <Text style={[styles.ruleLabel, { color }]}>
                       {rule.label}
                     </Text>
                   </View>
+
                   <Text style={styles.bodyText}>{rule.description}</Text>
                 </View>
               </View>
@@ -549,10 +549,12 @@ export default function RefundPolicyScreen() {
                 strokeWidth={1.8}
               />
             </IconTile>
+
             <View style={styles.flexOne}>
               <Text style={[styles.eyebrow, { color: COLORS.green }]}>
                 {t.providerEyebrow}
               </Text>
+
               <Text style={styles.cardHeading}>{t.providerTitle}</Text>
             </View>
           </View>
@@ -592,6 +594,7 @@ export default function RefundPolicyScreen() {
               <View style={styles.numberBadge}>
                 <Text style={styles.numberText}>{index + 1}</Text>
               </View>
+
               <Text style={[styles.bodyText, styles.nonRefundText]}>
                 {item}
               </Text>
@@ -609,6 +612,7 @@ export default function RefundPolicyScreen() {
                 strokeWidth={1.8}
               />
             </IconTile>
+
             <View style={styles.flexOne}>
               <Text style={styles.eyebrow}>{t.eligibilityEyebrow}</Text>
               <Text style={styles.cardHeading}>{t.eligibilityTitle}</Text>
@@ -638,6 +642,7 @@ export default function RefundPolicyScreen() {
 
               <View style={styles.flexOne}>
                 <Text style={styles.cardTitle}>{item.title}</Text>
+
                 <Text style={[styles.bodyText, styles.stepDescription]}>
                   {item.text}
                 </Text>
@@ -654,7 +659,7 @@ export default function RefundPolicyScreen() {
 
         {/* Refund Timeline */}
         <LinearGradient
-          colors={["#1A2029", "#101721", "#0B131D"]}
+          colors={["#FFFFFF", "#FFF9EC", "#F5F8FD"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.timelineCard}
@@ -669,9 +674,7 @@ export default function RefundPolicyScreen() {
 
           <Text style={styles.timelineTitle}>{t.timelineTitle}</Text>
 
-          <Text style={styles.bodyText}>
-            {t.timelineDescription}
-          </Text>
+          <Text style={styles.bodyText}>{t.timelineDescription}</Text>
         </LinearGradient>
 
         {/* Important Note */}
@@ -703,7 +706,7 @@ export default function RefundPolicyScreen() {
 
         {/* Contact Support */}
         <LinearGradient
-          colors={["#172333", "#0C1521", "#090F17"]}
+          colors={["#FFFFFF", "#FFF9EC", "#F5F8FD"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.supportCard}
@@ -749,7 +752,7 @@ export default function RefundPolicyScreen() {
                 pressed && styles.pressed,
               ]}
             >
-              <Phone size={17} color="#101010" />
+              <Phone size={17} color="#FFFFFF" />
               <Text style={styles.callButtonText}>
                 {t.callButton}
               </Text>
@@ -769,11 +772,14 @@ export default function RefundPolicyScreen() {
             <View style={styles.footerLogoMark}>
               <RefreshCcw size={17} color={COLORS.gold} />
             </View>
+
             <Text style={styles.footerBrand}>OurHub Services</Text>
           </View>
 
           <Text style={styles.footerTagline}>{t.footerTagline}</Text>
+
           <View style={styles.footerLine} />
+
           <Text style={styles.footerNote}>{t.footerNote}</Text>
         </View>
 
@@ -788,33 +794,44 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
+
   screen: {
     flex: 1,
     backgroundColor: COLORS.background,
   },
+
   scrollContent: {
     paddingHorizontal: 18,
     paddingTop: 12,
     paddingBottom: 20,
   },
+
   flexOne: {
     flex: 1,
     minWidth: 0,
   },
+
   rowStart: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
   },
+
   hero: {
     overflow: "hidden",
     position: "relative",
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
+    borderColor: "#EAD9B5",
     padding: 22,
     paddingTop: 24,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.05,
+    shadowRadius: 14,
+    elevation: 2,
   },
+
   heroGlow: {
     position: "absolute",
     width: 180,
@@ -822,13 +839,15 @@ const styles = StyleSheet.create({
     borderRadius: 90,
     top: -90,
     right: -65,
-    backgroundColor: "rgba(223,174,69,0.08)",
+    backgroundColor: "rgba(223,174,69,0.12)",
   },
+
   iconTile: {
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
   },
+
   heroBadge: {
     alignSelf: "flex-start",
     marginTop: 18,
@@ -836,46 +855,53 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.18)",
-    backgroundColor: "rgba(223,174,69,0.055)",
+    borderColor: "#EAD9B5",
+    backgroundColor: "#FFF8E9",
     borderRadius: 30,
     paddingHorizontal: 11,
     paddingVertical: 8,
   },
+
   statusDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
     backgroundColor: COLORS.gold,
   },
+
   heroBadgeText: {
-    color: COLORS.goldLight,
+    color: COLORS.gold,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1.2,
   },
+
   heroTitle: {
     marginTop: 20,
     fontSize: 34,
     lineHeight: 41,
     fontWeight: "900",
     letterSpacing: -0.8,
-    color: COLORS.white,
+    color: COLORS.text,
   },
+
   goldText: {
     color: COLORS.gold,
   },
+
   heroDescription: {
     marginTop: 13,
     color: COLORS.muted,
     fontSize: 13,
     lineHeight: 22,
   },
+
   statsRow: {
     flexDirection: "row",
     gap: 9,
     marginTop: 23,
   },
+
   statCard: {
     flex: 1,
     minWidth: 0,
@@ -886,20 +912,23 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: "#FFFFFF",
   },
+
   statTitle: {
     marginTop: 10,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 11,
     fontWeight: "800",
   },
+
   statCaption: {
     marginTop: 4,
     color: COLORS.mutedDark,
     fontSize: 9,
     textAlign: "center",
   },
+
   introCard: {
     marginTop: 24,
     padding: 18,
@@ -907,50 +936,64 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.border,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.035,
+    shadowRadius: 10,
+    elevation: 1,
   },
+
   eyebrow: {
     color: COLORS.gold,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1.5,
   },
+
   cardHeading: {
     marginTop: 4,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 16,
     lineHeight: 22,
     fontWeight: "800",
   },
+
   introDescription: {
     marginTop: 15,
   },
+
   bodyText: {
     color: COLORS.muted,
     fontSize: 12,
     lineHeight: 20,
     flexShrink: 1,
   },
+
   sectionHeading: {
     marginTop: 30,
     marginBottom: 14,
   },
+
   sectionTitle: {
     marginTop: 6,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 23,
     lineHeight: 29,
     fontWeight: "900",
     letterSpacing: -0.35,
   },
+
   sectionSubtitle: {
     marginTop: 7,
     color: COLORS.mutedDark,
     fontSize: 12,
     lineHeight: 19,
   },
+
   stack: {
     gap: 11,
   },
+
   ruleCard: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -961,10 +1004,12 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
   },
+
   ruleContent: {
     flex: 1,
     minWidth: 0,
   },
+
   ruleTitleRow: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -972,30 +1017,35 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 7,
   },
+
   ruleTitle: {
     flex: 1,
     minWidth: 130,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 12,
     lineHeight: 18,
     fontWeight: "800",
   },
+
   ruleLabel: {
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.6,
   },
+
   providerCard: {
     marginTop: 26,
     padding: 18,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(74,222,128,0.15)",
-    backgroundColor: "rgba(74,222,128,0.035)",
+    borderColor: "#D6EBDD",
+    backgroundColor: "#F5FBF7",
   },
+
   paragraphGap: {
     marginTop: 14,
   },
+
   policyCard: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1007,58 +1057,68 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
   },
+
   policyCardText: {
     flex: 1,
     minWidth: 0,
     gap: 9,
   },
+
   cardTitle: {
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 13,
     lineHeight: 19,
     fontWeight: "800",
   },
+
   nonRefundCard: {
     padding: 17,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(248,113,113,0.14)",
-    backgroundColor: "rgba(248,113,113,0.025)",
+    borderColor: "#F1DADA",
+    backgroundColor: "#FFFAFA",
     gap: 17,
   },
+
   nonRefundRow: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 11,
   },
+
   numberBadge: {
     width: 23,
     height: 23,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(248,113,113,0.11)",
+    backgroundColor: "#FCEBEB",
     marginTop: 1,
   },
+
   numberText: {
     color: COLORS.red,
     fontSize: 10,
     fontWeight: "900",
   },
+
   nonRefundText: {
     flex: 1,
   },
+
   eligibilityCard: {
     marginTop: 28,
     padding: 19,
     borderRadius: 24,
     borderWidth: 1,
     borderColor: COLORS.border,
-    backgroundColor: COLORS.cardLight,
+    backgroundColor: COLORS.card,
   },
+
   stepsContainer: {
     gap: 10,
   },
+
   stepCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -1069,6 +1129,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
   },
+
   stepNumber: {
     width: 42,
     height: 42,
@@ -1076,52 +1137,60 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "#111C2A",
+    borderColor: "#EAD9B5",
+    backgroundColor: "#FFF8E9",
   },
+
   stepNumberText: {
     color: COLORS.gold,
     fontSize: 11,
     fontWeight: "900",
   },
+
   stepDescription: {
     marginTop: 5,
   },
+
   timelineCard: {
     marginTop: 27,
     padding: 21,
     borderRadius: 25,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
+    borderColor: "#EAD9B5",
   },
+
   timelineEyebrow: {
     marginTop: 18,
   },
+
   timelineTitle: {
     marginTop: 7,
     marginBottom: 12,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 26,
     lineHeight: 33,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
+
   importantCard: {
     marginTop: 25,
     padding: 17,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "rgba(223,174,69,0.045)",
+    borderColor: "#EAD9B5",
+    backgroundColor: "#FFFCF5",
   },
+
   supportCard: {
     marginTop: 28,
     alignItems: "center",
     padding: 22,
     borderRadius: 27,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
+    borderColor: "#EAD9B5",
   },
+
   supportIcon: {
     width: 54,
     height: 54,
@@ -1129,20 +1198,23 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    borderColor: "#EAD9B5",
+    backgroundColor: "#FFF8E9",
   },
+
   supportEyebrow: {
     marginTop: 17,
   },
+
   supportTitle: {
     marginTop: 7,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 24,
     lineHeight: 30,
     fontWeight: "900",
     textAlign: "center",
   },
+
   supportDescription: {
     marginTop: 10,
     maxWidth: 310,
@@ -1151,12 +1223,14 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: "center",
   },
+
   supportButtons: {
     width: "100%",
     flexDirection: "row",
     gap: 10,
     marginTop: 21,
   },
+
   emailButton: {
     flex: 1,
     minHeight: 49,
@@ -1167,14 +1241,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(255,255,255,0.04)",
+    borderColor: "#EAD9B5",
+    backgroundColor: "#FFFFFF",
   },
+
   emailButtonText: {
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 11,
     fontWeight: "800",
   },
+
   callButton: {
     flex: 1,
     minHeight: 49,
@@ -1186,15 +1262,18 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: COLORS.gold,
   },
+
   callButtonText: {
-    color: "#101010",
+    color: "#FFFFFF",
     fontSize: 11,
     fontWeight: "900",
   },
+
   pressed: {
     opacity: 0.78,
     transform: [{ scale: 0.98 }],
   },
+
   supportContact: {
     flexDirection: "row",
     alignItems: "center",
@@ -1203,30 +1282,35 @@ const styles = StyleSheet.create({
     gap: 8,
     marginTop: 17,
   },
+
   supportContactText: {
     color: COLORS.mutedDark,
     fontSize: 9,
   },
+
   contactDivider: {
     width: 3,
     height: 3,
     borderRadius: 2,
     backgroundColor: COLORS.gold,
   },
+
   footer: {
     alignItems: "center",
     marginTop: 22,
     padding: 20,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
-    backgroundColor: "#0A111A",
+    borderColor: COLORS.border,
+    backgroundColor: "#FFFFFF",
   },
+
   footerLogo: {
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
   },
+
   footerLogoMark: {
     width: 30,
     height: 30,
@@ -1234,14 +1318,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.18)",
-    backgroundColor: "rgba(223,174,69,0.08)",
+    borderColor: "#EAD9B5",
+    backgroundColor: "#FFF8E9",
   },
+
   footerBrand: {
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 15,
     fontWeight: "900",
   },
+
   footerTagline: {
     marginTop: 10,
     color: COLORS.gold,
@@ -1249,13 +1335,15 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     letterSpacing: 2,
   },
+
   footerLine: {
     width: 42,
     height: 2,
     borderRadius: 1,
     marginTop: 15,
-    backgroundColor: "rgba(223,174,69,0.5)",
+    backgroundColor: "#E6C77F",
   },
+
   footerNote: {
     marginTop: 12,
     color: COLORS.mutedDark,

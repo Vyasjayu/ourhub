@@ -1,8 +1,8 @@
 
 import React from "react";
+
 import {
   View,
-  Text,
   StyleSheet,
   Platform,
 } from "react-native";
@@ -20,17 +20,31 @@ import {
   Headset,
 } from "lucide-react-native";
 
+// --------------------------------------------------
+// PREMIUM WHITE + GOLD COLORS
+// --------------------------------------------------
+
 const COLORS = {
-  background: "#071321",
-  surface: "#0D1B2B",
-  surfaceLight: "#142438",
-  primary: "#F4C542",
-  goldLight: "#FFD96A",
-  inactive: "#8291A4",
-  border: "#1B2A3A",
-  activeBg: "rgba(244,197,66,0.12)",
-  white: "#F7F9FC",
+  background: "#F6F7FB",
+  surface: "#FFFFFF",
+  surfaceLight: "#FBF8F0",
+
+  primary: "#B88722",
+  goldLight: "#D4A63C",
+
+  inactive: "#8994A5",
+
+  border: "#E8EAF0",
+
+  activeBg: "#FBF5E7",
+
+  white: "#FFFFFF",
+  text: "#263449",
 };
+
+// --------------------------------------------------
+// TAB ICON
+// --------------------------------------------------
 
 function TabIcon({
   Icon,
@@ -48,14 +62,14 @@ function TabIcon({
     >
       {focused ? (
         <LinearGradient
-          colors={["#3A321B", "#252719"]}
+          colors={["#FFF8E8", "#F8EBCB"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.activeIconGradient}
         >
           <Icon
             size={22}
-            color={COLORS.goldLight}
+            color={COLORS.primary}
             strokeWidth={2.5}
           />
         </LinearGradient>
@@ -72,8 +86,13 @@ function TabIcon({
   );
 }
 
+// --------------------------------------------------
+// BOTTOM NAVIGATION
+// --------------------------------------------------
+
 export default function BottomNavigation() {
   const insets = useSafeAreaInsets();
+
   const { language } = useLanguage();
 
   const isHindi = language === "hi";
@@ -87,12 +106,14 @@ export default function BottomNavigation() {
 
   return (
     <Tabs
-      initialRouteName="index"
+      // initialRouteName="index"
       screenOptions={{
         headerShown: false,
 
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.inactive,
+
+        // TAB BAR STYLE
 
         tabBarStyle: {
           height: 68 + insets.bottom,
@@ -100,27 +121,31 @@ export default function BottomNavigation() {
           paddingTop: 7,
           paddingBottom: Math.max(insets.bottom, 8),
 
-          backgroundColor: COLORS.background,
+          backgroundColor: COLORS.surface,
 
           borderTopWidth: 1,
           borderTopColor: COLORS.border,
 
-          elevation: 18,
+          elevation: 12,
 
-          shadowColor: "#000",
+          shadowColor: "#253858",
+
           shadowOffset: {
             width: 0,
-            height: -5,
+            height: -4,
           },
-          shadowOpacity: 0.28,
-          shadowRadius: 14,
+
+          shadowOpacity: 0.08,
+          shadowRadius: 12,
 
           position: "absolute",
 
           ...(Platform.OS === "android" && {
-            elevation: 20,
+            elevation: 12,
           }),
         },
+
+        // LABEL STYLE
 
         tabBarLabelStyle: {
           fontSize: 10,
@@ -138,10 +163,18 @@ export default function BottomNavigation() {
         tabBarHideOnKeyboard: true,
         tabBarShowLabel: true,
 
+        // WHITE BACKGROUND WITH SUBTLE TOP SHADE
+
         tabBarBackground: () => (
           <View style={styles.tabBackground}>
             <LinearGradient
-              colors={["#0B1928", "#071321", "#050D17"]}
+              colors={[
+                "#FFFFFF",
+                "#FFFFFF",
+                "#FBFCFE",
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 1 }}
               style={StyleSheet.absoluteFill}
             />
 
@@ -151,45 +184,65 @@ export default function BottomNavigation() {
       }}
     >
       {/* HOME */}
+
       <Tabs.Screen
         name="index"
         options={{
           title: labels.home,
+
           tabBarIcon: ({ focused }) => (
-            <TabIcon Icon={House} focused={focused} />
+            <TabIcon
+              Icon={House}
+              focused={focused}
+            />
           ),
         }}
       />
 
       {/* SERVICES */}
+
       <Tabs.Screen
         name="services"
         options={{
           title: labels.services,
+
           tabBarIcon: ({ focused }) => (
-            <TabIcon Icon={LayoutGrid} focused={focused} />
+            <TabIcon
+              Icon={LayoutGrid}
+              focused={focused}
+            />
           ),
         }}
       />
 
       {/* BOOKINGS */}
+
       <Tabs.Screen
         name="book"
         options={{
           title: labels.book,
+
           tabBarIcon: ({ focused }) => (
-            <TabIcon Icon={CalendarDays} focused={focused} />
+            <TabIcon
+              Icon={CalendarDays}
+              focused={focused}
+            />
           ),
         }}
       />
 
       {/* HELP */}
+
       <Tabs.Screen
         name="help"
         options={{
           title: labels.help,
+
           tabBarIcon: ({ focused }) => (
-            <TabIcon Icon={Headset} focused={focused} />
+            <TabIcon
+              Icon={Headset}
+              focused={focused}
+            />
           ),
         }}
       />
@@ -197,46 +250,60 @@ export default function BottomNavigation() {
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   tabBackground: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.surface,
   },
 
   topHighlight: {
     height: 1,
-    backgroundColor: "rgba(244,197,66,0.16)",
+    backgroundColor: "#F0E5CD",
   },
 
   iconContainer: {
     width: 46,
     height: 36,
+
     justifyContent: "center",
     alignItems: "center",
+
     borderRadius: 13,
+
     position: "relative",
   },
 
   activeIconContainer: {
     backgroundColor: COLORS.activeBg,
+
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.22)",
+    borderColor: "#F0E1BD",
   },
 
   activeIconGradient: {
     width: 44,
     height: 34,
+
     borderRadius: 12,
+
     justifyContent: "center",
     alignItems: "center",
   },
 
   iconDot: {
     position: "absolute",
+
     bottom: -5,
+
     width: 5,
     height: 5,
+
     borderRadius: 5,
+
     backgroundColor: COLORS.goldLight,
   },
 });

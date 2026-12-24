@@ -13,9 +13,11 @@ import {
   Platform,
   Modal,
 } from "react-native";
+
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -48,16 +50,31 @@ import {
 } from "lucide-react-native";
 
 import { useLanguage } from "../context/LanguageContext";
+
 import PopularServices from "@/components/home-services/PopularServices";
 import HowItWorks from "@/components/home-services/HowItWorks";
 import WhyChooseUs from "@/components/home-services/WhyChooseUs";
 
-const GOLD = "#E7B94F";
-const GOLD_DARK = "#DFAE45";
-const BG = "#05070A";
-const CARD = "#0C1015";
-const MUTED = "#9299A3";
-const BORDER = "rgba(255,255,255,0.085";
+// --------------------------------------------------
+// PREMIUM WHITE + IVORY + GOLD THEME
+// --------------------------------------------------
+
+const GOLD = "#B88722";
+const GOLD_DARK = "#A87919";
+const GOLD_LIGHT = "#D4A63C";
+
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const CARD_SOFT = "#FAFBFD";
+const IVORY = "#FFFCF6";
+const IVORY_DARK = "#FBF7ED";
+
+const TEXT = "#263449";
+const NAVY = "#172B45";
+const MUTED = "#7B8798";
+
+const BORDER = "#E9EDF2";
+const GOLD_BORDER = "#F0E5CD";
 
 const SERVICE_IMAGES = {
   ac: require("../../assets/images/home-service/ac.jpg"),
@@ -73,6 +90,10 @@ const SERVICE_IMAGES = {
   furniture: require("../../assets/images/home-service/carpentry.jpg"),
   installation: require("../../assets/images/home-service/carpentry.jpg"),
 };
+
+// --------------------------------------------------
+// SERVICES
+// --------------------------------------------------
 
 const services = [
   {
@@ -221,12 +242,44 @@ const services = [
   },
 ];
 
+// --------------------------------------------------
+// TRUST ITEMS
+// --------------------------------------------------
+
 const trustItems = [
-  { icon: BadgeCheck, en: "Verified", hi: "सत्यापित", sub: "Experts", subHi: "एक्सपर्ट्स" },
-  { icon: ShieldCheck, en: "Trusted", hi: "भरोसेमंद", sub: "Service", subHi: "सर्विस" },
-  { icon: Clock3, en: "On-time", hi: "समय पर", sub: "Service", subHi: "सर्विस" },
-  { icon: Headphones, en: "Support", hi: "सपोर्ट", sub: "Available", subHi: "उपलब्ध" },
+  {
+    icon: BadgeCheck,
+    en: "Verified",
+    hi: "सत्यापित",
+    sub: "Experts",
+    subHi: "एक्सपर्ट्स",
+  },
+  {
+    icon: ShieldCheck,
+    en: "Trusted",
+    hi: "भरोसेमंद",
+    sub: "Service",
+    subHi: "सर्विस",
+  },
+  {
+    icon: Clock3,
+    en: "On-time",
+    hi: "समय पर",
+    sub: "Service",
+    subHi: "सर्विस",
+  },
+  {
+    icon: Headphones,
+    en: "Support",
+    hi: "सपोर्ट",
+    sub: "Available",
+    subHi: "उपलब्ध",
+  },
 ];
+
+// --------------------------------------------------
+// SECTION HEADING
+// --------------------------------------------------
 
 function SectionHeading({
   eyebrow,
@@ -260,8 +313,13 @@ function SectionHeading({
   );
 }
 
+// --------------------------------------------------
+// HOME SERVICES PAGE
+// --------------------------------------------------
+
 export default function HomeServicesPage() {
   const router = useRouter();
+
   const { language } = useLanguage();
   const isHi = language === "hi";
 
@@ -274,7 +332,9 @@ export default function HomeServicesPage() {
       homeServices: isHi ? "होम सर्विसेज" : "HOME SERVICES",
       serving: isHi ? "सेवा उपलब्ध" : "SERVING IN",
       location: isHi ? "उज्जैन, मध्य प्रदेश" : "Ujjain, Madhya Pradesh",
-      search: isHi ? "आपको कौन सी सर्विस चाहिए?" : "What service do you need today?",
+      search: isHi
+        ? "आपको कौन सी सर्विस चाहिए?"
+        : "What service do you need today?",
       trusted: isHi ? "भरोसेमंद होम सर्विसेज" : "TRUSTED HOME SERVICES",
       hero1: isHi ? "आपका घर।" : "Your Home.",
       hero2: isHi ? "हमारे एक्सपर्ट्स।" : "Our Experts.",
@@ -284,25 +344,15 @@ export default function HomeServicesPage() {
       explore: isHi ? "सर्विसेज देखें" : "Explore Services",
       allServices: isHi ? "सभी होम सर्विसेज" : "All Home Services",
       viewAll: isHi ? "सभी देखें" : "View all",
-      offer: isHi ? "वेलकम ऑफर" : "WELCOME OFFER",
-      discount: isHi ? "20% तक की छूट पाएं" : "Get up to 20% OFF",
-      firstService: isHi ? "पहली होम सर्विस पर।" : "On your first home service.",
       book: isHi ? "बुक करें" : "BOOK NOW",
       verified: isHi ? "सत्यापित" : "VERIFIED",
-      coverage: isHi ? "वर्तमान में सेवा उपलब्ध" : "CURRENTLY SERVING",
-      coverageDesc: isHi
-        ? "हमारे सर्विस क्षेत्रों में गुणवत्तापूर्ण होम सर्विस उपलब्ध है।"
-        : "Quality home services delivered by professionals across our service areas.",
-      cta: isHi ? "घर पर मदद चाहिए?" : "Need a hand at home?",
-      ctaDesc: isHi
-        ? "एक सर्विस चुनें और बाकी काम OurHub पर छोड़ दें।"
-        : "Choose a service and let OurHub take care of the rest.",
     }),
     [isHi]
   );
 
-  // Used by the other call-to-action buttons.
-  const goToServices = () => router.push("/services" as never);
+  // ------------------------------------------------
+  // NAVIGATION
+  // ------------------------------------------------
 
   const openAllServices = () => {
     setSheetSearch("");
@@ -316,6 +366,7 @@ export default function HomeServicesPage() {
 
   const goToBooking = (service: (typeof services)[number]) => {
     setShowAllServices(false);
+
     router.push({
       pathname: "/home-services/[service]/book",
       params: {
@@ -327,8 +378,13 @@ export default function HomeServicesPage() {
     } as never);
   };
 
+  // ------------------------------------------------
+  // FILTER SERVICES
+  // ------------------------------------------------
+
   const filteredServices = services.filter((item) => {
     const term = search.trim().toLowerCase();
+
     if (!term) return true;
 
     return (
@@ -342,6 +398,7 @@ export default function HomeServicesPage() {
 
   const sheetServices = services.filter((service) => {
     const term = sheetSearch.trim().toLowerCase();
+
     if (!term) return true;
 
     return (
@@ -354,13 +411,17 @@ export default function HomeServicesPage() {
     );
   });
 
+  // ------------------------------------------------
+  // MAIN UI
+  // ------------------------------------------------
+
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar barStyle="dark-content" />
 
       <View style={styles.screen}>
         <LinearGradient
-          colors={["rgba(223,174,69,0.13)", "rgba(5,7,10,0)", BG]}
+          colors={["#FFFCF5", "#FFFFFF", "#FFFFFF"]}
           style={styles.topGlow}
           pointerEvents="none"
         />
@@ -372,17 +433,22 @@ export default function HomeServicesPage() {
           keyboardShouldPersistTaps="handled"
         >
           {/* HEADER */}
+
           <View style={styles.header}>
             <View style={styles.headerRow}>
-              <Pressable onPress={() => router.back()} style={styles.iconButton}>
-                <ArrowLeft size={21} color="#FFFFFF" />
+              <Pressable
+                onPress={() => router.back()}
+                style={styles.iconButton}
+              >
+                <ArrowLeft size={21} color={NAVY} />
               </Pressable>
 
               <View style={styles.logoWrap}>
                 <Text style={styles.logo}>
-                  <Text style={styles.logoWhite}>OUR</Text>
+                  <Text style={styles.logoNavy}>OUR</Text>
                   <Text style={styles.logoGold}>HUB</Text>
                 </Text>
+
                 <View style={styles.logoSubRow}>
                   <View style={styles.logoDot} />
                   <Text style={styles.logoSub}>{t.homeServices}</Text>
@@ -395,43 +461,52 @@ export default function HomeServicesPage() {
                 onPress={() => {}}
                 style={styles.iconButton}
               >
-                <Bell size={20} color="#FFFFFF" />
+                <Bell size={20} color={NAVY} />
                 <View style={styles.notificationDot} />
               </Pressable>
             </View>
+
+            {/* LOCATION */}
 
             <Pressable style={styles.locationRow} onPress={() => {}}>
               <View style={styles.locationIcon}>
                 <MapPin size={19} color={GOLD} />
               </View>
+
               <View style={{ flex: 1 }}>
                 <Text style={styles.locationEyebrow}>{t.serving}</Text>
+
                 <View style={styles.locationTextRow}>
                   <Text style={styles.locationTitle}>{t.location}</Text>
-                  <ChevronDown size={15} color="#8B929B" />
+                  <ChevronDown size={15} color={MUTED} />
                 </View>
               </View>
             </Pressable>
+
+            {/* SEARCH */}
 
             <View style={styles.searchBox}>
               <View style={styles.searchIconWrap}>
                 <Search size={19} color={GOLD} />
               </View>
+
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder={t.search}
-                placeholderTextColor="#747B85"
+                placeholderTextColor="#98A1AE"
                 style={styles.searchInput}
                 returnKeyType="search"
               />
+
               <Pressable onPress={openAllServices} style={styles.searchGo}>
-                <ChevronRight size={17} color="#A0A6AF" />
+                <ChevronRight size={17} color={GOLD} />
               </Pressable>
             </View>
           </View>
 
           {/* HERO */}
+
           <View style={styles.sectionPad}>
             <View style={styles.hero}>
               <ImageBackground
@@ -444,21 +519,17 @@ export default function HomeServicesPage() {
 
               <LinearGradient
                 colors={[
-                  "rgba(8,10,13,0.98)",
-                  "rgba(8,10,13,0.82)",
-                  "rgba(8,10,13,0.15)",
+                  "#FFFCF5",
+                  "#FFF9ED",
+                  "#F9F5EA",
                 ]}
-                start={{ x: 0, y: 0.5 }}
-                end={{ x: 1, y: 0.5 }}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
                 pointerEvents="none"
               />
 
-              <LinearGradient
-                colors={["transparent", "rgba(5,7,10,0.95)"]}
-                style={styles.heroBottomShade}
-                pointerEvents="none"
-              />
+              <View style={styles.heroDecoration} />
 
               <View style={styles.heroContent}>
                 <View style={styles.heroBadge}>
@@ -472,11 +543,18 @@ export default function HomeServicesPage() {
                   <Text style={styles.goldText}>{t.hero2}</Text>
                 </Text>
 
-                <Text style={styles.heroDescription}>{t.heroDesc}</Text>
+                <Text style={styles.heroDescription}>
+                  {t.heroDesc}
+                </Text>
 
-                <Pressable onPress={openAllServices} style={styles.primaryButton}>
-                  <Text style={styles.primaryButtonText}>{t.explore}</Text>
-                  <ArrowRight size={16} color="#08090A" />
+                <Pressable
+                  onPress={openAllServices}
+                  style={styles.primaryButton}
+                >
+                  <Text style={styles.primaryButtonText}>
+                    {t.explore}
+                  </Text>
+                  <ArrowRight size={16} color="#FFFFFF" />
                 </Pressable>
 
                 <View style={styles.heroTrust}>
@@ -484,12 +562,16 @@ export default function HomeServicesPage() {
                     {[0, 1, 2].map((n) => (
                       <View
                         key={n}
-                        style={[styles.avatar, { marginLeft: n ? -8 : 0 }]}
+                        style={[
+                          styles.avatar,
+                          { marginLeft: n ? -8 : 0 },
+                        ]}
                       >
-                        <UserRound size={12} color="#D9DCE0" />
+                        <UserRound size={12} color={NAVY} />
                       </View>
                     ))}
                   </View>
+
                   <View>
                     <View style={styles.ratingRow}>
                       <Star size={11} color={GOLD} fill={GOLD} />
@@ -497,6 +579,7 @@ export default function HomeServicesPage() {
                         {isHi ? "भरोसेमंद सर्विस" : "Trusted service"}
                       </Text>
                     </View>
+
                     <Text style={styles.heroTrustSub}>
                       {isHi ? "स्थानीय प्रोफेशनल्स" : "Local professionals"}
                     </Text>
@@ -507,18 +590,22 @@ export default function HomeServicesPage() {
           </View>
 
           {/* TRUST STRIP */}
+
           <View style={styles.sectionPad}>
             <View style={styles.trustStrip}>
               {trustItems.map((item) => {
                 const Icon = item.icon;
+
                 return (
                   <View key={item.en} style={styles.trustItem}>
                     <View style={styles.trustIcon}>
                       <Icon size={19} color={GOLD} strokeWidth={1.8} />
                     </View>
+
                     <Text style={styles.trustTitle}>
                       {isHi ? item.hi : item.en}
                     </Text>
+
                     <Text style={styles.trustSub}>
                       {isHi ? item.subHi : item.sub}
                     </Text>
@@ -529,6 +616,7 @@ export default function HomeServicesPage() {
           </View>
 
           {/* POPULAR SERVICES */}
+
           <PopularServices
             onSelectService={(_categoryId, serviceId) => {
               router.push({
@@ -543,6 +631,7 @@ export default function HomeServicesPage() {
           />
 
           {/* ALL HOME SERVICES */}
+
           <View style={styles.sectionPad}>
             <SectionHeading
               eyebrow={t.explore}
@@ -552,13 +641,15 @@ export default function HomeServicesPage() {
             />
 
             <Text style={styles.servicesCount}>
-              {services.length} {isHi ? "सर्विसेज उपलब्ध" : "services available"}
+              {services.length}{" "}
+              {isHi ? "सर्विसेज उपलब्ध" : "services available"}
             </Text>
 
             <View style={styles.servicesGrid}>
               {(search.trim() ? filteredServices : services.slice(0, 4)).map(
                 (service) => {
                   const Icon = service.icon;
+
                   return (
                     <Pressable
                       key={service.id}
@@ -574,35 +665,51 @@ export default function HomeServicesPage() {
                           style={styles.serviceImage}
                           resizeMode="cover"
                         />
+
                         <LinearGradient
                           colors={[
-                            "rgba(0,0,0,0.06)",
-                            "rgba(9,12,16,0.96)",
+                            "rgba(0,0,0,0.02)",
+                            "rgba(0,0,0,0.28)",
                           ]}
                           style={StyleSheet.absoluteFill}
                           pointerEvents="none"
                         />
+
                         <View style={styles.serviceIconBadge}>
                           <Icon size={16} color={GOLD} />
                         </View>
+
                         <View style={styles.verifiedBadge}>
                           <BadgeCheck size={10} color={GOLD} />
-                          <Text style={styles.verifiedText}>{t.verified}</Text>
+                          <Text style={styles.verifiedText}>
+                            {t.verified}
+                          </Text>
                         </View>
                       </View>
 
                       <View style={styles.serviceCardBody}>
                         <View style={styles.serviceTitleRow}>
-                          <Text numberOfLines={1} style={styles.serviceTitle}>
+                          <Text
+                            numberOfLines={1}
+                            style={styles.serviceTitle}
+                          >
                             {isHi ? service.shortHi : service.short}
                           </Text>
+
                           <ChevronRight size={14} color={GOLD} />
                         </View>
-                        <Text numberOfLines={2} style={styles.serviceDesc}>
+
+                        <Text
+                          numberOfLines={2}
+                          style={styles.serviceDesc}
+                        >
                           {isHi ? service.descHi : service.desc}
                         </Text>
+
                         <View style={styles.bookLink}>
-                          <Text style={styles.bookLinkText}>{t.book}</Text>
+                          <Text style={styles.bookLinkText}>
+                            {t.book}
+                          </Text>
                           <ArrowRight size={13} color={GOLD} />
                         </View>
                       </View>
@@ -614,10 +721,12 @@ export default function HomeServicesPage() {
 
             {search.trim() && filteredServices.length === 0 && (
               <View style={styles.emptySearch}>
-                <Search size={24} color={MUTED} />
+                <Search size={24} color={GOLD} />
+
                 <Text style={styles.emptySearchText}>
                   {isHi ? "कोई सर्विस नहीं मिली" : "No services found"}
                 </Text>
+
                 <Pressable onPress={() => setSearch("")}>
                   <Text style={styles.clearSearch}>
                     {isHi ? "खोज साफ करें" : "Clear search"}
@@ -626,60 +735,87 @@ export default function HomeServicesPage() {
               </View>
             )}
 
-            <Pressable onPress={openAllServices} style={styles.allServicesButton}>
+            <Pressable
+              onPress={openAllServices}
+              style={styles.allServicesButton}
+            >
               <Sparkles size={16} color={GOLD} />
+
               <Text style={styles.allServicesButtonText}>
-                {isHi ? "सभी होम सर्विसेज देखें" : "Explore all home services"}
+                {isHi
+                  ? "सभी होम सर्विसेज देखें"
+                  : "Explore all home services"}
               </Text>
+
               <ArrowRight size={17} color={GOLD} />
             </Pressable>
           </View>
 
           {/* OFFER */}
+
           <View style={styles.sectionPad}>
             <LinearGradient
-              colors={["#211A0B", "#12110D", "#0B0E12"]}
+              colors={["#FFFCF5", "#FFF8E8", "#FBF5E8"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.offerCard}
             >
               <View style={styles.offerIcon}>
-                <Percent size={26} color="#08090A" strokeWidth={2.3} />
+                <Percent size={26} color="#FFFFFF" strokeWidth={2.3} />
               </View>
+
               <View style={styles.offerText}>
-                <Text style={styles.offerEyebrow}>{isHi ? "वेलकम ऑफर" : "WELCOME OFFER"}</Text>
+                <Text style={styles.offerEyebrow}>
+                  {isHi ? "वेलकम ऑफर" : "WELCOME OFFER"}
+                </Text>
+
                 <Text style={styles.offerTitle}>
                   {isHi ? "20% तक की छूट पाएं" : "Get up to 20% OFF"}
                 </Text>
+
                 <Text style={styles.offerSub}>
                   {isHi ? "पहली होम सर्विस पर।" : "On your first home service."}
                 </Text>
               </View>
-              <Pressable onPress={openAllServices} style={styles.offerButton}>
+
+              <Pressable
+                onPress={openAllServices}
+                style={styles.offerButton}
+              >
                 <Text style={styles.offerButtonText}>{t.book}</Text>
               </Pressable>
             </LinearGradient>
           </View>
 
           {/* WHY OURHUB */}
+
           <WhyChooseUs language={isHi ? "hi" : "en"} />
 
           {/* HOW IT WORKS */}
+
           <HowItWorks />
 
           {/* COVERAGE */}
+
           <View style={styles.sectionPad}>
             <View style={styles.coverageCard}>
               <View style={styles.coverageHeading}>
                 <View style={styles.coverageLocationIcon}>
                   <MapPin size={23} color={GOLD} />
                 </View>
+
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.locationEyebrow}>{isHi ? "वर्तमान में सेवा उपलब्ध" : "CURRENTLY SERVING"}</Text>
+                  <Text style={styles.locationEyebrow}>
+                    {isHi ? "वर्तमान में सेवा उपलब्ध" : "CURRENTLY SERVING"}
+                  </Text>
+
                   <Text style={styles.coverageTitle}>
-                    {isHi ? "उज्जैन • रतलाम • इंदौर" : "Ujjain • Ratlam • Indore"}
+                    {isHi
+                      ? "उज्जैन • रतलाम • इंदौर"
+                      : "Ujjain • Ratlam • Indore"}
                   </Text>
                 </View>
+
                 <View style={styles.coverageCount}>
                   <Text style={styles.coverageCountNumber}>03</Text>
                   <Text style={styles.coverageCountLabel}>
@@ -689,6 +825,7 @@ export default function HomeServicesPage() {
               </View>
 
               <View style={styles.coverageDivider} />
+
               <Text style={styles.coverageDescription}>
                 {isHi
                   ? "हमारे सर्विस क्षेत्रों में गुणवत्तापूर्ण होम सर्विस उपलब्ध है।"
@@ -696,56 +833,74 @@ export default function HomeServicesPage() {
               </Text>
 
               <View style={styles.coverageCityChips}>
-                {(isHi ? ["उज्जैन", "रतलाम", "इंदौर"] : ["Ujjain", "Ratlam", "Indore"]).map((city) => (
+                {(isHi
+                  ? ["उज्जैन", "रतलाम", "इंदौर"]
+                  : ["Ujjain", "Ratlam", "Indore"]
+                ).map((city) => (
                   <View key={city} style={styles.coverageCityChip}>
                     <MapPin size={13} color={GOLD} />
-                    <Text style={styles.coverageCityChipText}>{city}</Text>
+                    <Text style={styles.coverageCityChipText}>
+                      {city}
+                    </Text>
                   </View>
                 ))}
               </View>
 
               <View style={styles.coverageFooter}>
                 <CheckCircle2 size={15} color={GOLD} />
+
                 <Text style={styles.coverageFooterText}>
-                  {isHi ? "आपके शहर में भरोसेमंद सेवाएँ" : "Reliable services in your city"}
+                  {isHi
+                    ? "आपके शहर में भरोसेमंद सेवाएँ"
+                    : "Reliable services in your city"}
                 </Text>
+
                 <Sparkles size={15} color={GOLD} />
               </View>
             </View>
           </View>
 
           {/* FINAL CTA */}
+
           <View style={[styles.sectionPad, styles.finalSection]}>
             <LinearGradient
-              colors={["#29200D", "#17140D", "#0B1018"]}
+              colors={["#FFFCF5", "#FFF8E9", "#F9F5EA"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.finalCard}
             >
               <View style={styles.finalGlow} />
+
               <View style={styles.finalIcon}>
-                <Home size={25} color="#08090A" strokeWidth={2.3} />
+                <Home size={25} color="#FFFFFF" strokeWidth={2.3} />
               </View>
+
               <View style={styles.finalBadge}>
                 <Sparkles size={12} color={GOLD} />
-                <Text style={styles.finalBadgeText}>OURHUB SERVICES</Text>
+                <Text style={styles.finalBadgeText}>
+                  OURHUB SERVICES
+                </Text>
               </View>
+
               <Text style={styles.finalTitle}>
                 {isHi ? "घर पर मदद चाहिए?" : "Need a hand at home?"}
               </Text>
+
               <Text style={styles.finalDescription}>
                 {isHi
                   ? "एक सर्विस चुनें और बाकी काम OurHub पर छोड़ दें।"
                   : "Choose a service and let OurHub take care of the rest."}
               </Text>
+
               <Pressable
                 onPress={openAllServices}
                 accessibilityRole="button"
                 style={styles.finalButton}
               >
                 <Text style={styles.primaryButtonText}>{t.book}</Text>
-                <ArrowRight size={17} color="#08090A" />
+                <ArrowRight size={17} color="#FFFFFF" />
               </Pressable>
+
               <View style={styles.finalTrust}>
                 <ShieldCheck size={14} color={GOLD} />
                 <Text style={styles.finalTrustText}>
@@ -757,6 +912,7 @@ export default function HomeServicesPage() {
         </ScrollView>
 
         {/* ALL SERVICES BOTTOM SHEET */}
+
         <Modal
           visible={showAllServices}
           transparent
@@ -776,10 +932,14 @@ export default function HomeServicesPage() {
 
               <View style={styles.sheetHeader}>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.sheetEyebrow}>OURHUB HOME SERVICES</Text>
+                  <Text style={styles.sheetEyebrow}>
+                    OURHUB HOME SERVICES
+                  </Text>
+
                   <Text style={styles.sheetTitle}>
                     {isHi ? "सभी होम सर्विसेज" : "All Home Services"}
                   </Text>
+
                   <Text style={styles.sheetSubtitle}>
                     {isHi
                       ? "अपनी जरूरत के अनुसार सर्विस चुनें"
@@ -793,20 +953,26 @@ export default function HomeServicesPage() {
                   onPress={closeAllServices}
                   style={styles.sheetCloseButton}
                 >
-                  <X size={20} color="#FFFFFF" />
+                  <X size={20} color={NAVY} />
                 </Pressable>
               </View>
 
+              {/* SHEET SEARCH */}
+
               <View style={styles.sheetSearchBox}>
                 <Search size={18} color={GOLD} />
+
                 <TextInput
                   value={sheetSearch}
                   onChangeText={setSheetSearch}
-                  placeholder={isHi ? "सर्विस खोजें..." : "Search services..."}
-                  placeholderTextColor="#7E8794"
+                  placeholder={
+                    isHi ? "सर्विस खोजें..." : "Search services..."
+                  }
+                  placeholderTextColor="#98A1AE"
                   style={styles.sheetSearchInput}
                   returnKeyType="search"
                 />
+
                 {!!sheetSearch && (
                   <Pressable onPress={() => setSheetSearch("")}>
                     <X size={17} color={GOLD} />
@@ -826,6 +992,7 @@ export default function HomeServicesPage() {
               >
                 {sheetServices.map((service) => {
                   const Icon = service.icon;
+
                   return (
                     <Pressable
                       key={service.id}
@@ -841,37 +1008,49 @@ export default function HomeServicesPage() {
                           style={styles.sheetServiceImage}
                           resizeMode="cover"
                         />
+
                         <View style={styles.sheetServiceIcon}>
                           <Icon size={17} color={GOLD} />
                         </View>
                       </View>
 
                       <View style={styles.sheetServiceInfo}>
-                        <Text style={styles.sheetServiceTitle} numberOfLines={1}>
+                        <Text
+                          style={styles.sheetServiceTitle}
+                          numberOfLines={1}
+                        >
                           {isHi ? service.hi : service.title}
                         </Text>
-                        <Text style={styles.sheetServiceDescription} numberOfLines={2}>
+
+                        <Text
+                          style={styles.sheetServiceDescription}
+                          numberOfLines={2}
+                        >
                           {isHi ? service.descHi : service.desc}
                         </Text>
+
                         <View style={styles.sheetBookRow}>
                           <Text style={styles.sheetBookText}>
                             {isHi ? "बुक करें" : "Book service"}
                           </Text>
+
                           <ArrowRight size={13} color={GOLD} />
                         </View>
                       </View>
 
-                      <ChevronRight size={17} color="#8D96A3" />
+                      <ChevronRight size={17} color={MUTED} />
                     </Pressable>
                   );
                 })}
 
                 {sheetServices.length === 0 && (
                   <View style={styles.sheetEmpty}>
-                    <Search size={26} color={MUTED} />
+                    <Search size={26} color={GOLD} />
+
                     <Text style={styles.sheetEmptyTitle}>
                       {isHi ? "सर्विस नहीं मिली" : "No services found"}
                     </Text>
+
                     <Pressable onPress={() => setSheetSearch("")}>
                       <Text style={styles.sheetResetText}>
                         {isHi ? "खोज साफ करें" : "Clear search"}
@@ -883,6 +1062,7 @@ export default function HomeServicesPage() {
 
               <View style={styles.sheetFooter}>
                 <ShieldCheck size={17} color={GOLD} />
+
                 <Text style={styles.sheetFooterText}>
                   {isHi
                     ? "भरोसेमंद होम सर्विसेज — OurHub"
@@ -897,11 +1077,31 @@ export default function HomeServicesPage() {
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: BG },
-  screen: { flex: 1, backgroundColor: BG },
-  scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 45 },
+  safeArea: {
+    flex: 1,
+    backgroundColor: BG,
+  },
+
+  screen: {
+    flex: 1,
+    backgroundColor: BG,
+  },
+
+  scroll: {
+    flex: 1,
+    backgroundColor: BG,
+  },
+
+  scrollContent: {
+    paddingBottom: 45,
+    backgroundColor: BG,
+  },
+
   topGlow: {
     position: "absolute",
     top: 0,
@@ -909,48 +1109,78 @@ const styles = StyleSheet.create({
     right: 0,
     height: 280,
   },
+
+  // HEADER
+
   header: {
     paddingHorizontal: 20,
     paddingTop: 10,
     paddingBottom: 5,
+    backgroundColor: "#FFFFFF",
   },
+
   headerRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
+
   iconButton: {
     width: 44,
     height: 44,
-    borderRadius: 16,
+    borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 5,
+    elevation: 1,
   },
-  logoWrap: { alignItems: "center", justifyContent: "center" },
-  logo: { fontSize: 28, fontWeight: "900", letterSpacing: -1.8 },
-  logoWhite: { color: "#FFFFFF" },
-  logoGold: { color: GOLD_DARK },
+
+  logoWrap: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  logo: {
+    fontSize: 28,
+    fontWeight: "900",
+    letterSpacing: -1.8,
+  },
+
+  logoNavy: {
+    color: NAVY,
+  },
+
+  logoGold: {
+    color: GOLD,
+  },
+
   logoSubRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
     marginTop: 3,
   },
+
   logoDot: {
     width: 3,
     height: 3,
     borderRadius: 2,
-    backgroundColor: GOLD_DARK,
+    backgroundColor: GOLD,
   },
+
   logoSub: {
     fontSize: 8,
     fontWeight: "800",
     letterSpacing: 2,
-    color: "rgba(255,255,255,0.42)",
+    color: MUTED,
   },
+
   notificationDot: {
     position: "absolute",
     right: 9,
@@ -960,79 +1190,116 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: GOLD,
   },
+
+  // LOCATION
+
   locationRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
     marginTop: 25,
   },
+
   locationIcon: {
     width: 42,
     height: 42,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
-    backgroundColor: "rgba(223,174,69,0.07)",
+    borderColor: GOLD_BORDER,
+    backgroundColor: "#FFFAEF",
     alignItems: "center",
     justifyContent: "center",
   },
+
   locationEyebrow: {
-    color: "rgba(255,255,255,0.45)",
+    color: MUTED,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1.2,
   },
+
   locationTextRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     marginTop: 4,
   },
-  locationTitle: { color: "#FFFFFF", fontSize: 14, fontWeight: "700" },
+
+  locationTitle: {
+    color: NAVY,
+    fontSize: 14,
+    fontWeight: "800",
+  },
+
+  // SEARCH
+
   searchBox: {
     minHeight: 58,
     marginTop: 18,
     paddingHorizontal: 11,
-    borderRadius: 19,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: "#0A0D11",
+    backgroundColor: "#FFFFFF",
     flexDirection: "row",
     alignItems: "center",
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.035,
+    shadowRadius: 8,
+    elevation: 2,
   },
+
   searchIconWrap: {
     height: 39,
     width: 39,
     borderRadius: 13,
-    backgroundColor: "rgba(223,174,69,0.08)",
+    backgroundColor: "#FFF8E9",
     alignItems: "center",
     justifyContent: "center",
   },
+
   searchInput: {
     flex: 1,
     minWidth: 0,
     marginLeft: 10,
     paddingVertical: Platform.OS === "ios" ? 12 : 8,
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 12,
   },
+
   searchGo: {
     width: 31,
     height: 31,
     borderRadius: 11,
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: "#FFF9ED",
     alignItems: "center",
     justifyContent: "center",
   },
-  sectionPad: { paddingHorizontal: 20, marginTop: 28 },
+
+  // SECTION
+
+  sectionPad: {
+    paddingHorizontal: 20,
+    marginTop: 28,
+  },
+
+  // HERO
+
   hero: {
     height: 350,
     borderRadius: 28,
     overflow: "hidden",
-    backgroundColor: "#080A0D",
+    backgroundColor: "#FFFCF5",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
+    borderColor: GOLD_BORDER,
+    shadowColor: "#9C7A36",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 3,
   },
+
   heroImage: {
     position: "absolute",
     right: -15,
@@ -1040,53 +1307,68 @@ const styles = StyleSheet.create({
     width: "72%",
     height: "100%",
   },
-  heroImageStyle: { opacity: 0.95 },
-  heroBottomShade: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: 125,
+
+  heroImageStyle: {
+    opacity: 0.95,
   },
+
+  heroDecoration: {
+    position: "absolute",
+    width: 175,
+    height: 175,
+    borderRadius: 90,
+    right: -55,
+    top: -65,
+    backgroundColor: "rgba(212,163,60,0.10)",
+  },
+
   heroContent: {
     flex: 1,
     padding: 22,
     alignItems: "flex-start",
   },
+
   heroBadge: {
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
-    backgroundColor: "rgba(223,174,69,0.08)",
+    borderColor: GOLD_BORDER,
+    backgroundColor: "#FFFFFF",
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
+
   heroBadgeText: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.7,
   },
+
   heroTitle: {
     marginTop: 18,
     maxWidth: 235,
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 31,
     lineHeight: 35,
     fontWeight: "900",
     letterSpacing: -1.1,
   },
-  goldText: { color: GOLD },
+
+  goldText: {
+    color: GOLD,
+  },
+
   heroDescription: {
     marginTop: 13,
     maxWidth: 205,
-    color: "rgba(255,255,255,0.68)",
+    color: "#657184",
     fontSize: 11,
     lineHeight: 18,
   },
+
   primaryButton: {
     minHeight: 47,
     borderRadius: 15,
@@ -1097,12 +1379,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 9,
+    shadowColor: GOLD,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    elevation: 2,
   },
+
   primaryButtonText: {
-    color: "#08090A",
+    color: "#FFFFFF",
     fontSize: 11,
     fontWeight: "900",
   },
+
   heroTrust: {
     position: "absolute",
     left: 22,
@@ -1111,24 +1400,43 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 9,
   },
-  avatarStack: { flexDirection: "row", alignItems: "center" },
+
+  avatarStack: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
   avatar: {
     width: 25,
     height: 25,
     borderRadius: 13,
     borderWidth: 2,
-    borderColor: "#080A0D",
-    backgroundColor: "#252930",
+    borderColor: "#FFFCF5",
+    backgroundColor: "#F0E8D8",
     alignItems: "center",
     justifyContent: "center",
   },
-  ratingRow: { flexDirection: "row", alignItems: "center", gap: 4 },
-  ratingText: { color: "#FFFFFF", fontSize: 9, fontWeight: "800" },
+
+  ratingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+
+  ratingText: {
+    color: NAVY,
+    fontSize: 9,
+    fontWeight: "800",
+  },
+
   heroTrustSub: {
-    color: "rgba(255,255,255,0.55)",
+    color: MUTED,
     fontSize: 8,
     marginTop: 3,
   },
+
+  // TRUST STRIP
+
   trustStrip: {
     flexDirection: "row",
     justifyContent: "space-around",
@@ -1137,59 +1445,90 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    elevation: 2,
   },
-  trustItem: { width: "25%", alignItems: "center" },
+
+  trustItem: {
+    width: "25%",
+    alignItems: "center",
+  },
+
   trustIcon: {
     height: 39,
     width: 39,
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.06)",
+    backgroundColor: "#FFF9ED",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.16)",
+    borderColor: GOLD_BORDER,
   },
+
   trustTitle: {
     marginTop: 9,
-    color: "rgba(255,255,255,0.78)",
+    color: NAVY,
     fontSize: 9,
     fontWeight: "800",
     textAlign: "center",
   },
+
   trustSub: {
     marginTop: 3,
-    color: "rgba(255,255,255,0.48)",
+    color: MUTED,
     fontSize: 8,
     textAlign: "center",
   },
+
+  // SECTION HEADING
+
   sectionHeading: {
     flexDirection: "row",
     alignItems: "flex-end",
     justifyContent: "space-between",
     gap: 10,
   },
+
   eyebrow: {
     color: GOLD_DARK,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.8,
   },
+
   sectionTitle: {
     marginTop: 5,
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 22,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
+
   viewAllButton: {
     flexDirection: "row",
     alignItems: "center",
     gap: 2,
     paddingBottom: 4,
   },
-  viewAllText: { color: GOLD, fontSize: 10, fontWeight: "800" },
-  servicesCount: { marginTop: 5, color: MUTED, fontSize: 10 },
+
+  viewAllText: {
+    color: GOLD,
+    fontSize: 10,
+    fontWeight: "800",
+  },
+
+  servicesCount: {
+    marginTop: 5,
+    color: MUTED,
+    fontSize: 10,
+  },
+
+  // SERVICE GRID
+
   servicesGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -1197,21 +1536,37 @@ const styles = StyleSheet.create({
     rowGap: 12,
     marginTop: 16,
   },
+
   serviceCard: {
     width: "48.5%",
     overflow: "hidden",
     borderRadius: 20,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.045,
+    shadowRadius: 7,
+    elevation: 2,
   },
-  cardPressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
+
+  cardPressed: {
+    opacity: 0.8,
+    transform: [{ scale: 0.98 }],
+  },
+
   serviceImageWrap: {
     height: 116,
     overflow: "hidden",
-    backgroundColor: "#15191E",
+    backgroundColor: "#F0F2F5",
   },
-  serviceImage: { width: "100%", height: "100%" },
+
+  serviceImage: {
+    width: "100%",
+    height: "100%",
+  },
+
   serviceIconBadge: {
     position: "absolute",
     top: 9,
@@ -1220,11 +1575,12 @@ const styles = StyleSheet.create({
     height: 31,
     borderRadius: 11,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.13)",
-    backgroundColor: "rgba(0,0,0,0.62)",
+    borderColor: GOLD_BORDER,
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
   },
+
   verifiedBadge: {
     position: "absolute",
     top: 9,
@@ -1235,77 +1591,112 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 5,
     paddingVertical: 4,
-    backgroundColor: "rgba(0,0,0,0.7)",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: GOLD_BORDER,
   },
-  verifiedText: { color: "#FFFFFF", fontSize: 7, fontWeight: "800" },
+
+  verifiedText: {
+    color: NAVY,
+    fontSize: 7,
+    fontWeight: "800",
+  },
+
   serviceCardBody: {
     paddingHorizontal: 11,
     paddingTop: 10,
     paddingBottom: 12,
   },
+
   serviceTitleRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 4,
   },
+
   serviceTitle: {
     flex: 1,
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 11,
     fontWeight: "900",
   },
+
   serviceDesc: {
     marginTop: 5,
-    color: "rgba(255,255,255,0.52)",
+    color: MUTED,
     fontSize: 9,
     lineHeight: 14,
     minHeight: 28,
   },
+
   bookLink: {
     marginTop: 10,
     paddingTop: 9,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.07)",
+    borderTopColor: BORDER,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
+
   bookLinkText: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 0.5,
   },
+
+  // EMPTY SEARCH
+
   emptySearch: {
     alignItems: "center",
     padding: 24,
     marginTop: 16,
     borderRadius: 18,
-    backgroundColor: CARD,
+    backgroundColor: CARD_SOFT,
+    borderWidth: 1,
+    borderColor: BORDER,
     gap: 8,
   },
-  emptySearchText: { color: "#FFFFFF", fontSize: 12 },
-  clearSearch: { color: GOLD, fontWeight: "800", fontSize: 11 },
+
+  emptySearchText: {
+    color: NAVY,
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  clearSearch: {
+    color: GOLD_DARK,
+    fontWeight: "800",
+    fontSize: 11,
+  },
+
+  // ALL SERVICES BUTTON
+
   allServicesButton: {
     marginTop: 16,
     minHeight: 49,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(231,185,79,0.28)",
-    backgroundColor: "rgba(231,185,79,0.06)",
+    borderColor: GOLD_BORDER,
+    backgroundColor: IVORY,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
     paddingHorizontal: 15,
   },
+
   allServicesButtonText: {
     flex: 1,
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 12,
     fontWeight: "800",
   },
+
+  // OFFER
+
   offerCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -1313,9 +1704,10 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
+    borderColor: GOLD_BORDER,
     overflow: "hidden",
   },
+
   offerIcon: {
     width: 48,
     height: 48,
@@ -1324,77 +1716,99 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: GOLD,
   },
-  offerText: { flex: 1, minWidth: 0 },
+
+  offerText: {
+    flex: 1,
+    minWidth: 0,
+  },
+
   offerEyebrow: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
+
   offerTitle: {
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 13,
     fontWeight: "900",
     marginTop: 5,
   },
+
   offerSub: {
-    color: "rgba(255,255,255,0.55)",
+    color: MUTED,
     fontSize: 9,
     marginTop: 4,
   },
+
   offerButton: {
     backgroundColor: GOLD,
     paddingHorizontal: 10,
     paddingVertical: 11,
     borderRadius: 11,
   },
-  offerButtonText: { color: "#08090A", fontSize: 9, fontWeight: "900" },
+
+  offerButtonText: {
+    color: "#FFFFFF",
+    fontSize: 9,
+    fontWeight: "900",
+  },
+
+  // COVERAGE
+
   coverageCard: {
     position: "relative",
     overflow: "hidden",
     borderRadius: 25,
     padding: 19,
     borderWidth: 1,
-    borderColor: "rgba(212,175,55,0.23)",
-    backgroundColor: CARD,
+    borderColor: GOLD_BORDER,
+    backgroundColor: "#FFFCF6",
   },
+
   coverageHeading: {
     flexDirection: "row",
     alignItems: "center",
     gap: 13,
   },
+
   coverageLocationIcon: {
     width: 51,
     height: 51,
     borderRadius: 17,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(212,175,55,0.11)",
+    backgroundColor: "#FFF6E5",
     borderWidth: 1,
-    borderColor: "rgba(212,175,55,0.30)",
+    borderColor: GOLD_BORDER,
   },
+
   coverageTitle: {
-    color: "#FFF7E5",
+    color: NAVY,
     fontSize: 15,
     lineHeight: 22,
     fontWeight: "800",
     marginTop: 5,
   },
+
   coverageCount: {
     minWidth: 43,
     height: 45,
     borderRadius: 13,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
+    borderColor: GOLD_BORDER,
   },
+
   coverageCountNumber: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 16,
     fontWeight: "900",
   },
+
   coverageCountLabel: {
     color: MUTED,
     fontSize: 8,
@@ -1402,23 +1816,27 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
     marginTop: 1,
   },
+
   coverageDivider: {
     height: 1,
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: "#EEE8DC",
     marginTop: 18,
     marginBottom: 14,
   },
+
   coverageDescription: {
-    color: "#AEB5C0",
+    color: "#657184",
     fontSize: 13,
     lineHeight: 21,
     marginBottom: 17,
   },
+
   coverageCityChips: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 9,
   },
+
   coverageCityChip: {
     flexDirection: "row",
     alignItems: "center",
@@ -1427,15 +1845,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: "rgba(212,175,55,0.075)",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(212,175,55,0.22)",
+    borderColor: GOLD_BORDER,
   },
+
   coverageCityChipText: {
-    color: "#F3E8C9",
+    color: NAVY,
     fontSize: 12,
     fontWeight: "700",
   },
+
   coverageFooter: {
     flexDirection: "row",
     alignItems: "center",
@@ -1443,26 +1863,35 @@ const styles = StyleSheet.create({
     marginTop: 19,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.07)",
+    borderTopColor: "#EEE8DC",
   },
+
   coverageFooterText: {
     flex: 1,
-    color: "#C2C5CB",
+    color: "#657184",
     fontSize: 11,
     fontWeight: "600",
   },
-  finalSection: { paddingTop: 14, paddingBottom: 25 },
+
+  // FINAL CTA
+
+  finalSection: {
+    paddingTop: 14,
+    paddingBottom: 25,
+  },
+
   finalCard: {
     position: "relative",
     overflow: "hidden",
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: "rgba(212,175,55,0.30)",
+    borderColor: GOLD_BORDER,
     paddingHorizontal: 22,
     paddingTop: 28,
     paddingBottom: 23,
     alignItems: "center",
   },
+
   finalGlow: {
     position: "absolute",
     top: -85,
@@ -1470,8 +1899,9 @@ const styles = StyleSheet.create({
     width: 200,
     height: 200,
     borderRadius: 100,
-    backgroundColor: "rgba(212,175,55,0.09)",
+    backgroundColor: "rgba(212,163,60,0.10)",
   },
+
   finalIcon: {
     width: 58,
     height: 58,
@@ -1480,9 +1910,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: GOLD,
     borderWidth: 1,
-    borderColor: "#FFE19A",
+    borderColor: "#EACB83",
     marginBottom: 16,
   },
+
   finalBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -1492,32 +1923,36 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(231,185,79,0.22)",
-    backgroundColor: "rgba(231,185,79,0.07)",
+    borderColor: GOLD_BORDER,
+    backgroundColor: "#FFFFFF",
     marginBottom: 13,
   },
+
   finalBadgeText: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 10,
     fontWeight: "800",
     letterSpacing: 1.5,
   },
+
   finalTitle: {
-    color: "#FFF9E9",
+    color: NAVY,
     fontSize: 25,
     lineHeight: 33,
     fontWeight: "800",
     textAlign: "center",
     marginBottom: 10,
   },
+
   finalDescription: {
-    color: "#B9B8B1",
+    color: "#657184",
     fontSize: 14,
     lineHeight: 23,
     textAlign: "center",
     maxWidth: 310,
     marginBottom: 23,
   },
+
   finalButton: {
     width: "100%",
     minHeight: 54,
@@ -1530,83 +1965,97 @@ const styles = StyleSheet.create({
     marginBottom: 17,
     backgroundColor: GOLD,
     borderWidth: 1,
-    borderColor: "#F8D77E",
+    borderColor: "#E5C47A",
   },
+
   finalTrust: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
   },
+
   finalTrustText: {
-    color: "#AAA99F",
+    color: MUTED,
     fontSize: 11,
     fontWeight: "500",
     letterSpacing: 0.15,
   },
 
-  // Bottom sheet
+  // BOTTOM SHEET
+
   sheetOverlay: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0,0,0,0.65)",
+    backgroundColor: "rgba(15,23,42,0.38)",
   },
+
   sheetBackdrop: {
     ...StyleSheet.absoluteFill,
   },
+
   sheetContainer: {
     height: "84%",
-    backgroundColor: "#080D14",
+    backgroundColor: "#FFFFFF",
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     borderTopWidth: 1,
-    borderColor: "rgba(231,185,79,0.25)",
+    borderColor: BORDER,
     paddingTop: 10,
     paddingHorizontal: 19,
     paddingBottom: Platform.OS === "ios" ? 24 : 12,
     overflow: "hidden",
   },
+
   sheetHandle: {
     width: 42,
     height: 4,
     borderRadius: 5,
-    backgroundColor: "#48515E",
+    backgroundColor: "#DCE2E9",
     alignSelf: "center",
     marginBottom: 20,
   },
+
   sheetHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     marginBottom: 18,
   },
+
   sheetEyebrow: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
+
   sheetTitle: {
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 24,
     fontWeight: "900",
     marginTop: 5,
   },
+
   sheetSubtitle: {
     color: MUTED,
     fontSize: 11,
     marginTop: 5,
   },
+
   sheetCloseButton: {
     width: 40,
     height: 40,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#141B25",
+    backgroundColor: "#F8F9FB",
     borderWidth: 1,
     borderColor: BORDER,
   },
+
+  // SHEET SEARCH
+
   sheetSearchBox: {
     minHeight: 51,
     borderRadius: 15,
@@ -1614,31 +2063,38 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "#101721",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
   },
+
   sheetSearchInput: {
     flex: 1,
     minWidth: 0,
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 12,
     paddingVertical: 12,
   },
+
   sheetResultCount: {
     color: MUTED,
     fontSize: 10,
     marginTop: 12,
     marginBottom: 2,
   },
+
   sheetScroll: {
     flex: 1,
     marginTop: 5,
   },
+
   sheetGrid: {
     paddingBottom: 20,
     gap: 10,
   },
+
+  // SHEET SERVICE
+
   sheetServiceItem: {
     minHeight: 100,
     flexDirection: "row",
@@ -1646,21 +2102,29 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 10,
     borderRadius: 17,
-    backgroundColor: "#0D141E",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.025,
+    shadowRadius: 5,
+    elevation: 1,
   },
+
   sheetServiceImageWrap: {
     width: 76,
     height: 78,
     borderRadius: 13,
     overflow: "hidden",
-    backgroundColor: "#151C26",
+    backgroundColor: "#F0F2F5",
   },
+
   sheetServiceImage: {
     width: "100%",
     height: "100%",
   },
+
   sheetServiceIcon: {
     position: "absolute",
     left: 6,
@@ -1670,57 +2134,72 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(5,7,10,0.88)",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(231,185,79,0.25)",
+    borderColor: GOLD_BORDER,
   },
+
   sheetServiceInfo: {
     flex: 1,
     minWidth: 0,
     paddingVertical: 3,
   },
+
   sheetServiceTitle: {
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 12,
     fontWeight: "900",
   },
+
   sheetServiceDescription: {
     color: MUTED,
     fontSize: 10,
     lineHeight: 15,
     marginTop: 5,
   },
+
   sheetBookRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     marginTop: 8,
   },
+
   sheetBookText: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 10,
     fontWeight: "800",
   },
+
+  // SHEET EMPTY
+
   sheetEmpty: {
     alignItems: "center",
     justifyContent: "center",
     padding: 30,
     borderRadius: 18,
-    backgroundColor: "#0D141E",
+    backgroundColor: CARD_SOFT,
+    borderWidth: 1,
+    borderColor: BORDER,
     gap: 10,
     marginTop: 15,
   },
+
   sheetEmptyTitle: {
-    color: "#FFFFFF",
+    color: NAVY,
     fontSize: 15,
     fontWeight: "800",
   },
+
   sheetResetText: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 11,
     fontWeight: "800",
     marginTop: 5,
   },
+
+  // SHEET FOOTER
+
   sheetFooter: {
     flexDirection: "row",
     alignItems: "center",
@@ -1731,8 +2210,9 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: BORDER,
   },
+
   sheetFooterText: {
-    color: "#AEB5C0",
+    color: MUTED,
     fontSize: 10,
     fontWeight: "600",
   },

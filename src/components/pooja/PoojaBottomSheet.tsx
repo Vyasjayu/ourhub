@@ -12,8 +12,10 @@ import {
   StatusBar,
   BackHandler,
 } from "react-native";
+
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
+
 import {
   X,
   Search,
@@ -26,7 +28,6 @@ import {
   ShieldCheck,
   ArrowUpRight,
   Flame,
-  Headphones,
 } from "lucide-react-native";
 
 type PoojaBottomSheetProps = {
@@ -41,6 +42,9 @@ type PoojaItem = {
   image: string;
   href: string;
 };
+
+const GOLD = "#DFAE45";
+const DARK = "#172033";
 
 const onlinePoojas: PoojaItem[] = [
   {
@@ -103,10 +107,13 @@ export default function PoojaBottomSheet({
 }: PoojaBottomSheetProps) {
   const router = useRouter();
   const isHindi = language === "hi";
+
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    if (!open) setSearch("");
+    if (!open) {
+      setSearch("");
+    }
   }, [open]);
 
   useEffect(() => {
@@ -158,51 +165,79 @@ export default function PoojaBottomSheet({
   const t = {
     eyebrow: isHindi ? "पवित्र सेवाएँ" : "SACRED SERVICES",
     title: isHindi ? "पूजा सेवाएँ" : "Pooja Services",
+
     subtitle: isHindi
       ? "ऑनलाइन और घर पर पूजा बुक करें"
       : "Online & home pooja booking",
+
     search: isHindi
       ? "पूजा, कथा खोजें..."
       : "Search pooja, katha...",
+
     online: isHindi ? "ऑनलाइन पूजा" : "Online Pooja",
     offline: isHindi ? "घर पर पूजा" : "Home Pooja",
+
     mostBooked: isHindi ? "सबसे लोकप्रिय" : "MOST BOOKED",
     verified: isHindi ? "सत्यापित सेवा" : "VERIFIED SERVICE",
+
     onlineDescription: isHindi
       ? "अनुभवी पंडितों के साथ ऑनलाइन पवित्र पूजा में शामिल हों।"
       : "Join sacred rituals online with experienced Pandits.",
+
     offlineDescription: isHindi
       ? "अपने घर पर अनुभवी पंडित से विधि-विधान के साथ पूजा करवाएँ।"
       : "Book experienced Pandits for rituals at your home.",
+
     liveVideo: isHindi ? "लाइव वीडियो" : "Live Video",
-    verifiedPandit: isHindi ? "सत्यापित पंडित" : "Verified Pandits",
+
+    verifiedPandit: isHindi
+      ? "सत्यापित पंडित"
+      : "Verified Pandits",
+
     homeVisit: isHindi ? "घर पर सेवा" : "Home Visit",
     easyBooking: isHindi ? "आसान बुकिंग" : "Easy Booking",
+
     exploreOnline: isHindi
       ? "ऑनलाइन पूजा देखें"
       : "EXPLORE ONLINE POOJAS",
+
     exploreHome: isHindi
       ? "घर की पूजा देखें"
       : "EXPLORE HOME POOJAS",
+
     popularOnline: isHindi
       ? "लोकप्रिय ऑनलाइन पूजा"
       : "Popular Online Pooja",
+
     homeServices: isHindi
       ? "घर पर पूजा सेवाएँ"
       : "Home Pooja Services",
+
     liveRituals: isHindi ? "लाइव पूजा" : "LIVE RITUALS",
+
     doorstep: isHindi ? "आपके घर पर" : "AT YOUR DOORSTEP",
+
     viewAll: isHindi ? "सभी देखें" : "View All",
+
     liveTemple: isHindi ? "ऑनलाइन पूजा" : "Live temple pooja",
-    panditVisit: isHindi ? "पंडित घर पर आएँगे" : "Pandit home visit",
+
+    panditVisit: isHindi
+      ? "पंडित घर पर आएँगे"
+      : "Pandit home visit",
+
     noResults: isHindi
       ? "कोई पूजा नहीं मिली"
       : "No pooja found",
+
     noResultsDescription: isHindi
       ? "दूसरी पूजा या कथा खोजकर देखें।"
       : "Try searching for another pooja or katha.",
+
     clearSearch: isHindi ? "खोज हटाएँ" : "Clear Search",
-    secure: isHindi ? "सुरक्षित पूजा बुकिंग" : "SECURE POOJA BOOKING",
+
+    secure: isHindi
+      ? "सुरक्षित पूजा बुकिंग"
+      : "SECURE POOJA BOOKING",
   };
 
   return (
@@ -213,13 +248,11 @@ export default function PoojaBottomSheet({
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <StatusBar
-        backgroundColor="rgba(0,0,0,0.8)"
-        barStyle="light-content"
-      />
+      <StatusBar barStyle="dark-content" />
 
       <View style={styles.modalRoot}>
-        {/* Backdrop */}
+        {/* BACKDROP */}
+
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close pooja menu"
@@ -227,27 +260,28 @@ export default function PoojaBottomSheet({
           onPress={onClose}
         />
 
-        {/* Bottom sheet */}
-        <View style={styles.sheet}>
-          <LinearGradient
-            colors={["#0A1423", "#050B14", "#050B14"]}
-            style={StyleSheet.absoluteFill}
-          />
+        {/* BOTTOM SHEET */}
 
+        <View style={styles.sheet}>
           <View pointerEvents="none" style={styles.glowTop} />
           <View pointerEvents="none" style={styles.glowMiddle} />
 
-          {/* Drag handle */}
+          {/* DRAG HANDLE */}
+
           <View style={styles.handleArea}>
             <View style={styles.handle} />
           </View>
 
-          {/* Header */}
+          {/* HEADER */}
+
           <View style={styles.header}>
             <View style={styles.headerRow}>
               <View style={styles.headerText}>
                 <View style={styles.eyebrowRow}>
-                  <Sparkles size={12} color="#F3C75F" />
+                  <View style={styles.eyebrowIcon}>
+                    <Sparkles size={12} color={GOLD} />
+                  </View>
+
                   <Text style={styles.eyebrow}>
                     {t.eyebrow}
                   </Text>
@@ -265,26 +299,29 @@ export default function PoojaBottomSheet({
               <Pressable
                 onPress={onClose}
                 hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Close"
                 style={({ pressed }) => [
                   styles.closeButton,
                   pressed && styles.pressed,
                 ]}
               >
-                <X size={19} color="#D1D5DB" />
+                <X size={19} color={DARK} />
               </Pressable>
             </View>
 
-            {/* Search */}
+            {/* SEARCH */}
+
             <View style={styles.searchBox}>
               <View style={styles.searchIconBox}>
-                <Search size={17} color="#DFAE45" />
+                <Search size={17} color={GOLD} />
               </View>
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder={t.search}
-                placeholderTextColor="#687386"
+                placeholderTextColor="#929BA8"
                 style={styles.searchInput}
                 returnKeyType="search"
                 autoCorrect={false}
@@ -295,30 +332,35 @@ export default function PoojaBottomSheet({
                 <Pressable
                   onPress={() => setSearch("")}
                   style={styles.clearButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={t.clearSearch}
                 >
-                  <X size={14} color="#CBD5E1" />
+                  <X size={14} color="#697386" />
                 </Pressable>
               )}
             </View>
           </View>
 
-          {/* Scrollable content */}
+          {/* SCROLLABLE CONTENT */}
+
           <ScrollView
             style={styles.scroll}
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
-            {/* Online Pooja hero */}
+            {/* ONLINE POOJA HERO */}
+
             <Pressable
               onPress={() => navigateTo("/pooja/online")}
               style={({ pressed }) => [
                 styles.heroCard,
+                styles.onlineHeroCard,
                 pressed && styles.pressed,
               ]}
             >
               <LinearGradient
-                colors={["#20164A", "#11162F", "#0A1321"]}
+                colors={["#FFF8E9", "#FFFFFF", "#FFFDF8"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
@@ -334,9 +376,10 @@ export default function PoojaBottomSheet({
                   <View style={styles.goldBadge}>
                     <Flame
                       size={11}
-                      color="#F3C75F"
-                      fill="#F3C75F"
+                      color="#B78327"
+                      fill="#DFAE45"
                     />
+
                     <Text style={styles.goldBadgeText}>
                       {t.mostBooked}
                     </Text>
@@ -345,7 +388,7 @@ export default function PoojaBottomSheet({
                   <View style={styles.heroArrow}>
                     <ArrowUpRight
                       size={18}
-                      color="#F3C75F"
+                      color="#B78327"
                     />
                   </View>
                 </View>
@@ -360,14 +403,16 @@ export default function PoojaBottomSheet({
 
                 <View style={styles.chipRow}>
                   <View style={styles.chip}>
-                    <Video size={12} color="#F3C75F" />
+                    <Video size={12} color="#B78327" />
+
                     <Text style={styles.chipText}>
                       {t.liveVideo}
                     </Text>
                   </View>
 
                   <View style={styles.chip}>
-                    <BadgeCheck size={12} color="#F3C75F" />
+                    <BadgeCheck size={12} color="#B78327" />
+
                     <Text style={styles.chipText}>
                       {t.verifiedPandit}
                     </Text>
@@ -378,12 +423,14 @@ export default function PoojaBottomSheet({
                   <Text style={styles.heroCTA}>
                     {t.exploreOnline}
                   </Text>
-                  <ChevronRight size={17} color="#F3C75F" />
+
+                  <ChevronRight size={17} color="#B78327" />
                 </View>
               </View>
             </Pressable>
 
-            {/* Home Pooja hero */}
+            {/* HOME POOJA HERO */}
+
             <Pressable
               onPress={() => navigateTo("/offline-pooja")}
               style={({ pressed }) => [
@@ -393,7 +440,7 @@ export default function PoojaBottomSheet({
               ]}
             >
               <LinearGradient
-                colors={["#30200D", "#1A170F", "#0A121B"]}
+                colors={["#FFF9EF", "#FFFFFF", "#FFFCF7"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
@@ -407,7 +454,8 @@ export default function PoojaBottomSheet({
               <View style={styles.heroContent}>
                 <View style={styles.heroTop}>
                   <View style={styles.goldBadge}>
-                    <ShieldCheck size={11} color="#F3C75F" />
+                    <ShieldCheck size={11} color="#B78327" />
+
                     <Text style={styles.goldBadgeText}>
                       {t.verified}
                     </Text>
@@ -416,7 +464,7 @@ export default function PoojaBottomSheet({
                   <View style={styles.heroArrow}>
                     <ArrowUpRight
                       size={18}
-                      color="#F3C75F"
+                      color="#B78327"
                     />
                   </View>
                 </View>
@@ -431,14 +479,16 @@ export default function PoojaBottomSheet({
 
                 <View style={styles.chipRow}>
                   <View style={styles.chip}>
-                    <Home size={12} color="#F3C75F" />
+                    <Home size={12} color="#B78327" />
+
                     <Text style={styles.chipText}>
                       {t.homeVisit}
                     </Text>
                   </View>
 
                   <View style={styles.chip}>
-                    <CalendarDays size={12} color="#F3C75F" />
+                    <CalendarDays size={12} color="#B78327" />
+
                     <Text style={styles.chipText}>
                       {t.easyBooking}
                     </Text>
@@ -449,17 +499,20 @@ export default function PoojaBottomSheet({
                   <Text style={styles.heroCTA}>
                     {t.exploreHome}
                   </Text>
-                  <ChevronRight size={17} color="#F3C75F" />
+
+                  <ChevronRight size={17} color="#B78327" />
                 </View>
               </View>
             </Pressable>
 
-            {/* Popular online poojas */}
+            {/* POPULAR ONLINE POOJAS */}
+
             <View style={styles.listSection}>
               <View style={styles.sectionHeader}>
                 <View style={styles.sectionHeadingLeft}>
                   <View style={styles.sectionEyebrow}>
-                    <Sparkles size={11} color="#DFAE45" />
+                    <Sparkles size={11} color={GOLD} />
+
                     <Text style={styles.sectionEyebrowText}>
                       {t.liveRituals}
                     </Text>
@@ -477,7 +530,8 @@ export default function PoojaBottomSheet({
                   <Text style={styles.viewAllText}>
                     {t.viewAll}
                   </Text>
-                  <ChevronRight size={14} color="#F3C75F" />
+
+                  <ChevronRight size={14} color={GOLD} />
                 </Pressable>
               </View>
 
@@ -492,12 +546,14 @@ export default function PoojaBottomSheet({
               ))}
             </View>
 
-            {/* Home pooja list */}
+            {/* HOME POOJA LIST */}
+
             <View style={styles.listSection}>
               <View style={styles.sectionHeader}>
                 <View style={styles.sectionHeadingLeft}>
                   <View style={styles.sectionEyebrow}>
-                    <Home size={11} color="#DFAE45" />
+                    <Home size={11} color={GOLD} />
+
                     <Text style={styles.sectionEyebrowText}>
                       {t.doorstep}
                     </Text>
@@ -515,7 +571,8 @@ export default function PoojaBottomSheet({
                   <Text style={styles.viewAllText}>
                     {t.viewAll}
                   </Text>
-                  <ChevronRight size={14} color="#F3C75F" />
+
+                  <ChevronRight size={14} color={GOLD} />
                 </Pressable>
               </View>
 
@@ -530,11 +587,12 @@ export default function PoojaBottomSheet({
               ))}
             </View>
 
-            {/* Empty search state */}
+            {/* EMPTY SEARCH STATE */}
+
             {totalResults === 0 && (
               <View style={styles.emptyState}>
                 <View style={styles.emptyIcon}>
-                  <Search size={23} color="#DFAE45" />
+                  <Search size={23} color={GOLD} />
                 </View>
 
                 <Text style={styles.emptyTitle}>
@@ -556,13 +614,17 @@ export default function PoojaBottomSheet({
               </View>
             )}
 
-            {/* Bottom trust label */}
+            {/* BOTTOM TRUST LABEL */}
+
             <View style={styles.trustFooter}>
               <View style={styles.footerLine} />
 
               <View style={styles.trustLabel}>
-                <ShieldCheck size={12} color="#DFAE45" />
-                <Text style={styles.trustText}>{t.secure}</Text>
+                <ShieldCheck size={12} color={GOLD} />
+
+                <Text style={styles.trustText}>
+                  {t.secure}
+                </Text>
               </View>
 
               <View style={styles.footerLine} />
@@ -571,11 +633,12 @@ export default function PoojaBottomSheet({
             <View style={{ height: 18 }} />
           </ScrollView>
 
-          {/* Bottom accent */}
+          {/* BOTTOM ACCENT */}
+
           <LinearGradient
             colors={[
               "transparent",
-              "rgba(223,174,69,0.5)",
+              "rgba(223,174,69,0.65)",
               "transparent",
             ]}
             style={styles.bottomAccent}
@@ -587,6 +650,10 @@ export default function PoojaBottomSheet({
     </Modal>
   );
 }
+
+/* =========================================================
+   POOJA LIST ITEM
+========================================================= */
 
 function PoojaListItem({
   item,
@@ -604,6 +671,7 @@ function PoojaListItem({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
       style={({ pressed }) => [
         styles.listItem,
         pressed && styles.listItemPressed,
@@ -618,15 +686,10 @@ function PoojaListItem({
             onError={() => setImageFailed(true)}
           />
         ) : (
-          <LinearGradient
-            colors={["#342512", "#111827"]}
-            style={styles.imageFallback}
-          >
-            <Sparkles size={22} color="#DFAE45" />
-          </LinearGradient>
+          <View style={styles.imageFallback}>
+            <Sparkles size={22} color={GOLD} />
+          </View>
         )}
-
-        <View style={styles.imageShade} />
       </View>
 
       <View style={styles.listItemContent}>
@@ -638,7 +701,8 @@ function PoojaListItem({
         </Text>
 
         <View style={styles.listItemSubtitleRow}>
-          <Video size={10} color="#DFAE45" />
+          <Video size={10} color="#B78327" />
+
           <Text
             numberOfLines={1}
             style={styles.listItemSubtitle}
@@ -648,7 +712,8 @@ function PoojaListItem({
         </View>
 
         <View style={styles.verifiedRow}>
-          <BadgeCheck size={10} color="#34D399" />
+          <BadgeCheck size={10} color="#26966A" />
+
           <Text style={styles.verifiedText}>
             {language === "hi" ? "सत्यापित सेवा" : "Verified service"}
           </Text>
@@ -656,11 +721,15 @@ function PoojaListItem({
       </View>
 
       <View style={styles.listArrow}>
-        <ChevronRight size={15} color="#DFAE45" />
+        <ChevronRight size={15} color="#B78327" />
       </View>
     </Pressable>
   );
 }
+
+/* =========================================================
+   STYLES
+========================================================= */
 
 const styles = StyleSheet.create({
   modalRoot: {
@@ -671,7 +740,7 @@ const styles = StyleSheet.create({
 
   backdrop: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.78)",
+    backgroundColor: "rgba(15,23,42,0.48)",
   },
 
   sheet: {
@@ -680,32 +749,32 @@ const styles = StyleSheet.create({
     maxWidth: 480,
     alignSelf: "center",
     overflow: "hidden",
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
     borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "#050B14",
+    borderColor: "#EEDDBB",
+    backgroundColor: "#FFFFFF",
   },
 
   glowTop: {
     position: "absolute",
-    top: -90,
+    top: -100,
     right: -100,
-    width: 250,
-    height: 250,
-    borderRadius: 125,
+    width: 240,
+    height: 240,
+    borderRadius: 120,
     backgroundColor: "rgba(223,174,69,0.07)",
   },
 
   glowMiddle: {
     position: "absolute",
     top: "42%",
-    left: -125,
-    width: 240,
-    height: 240,
-    borderRadius: 120,
-    backgroundColor: "rgba(99,102,241,0.045)",
+    left: -130,
+    width: 230,
+    height: 230,
+    borderRadius: 115,
+    backgroundColor: "rgba(223,174,69,0.035)",
   },
 
   handleArea: {
@@ -713,13 +782,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingTop: 11,
     paddingBottom: 7,
+    backgroundColor: "#FFFFFF",
   },
 
   handle: {
-    width: 45,
+    width: 43,
     height: 4,
     borderRadius: 3,
-    backgroundColor: "rgba(255,255,255,0.22)",
+    backgroundColor: "#D9DDE3",
   },
 
   header: {
@@ -727,8 +797,8 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255,255,255,0.07)",
-    backgroundColor: "rgba(5,11,20,0.94)",
+    borderBottomColor: "#F0EBE2",
+    backgroundColor: "#FFFFFF",
   },
 
   headerRow: {
@@ -746,26 +816,35 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    marginBottom: 4,
+    marginBottom: 5,
+  },
+
+  eyebrowIcon: {
+    width: 22,
+    height: 22,
+    borderRadius: 7,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF6E5",
   },
 
   eyebrow: {
-    color: "#DFAE45",
+    color: "#B78327",
     fontSize: 9,
     fontWeight: "800",
-    letterSpacing: 1.6,
+    letterSpacing: 1.4,
   },
 
   headerTitle: {
-    color: "#FFFFFF",
-    fontSize: 22,
+    color: DARK,
+    fontSize: 23,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
 
   headerSubtitle: {
     marginTop: 3,
-    color: "#8D98A8",
+    color: "#858D99",
     fontSize: 11,
   },
 
@@ -774,8 +853,8 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.09)",
-    backgroundColor: "rgba(255,255,255,0.045)",
+    borderColor: "#EEE6D8",
+    backgroundColor: "#FFFCF6",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -786,17 +865,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     flexDirection: "row",
     alignItems: "center",
-    borderRadius: 16,
+    borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.09)",
-    backgroundColor: "rgba(255,255,255,0.035)",
+    borderColor: "#EDE6DA",
+    backgroundColor: "#FAFAF8",
   },
 
   searchIconBox: {
-    width: 31,
-    height: 31,
+    width: 32,
+    height: 32,
     borderRadius: 10,
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "#FFF3D9",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -807,7 +886,7 @@ const styles = StyleSheet.create({
     height: "100%",
     marginLeft: 9,
     paddingVertical: 0,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 12,
   },
 
@@ -815,13 +894,14 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: "#F0F1F3",
     alignItems: "center",
     justifyContent: "center",
   },
 
   scroll: {
     flex: 1,
+    backgroundColor: "#FFFFFF",
   },
 
   scrollContent: {
@@ -830,17 +910,30 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
 
+  /* HERO CARDS */
+
   heroCard: {
     position: "relative",
     overflow: "hidden",
-    borderRadius: 24,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.25)",
-    marginBottom: 15,
+    marginBottom: 14,
+    shadowColor: "#A78B58",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.09,
+    shadowRadius: 9,
+    elevation: 3,
+  },
+
+  onlineHeroCard: {
+    borderColor: "#EEDDBB",
   },
 
   homeHeroCard: {
-    borderColor: "rgba(223,174,69,0.20)",
+    borderColor: "#EFE2CC",
   },
 
   onlineGlow: {
@@ -850,7 +943,7 @@ const styles = StyleSheet.create({
     width: 165,
     height: 165,
     borderRadius: 85,
-    backgroundColor: "rgba(99,102,241,0.13)",
+    backgroundColor: "rgba(223,174,69,0.10)",
   },
 
   homeGlow: {
@@ -860,7 +953,7 @@ const styles = StyleSheet.create({
     width: 165,
     height: 165,
     borderRadius: 85,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "rgba(223,174,69,0.09)",
   },
 
   heroContent: {
@@ -882,15 +975,15 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
-    backgroundColor: "rgba(223,174,69,0.10)",
+    borderColor: "#EEDDBB",
+    backgroundColor: "#FFF5DF",
   },
 
   goldBadgeText: {
-    color: "#F3C75F",
+    color: "#A67520",
     fontSize: 8,
     fontWeight: "800",
-    letterSpacing: 0.9,
+    letterSpacing: 0.8,
   },
 
   heroArrow: {
@@ -900,13 +993,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(255,255,255,0.045)",
+    borderColor: "#F0E4CE",
+    backgroundColor: "#FFFFFF",
   },
 
   heroTitle: {
     marginTop: 14,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 23,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -915,7 +1008,7 @@ const styles = StyleSheet.create({
   heroDescription: {
     maxWidth: 290,
     marginTop: 7,
-    color: "#A5ADBC",
+    color: "#727D8C",
     fontSize: 11,
     lineHeight: 18,
   },
@@ -935,12 +1028,12 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.075)",
-    backgroundColor: "rgba(255,255,255,0.045)",
+    borderColor: "#F0E6D5",
+    backgroundColor: "#FFFFFF",
   },
 
   chipText: {
-    color: "#D5D9E1",
+    color: "#657080",
     fontSize: 9,
     fontWeight: "600",
   },
@@ -952,15 +1045,17 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingTop: 13,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.075)",
+    borderTopColor: "#EFE7D9",
   },
 
   heroCTA: {
-    color: "#F3C75F",
+    color: "#A67520",
     fontSize: 9,
-    fontWeight: "800",
-    letterSpacing: 1,
+    fontWeight: "900",
+    letterSpacing: 0.8,
   },
+
+  /* LIST SECTIONS */
 
   listSection: {
     marginTop: 11,
@@ -986,15 +1081,15 @@ const styles = StyleSheet.create({
   },
 
   sectionEyebrowText: {
-    color: "#DFAE45",
+    color: "#B78327",
     fontSize: 8,
     fontWeight: "800",
-    letterSpacing: 1.2,
+    letterSpacing: 1.1,
   },
 
   sectionTitle: {
     marginTop: 5,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 16,
     fontWeight: "800",
   },
@@ -1007,10 +1102,12 @@ const styles = StyleSheet.create({
   },
 
   viewAllText: {
-    color: "#F3C75F",
+    color: "#B78327",
     fontSize: 10,
-    fontWeight: "700",
+    fontWeight: "800",
   },
+
+  /* POOJA LIST ITEM */
 
   listItem: {
     minHeight: 78,
@@ -1019,15 +1116,23 @@ const styles = StyleSheet.create({
     gap: 11,
     padding: 9,
     marginBottom: 9,
-    borderRadius: 17,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.075)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: "#EFE9DE",
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#64748B",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.045,
+    shadowRadius: 5,
+    elevation: 2,
   },
 
   listItemPressed: {
-    borderColor: "rgba(223,174,69,0.35)",
-    backgroundColor: "rgba(223,174,69,0.055)",
+    borderColor: "#E8D2A5",
+    backgroundColor: "#FFFCF5",
     opacity: 0.88,
   },
 
@@ -1035,10 +1140,10 @@ const styles = StyleSheet.create({
     width: 57,
     height: 57,
     overflow: "hidden",
-    borderRadius: 14,
+    borderRadius: 13,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.10)",
-    backgroundColor: "#111827",
+    borderColor: "#F0E4CE",
+    backgroundColor: "#FFF8EB",
   },
 
   thumbnailImage: {
@@ -1046,15 +1151,11 @@ const styles = StyleSheet.create({
     height: "100%",
   },
 
-  imageShade: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.07)",
-  },
-
   imageFallback: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: "#FFF5DF",
   },
 
   listItemContent: {
@@ -1063,7 +1164,7 @@ const styles = StyleSheet.create({
   },
 
   listItemTitle: {
-    color: "#F9FAFB",
+    color: DARK,
     fontSize: 11,
     fontWeight: "800",
   },
@@ -1077,7 +1178,7 @@ const styles = StyleSheet.create({
 
   listItemSubtitle: {
     flexShrink: 1,
-    color: "#8D98A8",
+    color: "#858D99",
     fontSize: 9,
   },
 
@@ -1089,8 +1190,9 @@ const styles = StyleSheet.create({
   },
 
   verifiedText: {
-    color: "#8C9B9A",
+    color: "#6E8E80",
     fontSize: 8,
+    fontWeight: "600",
   },
 
   listArrow: {
@@ -1098,20 +1200,22 @@ const styles = StyleSheet.create({
     height: 29,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: "#F0E5D2",
+    backgroundColor: "#FFFCF6",
     alignItems: "center",
     justifyContent: "center",
   },
+
+  /* EMPTY STATE */
 
   emptyState: {
     alignItems: "center",
     paddingHorizontal: 20,
     paddingVertical: 32,
-    borderRadius: 22,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: "#EFE7D9",
+    backgroundColor: "#FFFEFC",
   },
 
   emptyIcon: {
@@ -1119,22 +1223,22 @@ const styles = StyleSheet.create({
     height: 54,
     borderRadius: 17,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    borderColor: "#EEDDBB",
+    backgroundColor: "#FFF5DF",
     alignItems: "center",
     justifyContent: "center",
   },
 
   emptyTitle: {
     marginTop: 13,
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 14,
     fontWeight: "800",
   },
 
   emptyDescription: {
     marginTop: 6,
-    color: "#8D98A8",
+    color: "#858D99",
     fontSize: 10,
     textAlign: "center",
   },
@@ -1145,15 +1249,17 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.24)",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    borderColor: "#EEDDBB",
+    backgroundColor: "#FFF7E8",
   },
 
   resetButtonText: {
-    color: "#F3C75F",
+    color: "#A67520",
     fontSize: 10,
-    fontWeight: "700",
+    fontWeight: "800",
   },
+
+  /* TRUST FOOTER */
 
   trustFooter: {
     flexDirection: "row",
@@ -1165,7 +1271,7 @@ const styles = StyleSheet.create({
   footerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: "rgba(255,255,255,0.07)",
+    backgroundColor: "#EEE9E0",
   },
 
   trustLabel: {
@@ -1175,10 +1281,10 @@ const styles = StyleSheet.create({
   },
 
   trustText: {
-    color: "#8992A0",
+    color: "#89909A",
     fontSize: 8,
     fontWeight: "800",
-    letterSpacing: 1,
+    letterSpacing: 0.8,
   },
 
   bottomAccent: {
@@ -1186,7 +1292,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     alignSelf: "center",
     width: "45%",
-    height: 1,
+    height: 2,
   },
 
   pressed: {

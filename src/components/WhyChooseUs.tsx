@@ -23,18 +23,21 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 
 // --------------------------------------------------
-// COLORS
+// PREMIUM WHITE THEME
 // --------------------------------------------------
 
 const C = {
-  bg: "#030812",
-  card: "#091624",
-  card2: "#0D1B2B",
-  gold: "#F4C542",
-  goldLight: "#FFD966",
+  bg: "#FFFFFF",
+  card: "#FFFFFF",
+  card2: "#FBF8F0",
+  gold: "#B88722",
+  goldLight: "#DDBB63",
   white: "#FFFFFF",
-  muted: "#94A3B8",
-  border: "rgba(255,255,255,0.075)",
+  text: "#172B45",
+  muted: "#7B8797",
+  border: "#E8ECF2",
+  softGold: "#FBF7EC",
+  green: "#16865B",
 };
 
 // --------------------------------------------------
@@ -154,8 +157,6 @@ const translations = {
 
 export default function WhyChooseUs() {
   const { language } = useLanguage();
-  const hi = language === "hi";
-
   const t = translations[language];
 
   const handleExploreServices = () => {
@@ -164,17 +165,13 @@ export default function WhyChooseUs() {
 
   return (
     <View style={styles.container}>
-      {/* DECORATIVE GLOW */}
-
-      <View pointerEvents="none" style={styles.topGlow} />
-
       {/* SECTION HEADER */}
 
       <View style={styles.header}>
         <View style={styles.eyebrowRow}>
           <View style={styles.headingLine} />
 
-          <Sparkles size={12} color={C.gold} />
+          <Sparkles size={13} color={C.gold} />
 
           <Text style={styles.eyebrow}>
             {t.eyebrow}
@@ -206,7 +203,7 @@ export default function WhyChooseUs() {
               <View style={styles.cardTop}>
                 <View style={styles.iconBox}>
                   <Icon
-                    size={20}
+                    size={21}
                     color={C.gold}
                     strokeWidth={1.9}
                   />
@@ -242,7 +239,9 @@ export default function WhyChooseUs() {
       {/* TRUST STRIP */}
 
       <View style={styles.trustStrip}>
-        <CheckCircle2 size={15} color={C.gold} />
+        <View style={styles.trustIconBox}>
+          <CheckCircle2 size={16} color={C.green} />
+        </View>
 
         <Text style={styles.trustText}>
           {t.verified}
@@ -260,7 +259,7 @@ export default function WhyChooseUs() {
 
         <View style={styles.promoTop}>
           <View style={styles.promoEyebrow}>
-            <Sparkles size={11} color={C.gold} />
+            <Sparkles size={12} color={C.gold} />
 
             <Text style={styles.promoLabel}>
               {t.platform}
@@ -268,7 +267,11 @@ export default function WhyChooseUs() {
           </View>
 
           <View style={styles.crownCircle}>
-            <Crown size={23} color={C.gold} strokeWidth={1.6} />
+            <Crown
+              size={23}
+              color={C.gold}
+              strokeWidth={1.7}
+            />
           </View>
         </View>
 
@@ -295,7 +298,7 @@ export default function WhyChooseUs() {
           </Text>
 
           <View style={styles.ctaArrow}>
-            <ArrowRight size={15} color={C.bg} />
+            <ArrowRight size={15} color={C.text} />
           </View>
         </TouchableOpacity>
 
@@ -314,25 +317,16 @@ const styles = StyleSheet.create({
     marginTop: 25,
     paddingHorizontal: 2,
     paddingTop: 5,
-    paddingBottom: 3,
+    paddingBottom: 5,
     position: "relative",
-  },
-
-  topGlow: {
-    position: "absolute",
-    top: 0,
-    alignSelf: "center",
-    width: 170,
-    height: 100,
-    borderRadius: 100,
-    backgroundColor: "rgba(244,197,66,0.035)",
+    backgroundColor: C.bg,
   },
 
   // HEADER
 
   header: {
     alignItems: "center",
-    marginBottom: 19,
+    marginBottom: 20,
   },
 
   eyebrowRow: {
@@ -343,9 +337,9 @@ const styles = StyleSheet.create({
   },
 
   headingLine: {
-    width: 21,
+    width: 22,
     height: 1,
-    backgroundColor: "rgba(244,197,66,0.45)",
+    backgroundColor: "#D9BD7B",
   },
 
   eyebrow: {
@@ -356,11 +350,11 @@ const styles = StyleSheet.create({
   },
 
   heading: {
-    marginTop: 9,
-    color: C.white,
-    fontSize: 22,
+    marginTop: 10,
+    color: C.text,
+    fontSize: 23,
     fontWeight: "900",
-    lineHeight: 29,
+    lineHeight: 30,
     textAlign: "center",
     letterSpacing: -0.5,
   },
@@ -370,11 +364,11 @@ const styles = StyleSheet.create({
   },
 
   description: {
-    maxWidth: 285,
-    marginTop: 6,
-    color: "#8795A8",
+    maxWidth: 290,
+    marginTop: 7,
+    color: C.muted,
     fontSize: 10,
-    lineHeight: 16,
+    lineHeight: 17,
     textAlign: "center",
   },
 
@@ -384,20 +378,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 9,
+    rowGap: 11,
   },
 
   featureCard: {
     width: "48.5%",
-    minHeight: 158,
-    padding: 11,
-    paddingBottom: 13,
+    minHeight: 165,
+    padding: 12,
+    paddingBottom: 15,
     borderRadius: 17,
     borderWidth: 1,
     borderColor: C.border,
     backgroundColor: C.card,
     position: "relative",
     overflow: "hidden",
+
+    shadowColor: "#172B45",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.045,
+    shadowRadius: 7,
+    elevation: 2,
   },
 
   cardTop: {
@@ -407,19 +410,19 @@ const styles = StyleSheet.create({
   },
 
   iconBox: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 13,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.18)",
-    backgroundColor: "rgba(244,197,66,0.07)",
+    borderColor: "#F0E2C1",
+    backgroundColor: C.softGold,
   },
 
   cardNumber: {
-    color: "rgba(255,255,255,0.17)",
-    fontSize: 9,
+    color: "#C7CED8",
+    fontSize: 10,
     fontWeight: "900",
   },
 
@@ -427,36 +430,36 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    marginTop: 9,
+    marginTop: 10,
   },
 
   labelDot: {
-    width: 4,
-    height: 4,
+    width: 5,
+    height: 5,
     borderRadius: 3,
     backgroundColor: C.gold,
   },
 
   featureLabel: {
-    color: "rgba(244,197,66,0.85)",
+    color: C.gold,
     fontSize: 7,
     fontWeight: "900",
     letterSpacing: 0.7,
   },
 
   featureTitle: {
-    marginTop: 5,
-    color: C.white,
+    marginTop: 6,
+    color: C.text,
     fontSize: 11,
     fontWeight: "900",
-    lineHeight: 15,
+    lineHeight: 16,
   },
 
   featureDescription: {
     marginTop: 5,
-    color: "#8996A8",
+    color: C.muted,
     fontSize: 8,
-    lineHeight: 13,
+    lineHeight: 14,
   },
 
   cardBottomLine: {
@@ -464,33 +467,43 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 13,
     right: 13,
-    height: 1,
-    backgroundColor: "rgba(244,197,66,0.23)",
+    height: 2,
+    borderRadius: 2,
+    backgroundColor: "#EBD8AB",
   },
 
   // TRUST STRIP
 
   trustStrip: {
-    minHeight: 37,
-    marginTop: 12,
-    paddingHorizontal: 9,
-    paddingVertical: 8,
+    minHeight: 42,
+    marginTop: 13,
+    paddingHorizontal: 10,
+    paddingVertical: 9,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 7,
+    gap: 8,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: C.border,
-    backgroundColor: C.card,
+    borderColor: "#E7EDE8",
+    backgroundColor: "#F8FBF8",
+  },
+
+  trustIconBox: {
+    width: 23,
+    height: 23,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#EAF5EE",
   },
 
   trustText: {
     flexShrink: 1,
-    color: "#A0AABA",
+    color: "#536A5D",
     fontSize: 7,
     fontWeight: "900",
-    letterSpacing: 0.4,
+    letterSpacing: 0.45,
     textAlign: "center",
   },
 
@@ -499,22 +512,31 @@ const styles = StyleSheet.create({
   promoBanner: {
     position: "relative",
     overflow: "hidden",
-    marginTop: 13,
-    padding: 15,
+    marginTop: 14,
+    padding: 16,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.22)",
-    backgroundColor: C.card,
+    borderColor: "#E8D8B5",
+    backgroundColor: "#FFFCF5",
+
+    shadowColor: "#B88722",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 2,
   },
 
   promoGlow: {
     position: "absolute",
-    top: -30,
+    top: -35,
     right: -25,
-    width: 120,
-    height: 120,
+    width: 125,
+    height: 125,
     borderRadius: 70,
-    backgroundColor: "rgba(244,197,66,0.055)",
+    backgroundColor: "#F8EFD9",
   },
 
   promoTop: {
@@ -537,30 +559,30 @@ const styles = StyleSheet.create({
   },
 
   crownCircle: {
-    width: 43,
-    height: 43,
+    width: 44,
+    height: 44,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.17)",
-    backgroundColor: "rgba(244,197,66,0.06)",
+    borderColor: "#EBDDBD",
+    backgroundColor: "#F8F0DE",
   },
 
   promoHeading: {
-    marginTop: 10,
-    color: C.white,
-    fontSize: 18,
+    marginTop: 11,
+    color: C.text,
+    fontSize: 19,
     fontWeight: "900",
-    lineHeight: 24,
-    letterSpacing: -0.3,
+    lineHeight: 26,
+    letterSpacing: -0.4,
   },
 
   promoDescription: {
-    marginTop: 7,
-    color: "#A0AABA",
+    marginTop: 8,
+    color: "#718096",
     fontSize: 9,
-    lineHeight: 15,
+    lineHeight: 16,
     paddingRight: 4,
   },
 
@@ -570,24 +592,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
-    marginTop: 13,
-    paddingLeft: 14,
+    marginTop: 15,
+    paddingLeft: 15,
     paddingRight: 6,
     paddingVertical: 6,
-    minHeight: 36,
+    minHeight: 38,
     borderRadius: 11,
     backgroundColor: C.gold,
   },
 
   ctaText: {
-    color: C.bg,
+    color: C.white,
     fontSize: 9,
     fontWeight: "900",
   },
 
   ctaArrow: {
-    width: 25,
-    height: 25,
+    width: 26,
+    height: 26,
     borderRadius: 8,
     backgroundColor: C.goldLight,
     alignItems: "center",
@@ -599,7 +621,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 18,
     right: 18,
-    height: 1,
-    backgroundColor: "rgba(244,197,66,0.4)",
+    height: 2,
+    backgroundColor: "#D9BD7B",
   },
 });

@@ -16,7 +16,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {
   ArrowUpRight,
-  ChevronRight,
   Crown,
   Sparkles,
   Star,
@@ -52,18 +51,26 @@ interface Category {
 }
 
 /* =========================================================
-   THEME
+   WHITE + GOLD THEME
 ========================================================= */
 
-const GOLD = "#F4C542";
-const GOLD_LIGHT = "#FFD96A";
-const BG = "#07111F";
-const CARD = "#0B1929";
-const CARD_2 = "#102135";
+const GOLD = "#B88722";
+const GOLD_LIGHT = "#D4A63C";
+const GOLD_PALE = "#FBF7EC";
+
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const CARD_2 = "#F8FAFC";
+
 const WHITE = "#FFFFFF";
-const MUTED = "#64748B";
-const MUTED_LIGHT = "#94A3B8";
-const BORDER = "rgba(255,255,255,0.08)";
+const NAVY = "#172B45";
+const TEXT = "#263449";
+
+const MUTED = "#8190A3";
+const MUTED_LIGHT = "#64748B";
+
+const BORDER = "#E7EAF0";
+const GOLD_BORDER = "#EDE1C4";
 
 /* =========================================================
    LOCAL IMAGES
@@ -358,7 +365,7 @@ export default function PopularCategories({
       ]
         .join(" ")
         .toLowerCase()
-        .includes(query),
+        .includes(query)
     );
   }, [search]);
 
@@ -378,7 +385,7 @@ export default function PopularCategories({
       ]
         .join(" ")
         .toLowerCase()
-        .includes(query),
+        .includes(query)
     );
   }, [sheetSearch]);
 
@@ -420,31 +427,32 @@ export default function PopularCategories({
 
       <LinearGradient
         colors={[
-          "rgba(4,10,18,0.08)",
-          "rgba(4,10,18,0.25)",
-          "rgba(3,9,17,0.97)",
+          "rgba(4,10,18,0.04)",
+          "rgba(4,10,18,0.20)",
+          "rgba(3,9,17,0.94)",
         ]}
         locations={[0, 0.38, 1]}
         style={StyleSheet.absoluteFill}
+        pointerEvents="none"
       />
 
       <View style={styles.cardTopRow}>
         <View style={styles.tagPill}>
-          <Sparkles size={11} color={GOLD} />
+          <Sparkles size={11} color={GOLD_LIGHT} />
           <Text style={styles.tagText}>
             {isHindi ? category.hindiTag : category.tag}
           </Text>
         </View>
 
         <View style={styles.ratingPill}>
-          <Star size={11} color={GOLD} fill={GOLD} />
+          <Star size={11} color={GOLD_LIGHT} fill={GOLD_LIGHT} />
           <Text style={styles.ratingText}>{category.rating}</Text>
         </View>
       </View>
 
       {index === 0 && (
         <View style={styles.featuredBadge}>
-          <Crown size={11} color={BG} />
+          <Crown size={11} color={NAVY} />
           <Text style={styles.featuredBadgeText}>
             {t.topRated}
           </Text>
@@ -462,14 +470,12 @@ export default function PopularCategories({
         </Text>
 
         <Text style={styles.popularDescription} numberOfLines={2}>
-          {isHindi
-            ? category.hindiDescription
-            : category.description}
+          {isHindi ? category.hindiDescription : category.description}
         </Text>
 
         <View style={styles.cardAction}>
           <Text style={styles.cardActionText}>{t.bookNow}</Text>
-          <ArrowUpRight size={16} color={BG} strokeWidth={2.7} />
+          <ArrowUpRight size={16} color={NAVY} strokeWidth={2.7} />
         </View>
       </View>
     </Pressable>
@@ -497,12 +503,13 @@ export default function PopularCategories({
         />
 
         <LinearGradient
-          colors={["transparent", "rgba(4,10,18,0.35)"]}
+          colors={["transparent", "rgba(4,10,18,0.25)"]}
           style={StyleSheet.absoluteFill}
+          pointerEvents="none"
         />
 
         <View style={styles.sheetRating}>
-          <Star size={10} color={GOLD} fill={GOLD} />
+          <Star size={10} color={GOLD_LIGHT} fill={GOLD_LIGHT} />
           <Text style={styles.sheetRatingText}>
             {category.rating}
           </Text>
@@ -518,9 +525,7 @@ export default function PopularCategories({
           style={styles.sheetCategoryDescription}
           numberOfLines={2}
         >
-          {isHindi
-            ? category.hindiDescription
-            : category.description}
+          {isHindi ? category.hindiDescription : category.description}
         </Text>
 
         <View style={styles.sheetCardFooter}>
@@ -532,7 +537,7 @@ export default function PopularCategories({
           </View>
 
           <View style={styles.sheetArrow}>
-            <ArrowUpRight size={15} color={BG} strokeWidth={2.7} />
+            <ArrowUpRight size={15} color={NAVY} strokeWidth={2.7} />
           </View>
         </View>
       </View>
@@ -545,6 +550,8 @@ export default function PopularCategories({
 
   return (
     <View style={styles.container}>
+      <StatusBar barStyle="dark-content" />
+
       <View style={styles.sectionHeader}>
         <View style={styles.headingContent}>
           <View style={styles.eyebrowRow}>
@@ -596,9 +603,7 @@ export default function PopularCategories({
         )}
       </ScrollView>
 
-      {/* =====================================================
-          ALL CATEGORIES BOTTOM SHEET
-      ===================================================== */}
+      {/* ALL CATEGORIES BOTTOM SHEET */}
 
       <Modal
         visible={isSheetVisible}
@@ -607,10 +612,7 @@ export default function PopularCategories({
         statusBarTranslucent
         onRequestClose={closeSheet}
       >
-        <StatusBar
-          backgroundColor="rgba(0,0,0,0.8)"
-          barStyle="light-content"
-        />
+        <StatusBar barStyle="dark-content" />
 
         <View style={styles.modalRoot}>
           <Pressable
@@ -629,7 +631,7 @@ export default function PopularCategories({
                   colors={[GOLD_LIGHT, GOLD]}
                   style={styles.sheetHeaderIcon}
                 >
-                  <Grid2X2 size={21} color={BG} />
+                  <Grid2X2 size={21} color={WHITE} />
                 </LinearGradient>
 
                 <View style={styles.sheetHeaderText}>
@@ -652,7 +654,7 @@ export default function PopularCategories({
                   pressed && styles.pressed,
                 ]}
               >
-                <X size={19} color={WHITE} />
+                <X size={19} color={NAVY} />
               </Pressable>
             </View>
 
@@ -761,7 +763,7 @@ export default function PopularCategories({
                 <Text style={styles.doneButtonText}>
                   {isHindi ? "हो गया" : "Done"}
                 </Text>
-                <ArrowRight size={14} color={BG} />
+                <ArrowRight size={14} color={NAVY} />
               </Pressable>
             </View>
           </View>
@@ -772,13 +774,14 @@ export default function PopularCategories({
 }
 
 /* =========================================================
-   PROFESSIONAL STYLES
+   PROFESSIONAL WHITE + GOLD STYLES
 ========================================================= */
 
 const styles = StyleSheet.create({
   container: {
     marginTop: 15,
     marginBottom: 14,
+    backgroundColor: BG,
   },
 
   /* SECTION HEADER */
@@ -807,7 +810,7 @@ const styles = StyleSheet.create({
     width: 21,
     height: 21,
     borderRadius: 7,
-    backgroundColor: "rgba(244,197,66,0.11)",
+    backgroundColor: GOLD_PALE,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -820,7 +823,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 24,
     fontWeight: "900",
     letterSpacing: -0.8,
@@ -839,8 +842,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 6,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.32)",
-    backgroundColor: "rgba(244,197,66,0.08)",
+    borderColor: GOLD_BORDER,
+    backgroundColor: GOLD_PALE,
     borderRadius: 13,
     paddingHorizontal: 10,
     paddingVertical: 11,
@@ -867,7 +870,7 @@ const styles = StyleSheet.create({
     borderRadius: 23,
     overflow: "hidden",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
+    borderColor: BORDER,
   },
 
   popularImage: {
@@ -887,7 +890,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    backgroundColor: "rgba(5,12,22,0.88)",
+    backgroundColor: "rgba(5,12,22,0.82)",
     borderColor: "rgba(244,197,66,0.3)",
     borderWidth: 1,
     borderRadius: 20,
@@ -905,7 +908,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "rgba(5,12,22,0.9)",
+    backgroundColor: "rgba(5,12,22,0.82)",
     borderRadius: 20,
     paddingHorizontal: 9,
     paddingVertical: 7,
@@ -926,12 +929,12 @@ const styles = StyleSheet.create({
     gap: 5,
     paddingHorizontal: 9,
     paddingVertical: 7,
-    backgroundColor: GOLD,
+    backgroundColor: GOLD_LIGHT,
     borderRadius: 9,
   },
 
   featuredBadgeText: {
-    color: BG,
+    color: NAVY,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 0.4,
@@ -966,7 +969,7 @@ const styles = StyleSheet.create({
   },
 
   popularDescription: {
-    color: "#D1D9E5",
+    color: "#F1F5F9",
     fontSize: 11,
     lineHeight: 16,
     marginTop: 6,
@@ -976,7 +979,7 @@ const styles = StyleSheet.create({
   cardAction: {
     marginTop: 12,
     height: 38,
-    backgroundColor: GOLD,
+    backgroundColor: GOLD_LIGHT,
     borderRadius: 12,
     paddingHorizontal: 13,
     flexDirection: "row",
@@ -985,7 +988,7 @@ const styles = StyleSheet.create({
   },
 
   cardActionText: {
-    color: BG,
+    color: NAVY,
     fontSize: 11,
     fontWeight: "900",
   },
@@ -1010,7 +1013,7 @@ const styles = StyleSheet.create({
   },
 
   emptyTitle: {
-    color: WHITE,
+    color: NAVY,
     fontWeight: "900",
     fontSize: 14,
     marginTop: 11,
@@ -1028,12 +1031,12 @@ const styles = StyleSheet.create({
   modalRoot: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0,0,0,0.25)",
+    backgroundColor: "rgba(15,23,42,0.20)",
   },
 
   backdrop: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.72)",
+    backgroundColor: "rgba(15,23,42,0.45)",
   },
 
   bottomSheet: {
@@ -1045,14 +1048,14 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: "rgba(244,197,66,0.2)",
+    borderColor: GOLD_BORDER,
   },
 
   sheetHandle: {
     width: 43,
     height: 4,
     borderRadius: 10,
-    backgroundColor: "#475569",
+    backgroundColor: "#D5DCE5",
     alignSelf: "center",
     marginBottom: 18,
   },
@@ -1085,7 +1088,7 @@ const styles = StyleSheet.create({
   },
 
   sheetTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 22,
     fontWeight: "900",
     letterSpacing: -0.6,
@@ -1121,12 +1124,12 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: CARD_2,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.22)",
+    borderColor: GOLD_BORDER,
   },
 
   searchInput: {
     flex: 1,
-    color: WHITE,
+    color: NAVY,
     fontSize: 13,
     paddingVertical: 0,
     height: "100%",
@@ -1202,12 +1205,17 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderWidth: 1,
     borderColor: BORDER,
+    elevation: 2,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 5,
   },
 
   sheetCardPressed: {
     opacity: 0.82,
     transform: [{ scale: 0.98 }],
-    borderColor: "rgba(244,197,66,0.45)",
+    borderColor: GOLD,
   },
 
   sheetImageWrap: {
@@ -1229,7 +1237,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "rgba(4,10,18,0.9)",
+    backgroundColor: "rgba(5,12,22,0.82)",
     paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: 9,
@@ -1248,7 +1256,7 @@ const styles = StyleSheet.create({
   },
 
   sheetCategoryTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 12,
     lineHeight: 17,
     fontWeight: "900",
@@ -1278,7 +1286,7 @@ const styles = StyleSheet.create({
   },
 
   sheetVerifiedText: {
-    color: GOLD_LIGHT,
+    color: GOLD,
     fontSize: 9,
     fontWeight: "800",
   },
@@ -1287,7 +1295,7 @@ const styles = StyleSheet.create({
     width: 29,
     height: 29,
     borderRadius: 10,
-    backgroundColor: GOLD,
+    backgroundColor: GOLD_LIGHT,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1305,16 +1313,16 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 20,
-    backgroundColor: "rgba(244,197,66,0.1)",
+    backgroundColor: GOLD_PALE,
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.22)",
+    borderColor: GOLD_BORDER,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 15,
   },
 
   emptySheetTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 15,
     fontWeight: "900",
     textAlign: "center",
@@ -1329,14 +1337,14 @@ const styles = StyleSheet.create({
 
   resetSearchButton: {
     marginTop: 18,
-    backgroundColor: GOLD,
+    backgroundColor: GOLD_LIGHT,
     borderRadius: 12,
     paddingHorizontal: 18,
     paddingVertical: 12,
   },
 
   resetSearchText: {
-    color: BG,
+    color: NAVY,
     fontSize: 11,
     fontWeight: "900",
   },
@@ -1376,7 +1384,7 @@ const styles = StyleSheet.create({
   },
 
   doneButton: {
-    backgroundColor: GOLD,
+    backgroundColor: GOLD_LIGHT,
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderRadius: 12,
@@ -1387,7 +1395,7 @@ const styles = StyleSheet.create({
   },
 
   doneButtonText: {
-    color: BG,
+    color: NAVY,
     fontSize: 12,
     fontWeight: "900",
   },

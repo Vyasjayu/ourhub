@@ -23,12 +23,29 @@ import {
   Send,
   Sparkles,
   User,
+  Users,
+  CheckCircle2,
+  ShieldCheck,
 } from "lucide-react-native";
 import { useLanguage } from "@/context/LanguageContext";
 
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
 const GOLD = "#DFAE45";
-const BG = "#050B14";
-const CARD = "#0D1521";
+const GOLD_DARK = "#B98526";
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const SOFT = "#FFFCF6";
+const TEXT = "#172033";
+const MUTED = "#7B8494";
+const BORDER = "#E9ECF2";
+const BORDER_GOLD = "#EAD9A8";
+
+// --------------------------------------------------
+// DATA
+// --------------------------------------------------
 
 const eventTypes = [
   { id: "wedding", en: "Wedding & Shaadi", hi: "वेडिंग और शादी" },
@@ -51,8 +68,20 @@ const eventTypes = [
 
 const locations = ["Ujjain", "Indore", "Ratlam", "Other"];
 
+const budgets = [
+  "Below ₹25,000",
+  "₹25,000–₹1 Lakh",
+  "₹1–5 Lakh",
+  "₹5 Lakh+",
+];
+
+// --------------------------------------------------
+// SCREEN
+// --------------------------------------------------
+
 export default function EventRequestScreen() {
   const router = useRouter();
+
   const params = useLocalSearchParams<{
     serviceId?: string;
     serviceTitle?: string;
@@ -74,26 +103,33 @@ export default function EventRequestScreen() {
   const [budget, setBudget] = useState("");
   const [details, setDetails] = useState("");
 
+  const label = (en: string, hi: string) => (isHindi ? hi : en);
+
   const serviceTitle =
     selectedService?.[isHindi ? "hi" : "en"] ||
     params.serviceTitle ||
     (isHindi ? "इवेंट सर्विस" : "Event Service");
 
+  // --------------------------------------------------
+  // WHATSAPP SUBMISSION
+  // --------------------------------------------------
+
   const submitRequest = async () => {
     if (!name.trim()) {
       Alert.alert(
-        isHindi ? "नाम जरूरी है" : "Name required",
-        isHindi ? "अपना नाम दर्ज करें।" : "Please enter your name."
+        label("Name required", "नाम जरूरी है"),
+        label("Please enter your name.", "अपना नाम दर्ज करें।")
       );
       return;
     }
 
     if (!/^[6-9]\d{9}$/.test(phone.trim())) {
       Alert.alert(
-        isHindi ? "मोबाइल नंबर जांचें" : "Check mobile number",
-        isHindi
-          ? "10 अंकों का सही मोबाइल नंबर दर्ज करें।"
-          : "Enter a valid 10-digit Indian mobile number."
+        label("Check mobile number", "मोबाइल नंबर जांचें"),
+        label(
+          "Enter a valid 10-digit Indian mobile number.",
+          "10 अंकों का सही मोबाइल नंबर दर्ज करें।"
+        )
       );
       return;
     }
@@ -113,7 +149,7 @@ export default function EventRequestScreen() {
           `अन्य जानकारी: ${details.trim() || "नहीं दी गई"}`,
           "",
           "कृपया मुझे सर्विस और कीमत की जानकारी दें।",
-        ].join("\\n")
+        ].join("\n")
       : [
           "Hello OurHub! 👋",
           "",
@@ -128,27 +164,68 @@ export default function EventRequestScreen() {
           `Additional Requirements: ${details.trim() || "Not provided"}`,
           "",
           "Please share service details and pricing.",
-        ].join("\\n");
+        ].join("\n");
 
-    const whatsappUrl = `https://wa.me/918878632431?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/918878632431?text=${encodeURIComponent(
+      message
+    )}`;
 
     try {
       await Linking.openURL(whatsappUrl);
     } catch {
       Alert.alert(
-        isHindi ? "WhatsApp नहीं खुला" : "Unable to open WhatsApp",
-        isHindi
-          ? "कृपया WhatsApp इंस्टॉल करें या फिर से कोशिश करें।"
-          : "Please install WhatsApp or try again."
+        label("Unable to open WhatsApp", "WhatsApp नहीं खुला"),
+        label(
+          "Please install WhatsApp or try again.",
+          "कृपया WhatsApp इंस्टॉल करें या फिर से कोशिश करें।"
+        )
       );
     }
   };
 
-  const label = (en: string, hi: string) => (isHindi ? hi : en);
+  // --------------------------------------------------
+  // REUSABLE INPUT
+  // --------------------------------------------------
+
+  const renderInput = (
+    title: string,
+    icon: React.ReactNode,
+    value: string,
+    onChangeText: (value: string) => void,
+    placeholder: string,
+    options?: {
+      keyboardType?: "default" | "phone-pad" | "number-pad";
+      maxLength?: number;
+      autoCapitalize?: "none" | "sentences" | "words" | "characters";
+    }
+  ) => (
+    <>
+      <Text style={styles.label}>{title}</Text>
+
+      <View style={styles.inputWrap}>
+        {icon}
+
+        <TextInput
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          placeholderTextColor="#A0A8B5"
+          style={styles.input}
+          keyboardType={options?.keyboardType || "default"}
+          maxLength={options?.maxLength}
+          autoCapitalize={options?.autoCapitalize || "sentences"}
+        />
+      </View>
+    </>
+  );
+
+  // --------------------------------------------------
+  // UI
+  // --------------------------------------------------
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar barStyle="dark-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -156,34 +233,64 @@ export default function EventRequestScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.page}>
+
+          {/* HEADER */}
+
           <View style={styles.header}>
-            <Pressable onPress={() => router.back()} style={styles.backButton}>
-              <ArrowLeft color="#FFFFFF" size={21} />
+            <Pressable
+              onPress={() => router.back()}
+              style={({ pressed }) => [
+                styles.backButton,
+                pressed && styles.pressed,
+              ]}
+            >
+              <ArrowLeft color={TEXT} size={21} />
             </Pressable>
 
-            <View style={{ flex: 1 }}>
+            <View style={styles.headerContent}>
               <Text style={styles.headerTitle}>
                 {label("Service Request", "सर्विस रिक्वेस्ट")}
               </Text>
-              <Text style={styles.headerSubtitle}>OURHUB EVENTS</Text>
+
+              <Text style={styles.headerSubtitle}>
+                OURHUB EVENTS
+              </Text>
             </View>
 
-            <Sparkles color={GOLD} size={23} />
+            <View style={styles.headerIcon}>
+              <Sparkles color={GOLD_DARK} size={21} />
+            </View>
           </View>
 
+          {/* HERO */}
+
           <LinearGradient
-            colors={["#211A0B", "#101722", "#0D1521"]}
+            colors={["#FFF8E9", "#FFFFFF", "#FFFCF6"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={styles.hero}
           >
-            <View style={styles.heroIcon}>
-              <Sparkles color={GOLD} size={23} />
+            <View style={styles.heroTopRow}>
+              <View style={styles.heroIcon}>
+                <Sparkles color={GOLD_DARK} size={23} />
+              </View>
+
+              <View style={styles.heroBadge}>
+                <ShieldCheck color={GOLD_DARK} size={13} />
+                <Text style={styles.heroBadgeText}>OURHUB</Text>
+              </View>
             </View>
 
             <Text style={styles.eyebrow}>
-              {label("PERSONALISED EVENT PLANNING", "आपके इवेंट की खास प्लानिंग")}
+              {label(
+                "PERSONALISED EVENT PLANNING",
+                "आपके इवेंट की खास प्लानिंग"
+              )}
             </Text>
 
-            <Text style={styles.heroTitle}>{serviceTitle}</Text>
+            <Text style={styles.heroTitle}>
+              {serviceTitle}
+            </Text>
 
             <Text style={styles.heroDescription}>
               {label(
@@ -191,75 +298,108 @@ export default function EventRequestScreen() {
                 "अपनी जरूरतें बताएं। OurHub आपके इवेंट की प्लानिंग में मदद करेगा।"
               )}
             </Text>
+
+            <View style={styles.heroBottom}>
+              <CheckCircle2 color={GOLD_DARK} size={15} />
+
+              <Text style={styles.heroBottomText}>
+                {label(
+                  "Trusted Event Support",
+                  "भरोसेमंद इवेंट सपोर्ट"
+                )}
+              </Text>
+            </View>
           </LinearGradient>
 
+          {/* FORM CARD */}
+
           <View style={styles.formCard}>
-            <Text style={styles.sectionTitle}>
-              {label("Tell us about your event", "अपने इवेंट की जानकारी दें")}
-            </Text>
+            <View style={styles.formHeadingRow}>
+              <View style={styles.formHeadingIcon}>
+                <CalendarDays color={GOLD_DARK} size={20} />
+              </View>
 
-            <Text style={styles.label}>{label("Full Name *", "पूरा नाम *")}</Text>
-            <View style={styles.inputWrap}>
-              <User color={GOLD} size={18} />
-              <TextInput
-                value={name}
-                onChangeText={setName}
-                placeholder={label("Enter your name", "अपना नाम लिखें")}
-                placeholderTextColor="#758091"
-                style={styles.input}
-                autoCapitalize="words"
-              />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.sectionTitle}>
+                  {label(
+                    "Tell us about your event",
+                    "अपने इवेंट की जानकारी दें"
+                  )}
+                </Text>
+
+                <Text style={styles.sectionSubtitle}>
+                  {label(
+                    "Fill in your details to get started",
+                    "शुरुआत करने के लिए अपनी जानकारी भरें"
+                  )}
+                </Text>
+              </View>
             </View>
+
+            {/* NAME */}
+
+            {renderInput(
+              label("Full Name *", "पूरा नाम *"),
+              <User color={GOLD_DARK} size={18} />,
+              name,
+              setName,
+              label("Enter your name", "अपना नाम लिखें"),
+              { autoCapitalize: "words" }
+            )}
+
+            {/* PHONE */}
+
+            {renderInput(
+              label("Mobile Number *", "मोबाइल नंबर *"),
+              <Phone color={GOLD_DARK} size={18} />,
+              phone,
+              (value) => setPhone(value.replace(/\D/g, "").slice(0, 10)),
+              label("10-digit mobile number", "10 अंकों का मोबाइल नंबर"),
+              { keyboardType: "phone-pad", maxLength: 10 }
+            )}
+
+            {/* DATE */}
+
+            {renderInput(
+              label("Event Date", "इवेंट की तारीख"),
+              <CalendarDays color={GOLD_DARK} size={18} />,
+              eventDate,
+              setEventDate,
+              "DD/MM/YYYY"
+            )}
+
+            {/* LOCATION */}
 
             <Text style={styles.label}>
-              {label("Mobile Number *", "मोबाइल नंबर *")}
+              {label("Event Location", "इवेंट लोकेशन")}
             </Text>
-            <View style={styles.inputWrap}>
-              <Phone color={GOLD} size={18} />
-              <TextInput
-                value={phone}
-                onChangeText={(value) =>
-                  setPhone(value.replace(/\D/g, "").slice(0, 10))
-                }
-                placeholder="10-digit mobile number"
-                placeholderTextColor="#758091"
-                style={styles.input}
-                keyboardType="phone-pad"
-                maxLength={10}
-              />
-            </View>
 
-            <Text style={styles.label}>
-              {label("Event Date", "इवेंट की तारीख")}
-            </Text>
-            <View style={styles.inputWrap}>
-              <CalendarDays color={GOLD} size={18} />
-              <TextInput
-                value={eventDate}
-                onChangeText={setEventDate}
-                placeholder="DD/MM/YYYY"
-                placeholderTextColor="#758091"
-                style={styles.input}
-              />
-            </View>
-
-            <Text style={styles.label}>{label("Event Location", "इवेंट लोकेशन")}</Text>
             <View style={styles.locationGrid}>
               {locations.map((item) => {
                 const active = location === item;
+
                 return (
                   <Pressable
                     key={item}
                     onPress={() => setLocation(item)}
-                    style={[
+                    style={({ pressed }) => [
                       styles.locationOption,
                       active && styles.locationOptionActive,
+                      pressed && styles.pressed,
                     ]}
                   >
-                    <MapPin
-                      size={14}
-                      color={active ? "#08090B" : GOLD}
-                    />
+                    {active ? (
+                      <CheckCircle2
+                        size={14}
+                        color="#FFFFFF"
+                      />
+                    ) : (
+                      <MapPin
+                        size={14}
+                        color={GOLD_DARK}
+                      />
+                    )}
+
                     <Text
                       style={[
                         styles.locationOptionText,
@@ -275,54 +415,66 @@ export default function EventRequestScreen() {
               })}
             </View>
 
-            <Text style={styles.label}>
-              {label("Expected Guests", "अनुमानित मेहमान")}
-            </Text>
-            <View style={styles.inputWrap}>
-              <User color={GOLD} size={18} />
-              <TextInput
-                value={guestCount}
-                onChangeText={setGuestCount}
-                placeholder={label("e.g. 100", "जैसे 100")}
-                placeholderTextColor="#758091"
-                style={styles.input}
-                keyboardType="number-pad"
-              />
-            </View>
+            {/* GUEST COUNT */}
+
+            {renderInput(
+              label("Expected Guests", "अनुमानित मेहमान"),
+              <Users color={GOLD_DARK} size={18} />,
+              guestCount,
+              setGuestCount,
+              label("e.g. 100", "जैसे 100"),
+              { keyboardType: "number-pad" }
+            )}
+
+            {/* BUDGET */}
 
             <Text style={styles.label}>
               {label("Approximate Budget", "अनुमानित बजट")}
             </Text>
+
             <View style={styles.budgetGrid}>
-              {["Below ₹25,000", "₹25,000–₹1 Lakh", "₹1–5 Lakh", "₹5 Lakh+"].map(
-                (item) => {
-                  const active = budget === item;
-                  return (
-                    <Pressable
-                      key={item}
-                      onPress={() => setBudget(item)}
+              {budgets.map((item) => {
+                const active = budget === item;
+
+                return (
+                  <Pressable
+                    key={item}
+                    onPress={() => setBudget(item)}
+                    style={({ pressed }) => [
+                      styles.budgetOption,
+                      active && styles.budgetOptionActive,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    <Text
                       style={[
-                        styles.budgetOption,
-                        active && styles.budgetOptionActive,
+                        styles.budgetText,
+                        active && styles.budgetTextActive,
                       ]}
                     >
-                      <Text
-                        style={[
-                          styles.budgetText,
-                          active && styles.budgetTextActive,
-                        ]}
-                      >
-                        {item}
-                      </Text>
-                    </Pressable>
-                  );
-                }
-              )}
+                      {item}
+                    </Text>
+
+                    {active && (
+                      <CheckCircle2
+                        color={GOLD_DARK}
+                        size={15}
+                      />
+                    )}
+                  </Pressable>
+                );
+              })}
             </View>
 
+            {/* ADDITIONAL DETAILS */}
+
             <Text style={styles.label}>
-              {label("Additional Requirements", "अन्य जरूरतें")}
+              {label(
+                "Additional Requirements",
+                "अन्य जरूरतें"
+              )}
             </Text>
+
             <TextInput
               value={details}
               onChangeText={setDetails}
@@ -330,130 +482,300 @@ export default function EventRequestScreen() {
                 "Theme, venue, decoration or anything else...",
                 "थीम, वेन्यू, डेकोरेशन या कोई अन्य जानकारी..."
               )}
-              placeholderTextColor="#758091"
-              style={[styles.input, styles.multilineInput]}
+              placeholderTextColor="#A0A8B5"
+              style={styles.multilineInput}
               multiline
               textAlignVertical="top"
             />
+
+            {/* SUBMIT */}
 
             <Pressable
               onPress={submitRequest}
               style={({ pressed }) => [
                 styles.submitButton,
-                pressed && { opacity: 0.85 },
+                pressed && styles.submitButtonPressed,
               ]}
             >
-              <Text style={styles.submitButtonText}>
-                {label("Send Request on WhatsApp", "WhatsApp पर रिक्वेस्ट भेजें")}
-              </Text>
-              <Send color="#08090B" size={17} />
+              <LinearGradient
+                colors={["#EBC36F", "#DFAE45", "#D29A31"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.submitGradient}
+              >
+                <Text style={styles.submitButtonText}>
+                  {label(
+                    "Send Request on WhatsApp",
+                    "WhatsApp पर रिक्वेस्ट भेजें"
+                  )}
+                </Text>
+
+                <View style={styles.sendIcon}>
+                  <Send color="#FFFFFF" size={16} />
+                </View>
+              </LinearGradient>
             </Pressable>
 
-            <Text style={styles.privacyText}>
+            {/* PRIVACY */}
+
+            <View style={styles.privacyRow}>
+              <ShieldCheck color="#84909F" size={14} />
+
+              <Text style={styles.privacyText}>
+                {label(
+                  "Your details will be used to help process your service request.",
+                  "आपकी जानकारी सर्विस रिक्वेस्ट के लिए इस्तेमाल की जाएगी।"
+                )}
+              </Text>
+            </View>
+          </View>
+
+          {/* FOOTER */}
+
+          <View style={styles.footer}>
+            <View style={styles.footerLine} />
+
+            <View style={styles.footerBrand}>
+              <Sparkles color={GOLD_DARK} size={15} />
+
+              <Text style={styles.footerText}>
+                {label(
+                  "All Services, One Hub",
+                  "सभी सर्विसेज, एक ही हब"
+                )}
+              </Text>
+            </View>
+
+            <Text style={styles.footerSubtext}>
               {label(
-                "Your details will be used to help process your service request.",
-                "आपकी जानकारी सर्विस रिक्वेस्ट के लिए इस्तेमाल की जाएगी।"
+                "Let's make your celebration memorable.",
+                "आइए आपके सेलिब्रेशन को यादगार बनाएं।"
               )}
             </Text>
           </View>
 
-          <Text style={styles.footerText}>
-            {label("All Services, One Hub", "सभी सर्विसेज, एक ही हब")}
-          </Text>
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: BG },
+  safeArea: {
+    flex: 1,
+    backgroundColor: BG,
+  },
+
   scrollContent: {
     alignItems: "center",
     paddingBottom: Platform.OS === "android" ? 30 : 20,
   },
-  page: { width: "100%", maxWidth: 430, paddingHorizontal: 16 },
+
+  page: {
+    width: "100%",
+    maxWidth: 430,
+    paddingHorizontal: 16,
+  },
+
+  // HEADER
+
   header: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     paddingVertical: 13,
   },
+
   backButton: {
     width: 43,
     height: 43,
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.09)",
+    borderColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 7,
+    elevation: 2,
   },
-  headerTitle: { color: "#FFFFFF", fontSize: 17, fontWeight: "800" },
-  headerSubtitle: {
-    color: GOLD,
-    fontSize: 9,
+
+  headerContent: {
+    flex: 1,
+  },
+
+  headerTitle: {
+    color: TEXT,
+    fontSize: 17,
     fontWeight: "800",
+  },
+
+  headerSubtitle: {
+    color: GOLD_DARK,
+    fontSize: 9,
+    fontWeight: "900",
     letterSpacing: 1.5,
     marginTop: 4,
   },
+
+  headerIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: SOFT,
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+  },
+
+  // HERO
+
   hero: {
     padding: 19,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.27)",
+    borderColor: BORDER_GOLD,
     marginTop: 8,
+    overflow: "hidden",
   },
-  heroIcon: {
-    width: 47,
-    height: 47,
-    borderRadius: 15,
-    backgroundColor: "rgba(223,174,69,0.12)",
+
+  heroTopRow: {
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "space-between",
     marginBottom: 15,
   },
+
+  heroIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: "#F8EDCF",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  heroBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+    borderRadius: 20,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+  },
+
+  heroBadgeText: {
+    color: GOLD_DARK,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1,
+  },
+
   eyebrow: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.1,
   },
+
   heroTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 25,
-    lineHeight: 32,
+    lineHeight: 33,
     fontWeight: "900",
     marginTop: 8,
   },
+
   heroDescription: {
-    color: "#B4BDCA",
+    color: MUTED,
     fontSize: 12,
-    lineHeight: 19,
+    lineHeight: 20,
     marginTop: 9,
   },
+
+  heroBottom: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    marginTop: 17,
+    paddingTop: 13,
+    borderTopWidth: 1,
+    borderTopColor: BORDER_GOLD,
+  },
+
+  heroBottomText: {
+    color: TEXT,
+    fontSize: 10,
+    fontWeight: "700",
+  },
+
+  // FORM CARD
+
   formCard: {
     padding: 17,
     marginTop: 17,
     borderRadius: 22,
     backgroundColor: CARD,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
+    borderColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.045,
+    shadowRadius: 12,
+    elevation: 2,
   },
+
+  formHeadingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 12,
+  },
+
+  formHeadingIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 14,
+    backgroundColor: "#FFF7E5",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: BORDER_GOLD,
+  },
+
   sectionTitle: {
-    color: "#FFFFFF",
-    fontSize: 17,
-    lineHeight: 24,
+    color: TEXT,
+    fontSize: 16,
+    lineHeight: 23,
     fontWeight: "900",
-    marginBottom: 15,
   },
+
+  sectionSubtitle: {
+    color: MUTED,
+    fontSize: 10,
+    marginTop: 3,
+  },
+
+  // INPUTS
+
   label: {
-    color: "#DDE2E9",
+    color: TEXT,
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "800",
     marginBottom: 8,
-    marginTop: 14,
+    marginTop: 15,
   },
+
   inputWrap: {
     minHeight: 49,
     flexDirection: "row",
@@ -462,98 +784,201 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     borderRadius: 13,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
-    backgroundColor: "#080F19",
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
   },
+
   input: {
     flex: 1,
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 12,
     paddingVertical: 13,
   },
+
   multilineInput: {
-    minHeight: 100,
-    flex: 0,
+    minHeight: 105,
+    color: TEXT,
+    fontSize: 12,
+    lineHeight: 19,
     borderRadius: 13,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
-    backgroundColor: "#080F19",
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
     padding: 13,
   },
+
+  // LOCATION
+
   locationGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
   },
+
   locationOption: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 11,
-    paddingVertical: 10,
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
     borderRadius: 11,
-    backgroundColor: "#080F19",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
+    borderColor: BORDER,
   },
+
   locationOptionActive: {
-    backgroundColor: GOLD,
-    borderColor: GOLD,
+    backgroundColor: TEXT,
+    borderColor: TEXT,
   },
-  locationOptionText: { color: "#DDE2E9", fontSize: 10, fontWeight: "700" },
-  locationOptionTextActive: { color: "#08090B" },
+
+  locationOptionText: {
+    color: TEXT,
+    fontSize: 10,
+    fontWeight: "700",
+  },
+
+  locationOptionTextActive: {
+    color: "#FFFFFF",
+  },
+
+  // BUDGET
+
   budgetGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
   },
+
   budgetOption: {
     width: "48%",
-    minHeight: 42,
+    minHeight: 45,
+    flexDirection: "row",
+    alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 9,
+    gap: 5,
+    paddingHorizontal: 8,
     borderRadius: 11,
-    backgroundColor: "#080F19",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
+    borderColor: BORDER,
   },
+
   budgetOptionActive: {
-    backgroundColor: "rgba(223,174,69,0.13)",
+    backgroundColor: SOFT,
     borderColor: GOLD,
   },
+
   budgetText: {
-    color: "#C4CBD5",
+    color: TEXT,
     fontSize: 10,
     textAlign: "center",
     fontWeight: "700",
   },
-  budgetTextActive: { color: GOLD },
+
+  budgetTextActive: {
+    color: GOLD_DARK,
+  },
+
+  // SUBMIT
+
   submitButton: {
-    minHeight: 51,
+    minHeight: 53,
+    borderRadius: 15,
+    marginTop: 24,
+    overflow: "hidden",
+    shadowColor: GOLD_DARK,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+
+  submitGradient: {
+    minHeight: 53,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
-    backgroundColor: GOLD,
-    borderRadius: 15,
-    marginTop: 24,
+    gap: 11,
+    paddingHorizontal: 12,
   },
+
   submitButtonText: {
-    color: "#08090B",
+    color: "#30230D",
     fontSize: 12,
     fontWeight: "900",
   },
+
+  sendIcon: {
+    width: 29,
+    height: 29,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(48,35,13,0.18)",
+  },
+
+  submitButtonPressed: {
+    opacity: 0.82,
+    transform: [{ scale: 0.985 }],
+  },
+
+  // PRIVACY
+
+  privacyRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+    marginTop: 14,
+    paddingHorizontal: 5,
+  },
+
   privacyText: {
-    color: "#758091",
+    flex: 1,
+    color: MUTED,
     fontSize: 9,
     lineHeight: 15,
     textAlign: "center",
-    marginTop: 13,
   },
+
+  // FOOTER
+
+  footer: {
+    alignItems: "center",
+    paddingTop: 23,
+    paddingBottom: 10,
+  },
+
+  footerLine: {
+    width: 55,
+    height: 3,
+    borderRadius: 5,
+    backgroundColor: GOLD,
+    marginBottom: 13,
+  },
+
+  footerBrand: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+  },
+
   footerText: {
-    color: "#687384",
+    color: TEXT,
     textAlign: "center",
-    fontSize: 10,
-    paddingVertical: 22,
+    fontSize: 11,
+    fontWeight: "900",
+  },
+
+  footerSubtext: {
+    color: MUTED,
+    textAlign: "center",
+    fontSize: 9,
+    marginTop: 6,
+  },
+
+  pressed: {
+    opacity: 0.8,
   },
 });

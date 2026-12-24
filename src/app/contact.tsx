@@ -1,4 +1,3 @@
-
 import React, { useMemo } from "react";
 
 import {
@@ -35,21 +34,33 @@ import {
 // Global Language Context
 import { useLanguage } from "../../src/context/LanguageContext";
 
-// COLORS
-const GOLD = "#DFAE45";
-const GOLD_LIGHT = "#F2CB70";
-const BG = "#071321";
-const CARD = "#0C1725";
-const BORDER = "#202D3D";
-const WHITE = "#F8FAFC";
-const MUTED = "#96A3B5";
+// --------------------------------------------------
+// COLORS - PREMIUM WHITE THEME
+// --------------------------------------------------
+
+const GOLD = "#C8952E";
+const GOLD_LIGHT = "#DFAE45";
+
+const BG = "#F6F8FC";
+const CARD = "#FFFFFF";
+const BORDER = "#E7ECF3";
+
+const TEXT = "#172B45";
+const MUTED = "#68778B";
+const NAVY = "#10243A";
+
+const SOFT_GOLD = "#FFF7E7";
+const SOFT_BLUE = "#F2F6FB";
 
 // CONTACT DETAILS
 const PHONE_NUMBER = "+918878632431";
 const DISPLAY_PHONE = "+91 8878632431";
 const SUPPORT_EMAIL = "support@ourhubservices.com";
 
+// --------------------------------------------------
 // TRANSLATIONS
+// --------------------------------------------------
+
 const translations = {
   en: {
     brand: "OURHUB SUPPORT",
@@ -252,7 +263,10 @@ const translations = {
   },
 };
 
+// --------------------------------------------------
 // OPEN EXTERNAL LINKS
+// --------------------------------------------------
+
 async function openExternalLink(
   url: string,
   language: "en" | "hi"
@@ -263,23 +277,20 @@ async function openExternalLink(
     const supported = await Linking.canOpenURL(url);
 
     if (!supported) {
-      Alert.alert(
-        t.unableTitle,
-        t.unableMessage
-      );
+      Alert.alert(t.unableTitle, t.unableMessage);
       return;
     }
 
     await Linking.openURL(url);
   } catch {
-    Alert.alert(
-      t.errorTitle,
-      t.errorMessage
-    );
+    Alert.alert(t.errorTitle, t.errorMessage);
   }
 }
 
+// --------------------------------------------------
 // SECTION HEADING
+// --------------------------------------------------
+
 function SectionHeading({
   eyebrow,
   title,
@@ -312,7 +323,10 @@ function SectionHeading({
   );
 }
 
+// --------------------------------------------------
 // ICON TILE
+// --------------------------------------------------
+
 function IconTile({
   icon: Icon,
   size = 21,
@@ -331,11 +345,13 @@ function IconTile({
   );
 }
 
+// --------------------------------------------------
 // MAIN SCREEN
+// --------------------------------------------------
+
 export default function ContactScreen() {
   const { width } = useWindowDimensions();
 
-  // Read global language
   const languageContext = useLanguage();
 
   const language =
@@ -392,8 +408,8 @@ export default function ContactScreen() {
       edges={["top"]}
     >
       <StatusBar
-        barStyle="light-content"
-        backgroundColor={BG}
+        barStyle="dark-content"
+        
       />
 
       <ScrollView
@@ -402,13 +418,12 @@ export default function ContactScreen() {
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
       >
-
         {/* HERO */}
         <LinearGradient
           colors={[
-            "#172335",
-            "#0D1928",
-            "#09121E",
+            "#FFFFFF",
+            "#FFFCF5",
+            "#FFF8E9",
           ]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -420,7 +435,7 @@ export default function ContactScreen() {
             <View style={styles.heroIcon}>
               <Headphones
                 size={29}
-                color={GOLD_LIGHT}
+                color={GOLD}
                 strokeWidth={1.7}
               />
             </View>
@@ -452,7 +467,6 @@ export default function ContactScreen() {
             ]}
           >
             {t.heroTitle}{"\n"}
-
             <Text style={styles.goldText}>
               {t.heroHighlight}
             </Text>
@@ -475,7 +489,7 @@ export default function ContactScreen() {
             >
               <Phone
                 size={17}
-                color="#101216"
+                color="#FFFFFF"
               />
 
               <Text style={styles.primaryActionText}>
@@ -484,7 +498,7 @@ export default function ContactScreen() {
 
               <ArrowUpRight
                 size={15}
-                color="#101216"
+                color="#FFFFFF"
               />
             </Pressable>
 
@@ -539,8 +553,7 @@ export default function ContactScreen() {
                   ? Phone
                   : item.type === "email"
                     ? Mail
-                    : item.type === "info" &&
-                      index === 0
+                    : index === 0
                       ? UserRound
                       : Clock3;
 
@@ -624,7 +637,7 @@ export default function ContactScreen() {
         <View style={styles.section}>
           <View style={styles.addressCard}>
             <LinearGradient
-              colors={["#101E2D", "#0B1522"]}
+              colors={["#FFFFFF", "#F7F9FD"]}
               style={styles.addressGradient}
             >
               <View style={styles.addressIcon}>
@@ -785,9 +798,9 @@ export default function ContactScreen() {
         <View style={styles.finalSection}>
           <LinearGradient
             colors={[
-              "#182335",
-              "#0E1826",
-              "#0A121D",
+              "#FFFFFF",
+              "#FFFCF5",
+              "#FFF7E8",
             ]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
@@ -798,7 +811,7 @@ export default function ContactScreen() {
             <View style={styles.finalIcon}>
               <Headphones
                 size={25}
-                color={GOLD_LIGHT}
+                color={GOLD}
                 strokeWidth={1.8}
               />
             </View>
@@ -821,7 +834,7 @@ export default function ContactScreen() {
             >
               <Phone
                 size={17}
-                color="#11151B"
+                color="#FFFFFF"
               />
 
               <Text style={styles.finalButtonText}>
@@ -830,7 +843,7 @@ export default function ContactScreen() {
 
               <ArrowUpRight
                 size={16}
-                color="#11151B"
+                color="#FFFFFF"
               />
             </Pressable>
 
@@ -862,13 +875,15 @@ export default function ContactScreen() {
         </View>
 
         <View style={styles.bottomSpace} />
-
       </ScrollView>
     </SafeAreaView>
   );
 }
 
-// STYLES
+// --------------------------------------------------
+// STYLES - WHITE PREMIUM THEME
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -886,18 +901,20 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
 
+  // HERO
+
   hero: {
     position: "relative",
     overflow: "hidden",
     padding: 21,
     borderRadius: 27,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.24)",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.25,
-    shadowRadius: 22,
-    elevation: 7,
+    borderColor: "#F0E4CA",
+    shadowColor: "#26364A",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
+    shadowRadius: 18,
+    elevation: 3,
   },
 
   heroGlow: {
@@ -907,7 +924,7 @@ const styles = StyleSheet.create({
     width: 190,
     height: 190,
     borderRadius: 95,
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "rgba(223,174,69,0.10)",
   },
 
   heroTopRow: {
@@ -923,9 +940,9 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.11)",
+    backgroundColor: SOFT_GOLD,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.3)",
+    borderColor: "#F0DFBA",
   },
 
   brandBadge: {
@@ -936,12 +953,12 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
-    backgroundColor: "rgba(223,174,69,0.06)",
+    borderColor: "#EEDDBB",
+    backgroundColor: "#FFFAEF",
   },
 
   brandBadgeText: {
-    color: GOLD_LIGHT,
+    color: NAVY,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.7,
@@ -957,26 +974,26 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(85,214,160,0.2)",
-    backgroundColor: "rgba(85,214,160,0.06)",
+    borderColor: "#CDEBDD",
+    backgroundColor: "#EFFAF4",
   },
 
   availabilityDot: {
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: "#55D6A0",
+    backgroundColor: "#25A56A",
   },
 
   availabilityText: {
-    color: "#72DDB0",
+    color: "#25865A",
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.7,
   },
 
   heroTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 32,
     lineHeight: 43,
     fontWeight: "900",
@@ -990,7 +1007,7 @@ const styles = StyleSheet.create({
   },
 
   goldText: {
-    color: GOLD_LIGHT,
+    color: GOLD,
   },
 
   heroDescription: {
@@ -1019,7 +1036,7 @@ const styles = StyleSheet.create({
   },
 
   primaryActionText: {
-    color: "#101216",
+    color: "#FFFFFF",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1034,12 +1051,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(255,255,255,0.04)",
+    borderColor: "#E8D6B2",
+    backgroundColor: "#FFFFFF",
   },
 
   secondaryActionText: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 12,
     fontWeight: "800",
   },
@@ -1056,15 +1073,17 @@ const styles = StyleSheet.create({
     marginTop: 19,
     paddingTop: 15,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.08)",
+    borderTopColor: "#EDE6D9",
   },
 
   heroBottomText: {
     flex: 1,
-    color: "#A4AFBE",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 19,
   },
+
+  // SECTION
 
   section: {
     marginTop: 31,
@@ -1096,7 +1115,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 22,
     lineHeight: 34,
     fontWeight: "800",
@@ -1110,12 +1129,19 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 
+  // CONTACT INFORMATION
+
   contactList: {
     overflow: "hidden",
     borderRadius: 22,
     borderWidth: 1,
     borderColor: BORDER,
     backgroundColor: CARD,
+    shadowColor: "#25364A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
   },
 
   contactRow: {
@@ -1134,8 +1160,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.17)",
-    backgroundColor: "rgba(223,174,69,0.09)",
+    borderColor: "#F0E2C5",
+    backgroundColor: SOFT_GOLD,
   },
 
   contactInfo: {
@@ -1144,14 +1170,14 @@ const styles = StyleSheet.create({
   },
 
   contactLabel: {
-    color: "#8290A3",
+    color: MUTED,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.7,
   },
 
   contactValue: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 12,
     lineHeight: 21,
     fontWeight: "700",
@@ -1161,7 +1187,7 @@ const styles = StyleSheet.create({
   contactActionHint: {
     color: GOLD,
     fontSize: 10,
-    fontWeight: "600",
+    fontWeight: "700",
     marginTop: 4,
   },
 
@@ -1171,24 +1197,32 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.07)",
+    backgroundColor: SOFT_GOLD,
   },
 
   rowDivider: {
     height: 1,
     marginLeft: 72,
-    backgroundColor: "rgba(255,255,255,0.065)",
+    backgroundColor: BORDER,
   },
 
   rowPressed: {
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: "#F7F9FC",
   },
+
+  // BUSINESS ADDRESS
 
   addressCard: {
     overflow: "hidden",
     borderRadius: 22,
     borderWidth: 1,
     borderColor: BORDER,
+    backgroundColor: CARD,
+    shadowColor: "#25364A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.04,
+    shadowRadius: 10,
+    elevation: 2,
   },
 
   addressGradient: {
@@ -1204,7 +1238,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    backgroundColor: SOFT_GOLD,
   },
 
   addressContent: {
@@ -1212,7 +1246,7 @@ const styles = StyleSheet.create({
   },
 
   addressTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 17,
     fontWeight: "800",
     marginTop: 9,
@@ -1240,18 +1274,25 @@ const styles = StyleSheet.create({
   },
 
   addressStatusText: {
-    color: "#B6A170",
+    color: "#9A742D",
     fontSize: 10,
     fontWeight: "600",
     lineHeight: 18,
   },
 
+  // CUSTOMER SUPPORT
+
   supportCard: {
     padding: 18,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
+    borderColor: BORDER,
     backgroundColor: CARD,
+    shadowColor: "#25364A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    elevation: 2,
   },
 
   supportTop: {
@@ -1266,9 +1307,9 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    backgroundColor: SOFT_GOLD,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.17)",
+    borderColor: "#F0E2C5",
   },
 
   supportTopText: {
@@ -1276,7 +1317,7 @@ const styles = StyleSheet.create({
   },
 
   supportCardTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 15,
     lineHeight: 22,
     fontWeight: "800",
@@ -1309,14 +1350,14 @@ const styles = StyleSheet.create({
     gap: 6,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: BORDER,
+    backgroundColor: SOFT_BLUE,
     paddingHorizontal: 10,
     paddingVertical: 9,
   },
 
   topicText: {
-    color: "#B6C0CD",
+    color: NAVY,
     fontSize: 10,
     fontWeight: "600",
   },
@@ -1331,17 +1372,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
-    backgroundColor: "rgba(223,174,69,0.06)",
+    borderColor: "#EBDAB8",
+    backgroundColor: SOFT_GOLD,
   },
 
   supportEmailText: {
     flex: 1,
-    color: GOLD_LIGHT,
+    color: NAVY,
     fontSize: 11,
     fontWeight: "800",
     textAlign: "center",
   },
+
+  // PAYMENT & REFUND
 
   paymentCard: {
     padding: 18,
@@ -1349,6 +1392,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     backgroundColor: CARD,
+    shadowColor: "#25364A",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.04,
+    shadowRadius: 10,
+    elevation: 2,
   },
 
   paymentHeader: {
@@ -1363,7 +1411,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    backgroundColor: SOFT_GOLD,
   },
 
   paymentHeaderText: {
@@ -1371,7 +1419,7 @@ const styles = StyleSheet.create({
   },
 
   paymentTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 15,
     lineHeight: 23,
     fontWeight: "800",
@@ -1399,8 +1447,8 @@ const styles = StyleSheet.create({
     marginTop: 16,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.15)",
-    backgroundColor: "rgba(223,174,69,0.045)",
+    borderColor: "#EDE0C5",
+    backgroundColor: "#FFFAF0",
   },
 
   tipIcon: {
@@ -1409,7 +1457,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.08)",
+    backgroundColor: SOFT_GOLD,
   },
 
   tipContent: {
@@ -1417,7 +1465,7 @@ const styles = StyleSheet.create({
   },
 
   tipTitle: {
-    color: GOLD_LIGHT,
+    color: "#9A742D",
     fontSize: 11,
     lineHeight: 19,
     fontWeight: "800",
@@ -1430,6 +1478,8 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 
+  // FINAL CTA
+
   finalSection: {
     marginTop: 31,
   },
@@ -1441,7 +1491,12 @@ const styles = StyleSheet.create({
     padding: 23,
     borderRadius: 26,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.23)",
+    borderColor: "#EEDDBB",
+    shadowColor: "#25364A",
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.06,
+    shadowRadius: 15,
+    elevation: 3,
   },
 
   finalGlow: {
@@ -1451,7 +1506,7 @@ const styles = StyleSheet.create({
     width: 150,
     height: 150,
     borderRadius: 75,
-    backgroundColor: "rgba(223,174,69,0.08)",
+    backgroundColor: "rgba(223,174,69,0.12)",
   },
 
   finalIcon: {
@@ -1461,12 +1516,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 19,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.25)",
-    backgroundColor: "rgba(223,174,69,0.1)",
+    borderColor: "#EEDDBB",
+    backgroundColor: SOFT_GOLD,
   },
 
   finalTitle: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 22,
     lineHeight: 32,
     fontWeight: "900",
@@ -1496,7 +1551,7 @@ const styles = StyleSheet.create({
   },
 
   finalButtonText: {
-    color: "#101216",
+    color: "#FFFFFF",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1511,21 +1566,21 @@ const styles = StyleSheet.create({
   },
 
   finalEmailText: {
-    color: GOLD_LIGHT,
+    color: GOLD,
     fontSize: 11,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 
   finalDivider: {
     height: 1,
     alignSelf: "stretch",
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: BORDER,
     marginTop: 22,
     marginBottom: 17,
   },
 
   footerBrand: {
-    color: WHITE,
+    color: NAVY,
     fontSize: 11,
     fontWeight: "900",
     letterSpacing: 2,

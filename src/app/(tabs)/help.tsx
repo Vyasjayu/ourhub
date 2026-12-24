@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   View,
@@ -11,6 +10,7 @@ import {
   Alert,
 } from "react-native";
 
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 
 import {
@@ -32,27 +32,39 @@ import {
   ChevronRight,
   Sparkles,
   Clock3,
-  ArrowRight,
 } from "lucide-react-native";
 
 import { useLanguage } from "@/context/LanguageContext";
 
 // --------------------------------------------------
-// COLORS
+// PREMIUM LIGHT THEME
 // --------------------------------------------------
 
 const C = {
-  bg: "#071321",
-  card: "#0D1B2B",
-  card2: "#102238",
-  card3: "#142A40",
-  gold: "#F4C542",
-  goldLight: "#FFD966",
+  bg: "#F6F8FC",
   white: "#FFFFFF",
-  muted: "#94A3B8",
-  border: "#203247",
-  green: "#22C55E",
-  softGreen: "#173C32",
+  card: "#FFFFFF",
+  card2: "#F8FAFD",
+  card3: "#EEF3F9",
+
+  navy: "#142B45",
+  navyDark: "#0D2036",
+
+  gold: "#D5A52D",
+  goldLight: "#F5D982",
+  goldSoft: "#FFF7E4",
+
+  text: "#192F49",
+  muted: "#718096",
+  lightMuted: "#94A3B8",
+
+  border: "#E6EBF2",
+
+  green: "#16A36A",
+  softGreen: "#E9F8F0",
+
+  blue: "#3975C6",
+  softBlue: "#EDF4FF",
 };
 
 // --------------------------------------------------
@@ -203,8 +215,9 @@ export default function HelpScreen() {
       ? "नमस्ते OurHub टीम, मुझे सहायता चाहिए।"
       : "Hello OurHub Team, I need assistance.";
 
-    const url =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      message
+    )}`;
 
     try {
       await Linking.openURL(url);
@@ -218,8 +231,9 @@ export default function HelpScreen() {
   // ------------------------------------------------
 
   const openEmail = async () => {
-    const url =
-      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("OurHub Support")}`;
+    const url = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+      "OurHub Support"
+    )}`;
 
     try {
       await Linking.openURL(url);
@@ -250,7 +264,6 @@ export default function HelpScreen() {
     onPress,
     icon,
     iconBackground,
-    iconColor,
     tag,
   }: {
     title: string;
@@ -258,7 +271,6 @@ export default function HelpScreen() {
     onPress: () => void;
     icon: React.ReactNode;
     iconBackground: string;
-    iconColor: string;
     tag: string;
   }) => (
     <Pressable
@@ -281,6 +293,7 @@ export default function HelpScreen() {
       <View style={styles.contactInfo}>
         <View style={styles.contactTitleRow}>
           <Text style={styles.contactTitle}>{title}</Text>
+
           <View style={styles.recommendedTag}>
             <Text style={styles.recommendedText}>{tag}</Text>
           </View>
@@ -290,7 +303,7 @@ export default function HelpScreen() {
       </View>
 
       <View style={styles.contactArrow}>
-        <ArrowUpRight color={C.gold} size={19} />
+        <ArrowUpRight color={C.navy} size={19} />
       </View>
     </Pressable>
   );
@@ -316,7 +329,7 @@ export default function HelpScreen() {
         accessibilityRole="button"
       >
         <View style={styles.pageIcon}>
-          <Icon color={C.gold} size={21} strokeWidth={1.8} />
+          <Icon color={C.gold} size={21} strokeWidth={1.9} />
         </View>
 
         <View style={styles.pageInfo}>
@@ -329,7 +342,9 @@ export default function HelpScreen() {
           </Text>
         </View>
 
-        <ChevronRight color={C.muted} size={20} />
+        <View style={styles.pageArrow}>
+          <ChevronRight color={C.muted} size={19} />
+        </View>
       </Pressable>
     );
   };
@@ -339,10 +354,14 @@ export default function HelpScreen() {
   // ------------------------------------------------
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView
+      style={styles.container}
+      edges={["top", "left", "right"]}
+    >
       <StatusBar
-        barStyle="light-content"
-        backgroundColor={C.bg}
+        barStyle="dark-content"
+        // backgroundColor={C.bg}
+        // translucent={false}
       />
 
       <ScrollView
@@ -355,7 +374,10 @@ export default function HelpScreen() {
           <View style={styles.headerTop}>
             <View style={styles.brandBadge}>
               <View style={styles.brandDot} />
-              <Text style={styles.eyebrow}>OURHUB SUPPORT</Text>
+
+              <Text style={styles.eyebrow}>
+                OURHUB SUPPORT
+              </Text>
             </View>
 
             <View style={styles.headerIcon}>
@@ -381,11 +403,16 @@ export default function HelpScreen() {
 
           <View style={styles.heroTop}>
             <View style={styles.heroIcon}>
-              <Headset color={C.gold} size={30} strokeWidth={1.8} />
+              <Headset
+                color={C.gold}
+                size={29}
+                strokeWidth={1.8}
+              />
             </View>
 
             <View style={styles.heroBadge}>
               <View style={styles.onlineDot} />
+
               <Text style={styles.heroBadgeText}>
                 {hi ? "सपोर्ट उपलब्ध" : "HERE TO HELP"}
               </Text>
@@ -445,7 +472,6 @@ export default function HelpScreen() {
           onPress={openWhatsApp}
           icon={<MessageCircle color={C.green} size={23} />}
           iconBackground={C.softGreen}
-          iconColor={C.green}
           tag={hi ? "तेज़" : "QUICK"}
         />
 
@@ -456,8 +482,7 @@ export default function HelpScreen() {
           }
           onPress={openPhone}
           icon={<Phone color={C.gold} size={22} />}
-          iconBackground="#29384B"
-          iconColor={C.gold}
+          iconBackground={C.goldSoft}
           tag={hi ? "कॉल" : "CALL"}
         />
 
@@ -465,9 +490,8 @@ export default function HelpScreen() {
           title={hi ? "ईमेल सपोर्ट" : "Email Support"}
           subtitle={SUPPORT_EMAIL}
           onPress={openEmail}
-          icon={<Mail color={C.gold} size={22} />}
-          iconBackground="#29384B"
-          iconColor={C.gold}
+          icon={<Mail color={C.blue} size={22} />}
+          iconBackground={C.softBlue}
           tag={hi ? "ईमेल" : "EMAIL"}
         />
 
@@ -510,8 +534,18 @@ export default function HelpScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ expanded: isOpen }}
               >
-                <View style={styles.faqNumber}>
-                  <Text style={styles.faqNumberText}>
+                <View
+                  style={[
+                    styles.faqNumber,
+                    isOpen && styles.faqNumberActive,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.faqNumberText,
+                      isOpen && styles.faqNumberTextActive,
+                    ]}
+                  >
                     {String(index + 1).padStart(2, "0")}
                   </Text>
                 </View>
@@ -527,7 +561,7 @@ export default function HelpScreen() {
                   ]}
                 >
                   {isOpen ? (
-                    <ChevronUp color={C.bg} size={17} />
+                    <ChevronUp color={C.white} size={17} />
                   ) : (
                     <ChevronDown color={C.muted} size={17} />
                   )}
@@ -537,6 +571,7 @@ export default function HelpScreen() {
               {isOpen && (
                 <View style={styles.answerContainer}>
                   <View style={styles.answerLine} />
+
                   <Text style={styles.answerText}>
                     {hi ? faq.ah : faq.a}
                   </Text>
@@ -555,7 +590,9 @@ export default function HelpScreen() {
             </Text>
 
             <Text style={styles.sectionTitle}>
-              {hi ? "जानकारी और कानूनी पेज" : "Information & Legal"}
+              {hi
+                ? "जानकारी और कानूनी पेज"
+                : "Information & Legal"}
             </Text>
 
             <Text style={styles.sectionCaption}>
@@ -607,10 +644,12 @@ export default function HelpScreen() {
         <View style={styles.footer}>
           <View style={styles.footerLogo}>
             <View style={styles.footerLogoIcon}>
-              <Sparkles color={C.bg} size={17} />
+              <Sparkles color={C.white} size={17} />
             </View>
 
-            <Text style={styles.footerTitle}>OurHub Services</Text>
+            <Text style={styles.footerTitle}>
+              OurHub Services
+            </Text>
           </View>
 
           <Text style={styles.footerText}>
@@ -650,7 +689,7 @@ export default function HelpScreen() {
           </Text>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -665,55 +704,56 @@ const styles = StyleSheet.create({
   },
 
   scrollContent: {
-    paddingBottom: 30,
+    flexGrow: 1,
+    paddingBottom: 35,
   },
 
   // HEADER
 
   header: {
     paddingHorizontal: 22,
-    paddingTop: 22,
-    paddingBottom: 23,
+    paddingTop: 10,
+    paddingBottom: 22,
   },
 
   headerTop: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 17,
+    marginBottom: 19,
   },
 
   brandBadge: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: C.card,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: 30,
-    paddingHorizontal: 11,
-    paddingVertical: 7,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
   },
 
   brandDot: {
-    width: 6,
-    height: 6,
+    width: 7,
+    height: 7,
     borderRadius: 5,
     backgroundColor: C.gold,
   },
 
   eyebrow: {
-    color: C.gold,
+    color: C.navy,
     fontSize: 9,
     fontWeight: "900",
-    letterSpacing: 1.8,
+    letterSpacing: 1.7,
   },
 
   headerIcon: {
-    width: 43,
-    height: 43,
-    borderRadius: 14,
-    backgroundColor: C.card2,
+    width: 45,
+    height: 45,
+    borderRadius: 15,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
     justifyContent: "center",
@@ -721,16 +761,17 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: C.white,
-    fontSize: 27,
+    color: C.navyDark,
+    fontSize: 28,
     fontWeight: "900",
-    letterSpacing: -0.6,
+    letterSpacing: -0.8,
   },
 
   subtitle: {
     color: C.muted,
     fontSize: 12,
     marginTop: 7,
+    fontWeight: "500",
   },
 
   // HERO
@@ -738,11 +779,16 @@ const styles = StyleSheet.create({
   hero: {
     marginHorizontal: 20,
     padding: 21,
-    backgroundColor: C.card2,
+    backgroundColor: C.white,
     borderRadius: 23,
     borderWidth: 1,
-    borderColor: "#35465B",
+    borderColor: "#E9DFBF",
     overflow: "hidden",
+    elevation: 3,
+    shadowColor: "#B9A46D",
+    shadowOpacity: 0.09,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 5 },
   },
 
   heroGlow: {
@@ -752,25 +798,25 @@ const styles = StyleSheet.create({
     width: 180,
     height: 180,
     borderRadius: 100,
-    backgroundColor: "rgba(244,197,66,0.07)",
+    backgroundColor: "#FFF6DC",
   },
 
   heroTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 18,
+    marginBottom: 19,
   },
 
   heroIcon: {
     width: 57,
     height: 57,
     borderRadius: 18,
-    backgroundColor: "#29384B",
+    backgroundColor: C.goldSoft,
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.20)",
+    borderColor: "#F1E2B7",
   },
 
   heroBadge: {
@@ -780,23 +826,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "rgba(34,197,94,0.10)",
+    backgroundColor: C.softGreen,
     borderWidth: 1,
-    borderColor: "rgba(34,197,94,0.22)",
+    borderColor: "#D2F0DE",
   },
 
   heroBadgeText: {
-    color: "#86EFAC",
+    color: "#168451",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 0.5,
   },
 
   heroTitle: {
-    color: C.white,
+    color: C.navyDark,
     fontSize: 20,
     fontWeight: "900",
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
   },
 
   heroDescription: {
@@ -827,17 +873,17 @@ const styles = StyleSheet.create({
   },
 
   onlineText: {
-    color: C.goldLight,
+    color: C.navy,
     fontSize: 10,
-    fontWeight: "700",
+    fontWeight: "800",
   },
 
   // SECTION HEADERS
 
   sectionHeader: {
     marginHorizontal: 20,
-    marginTop: 29,
-    marginBottom: 5,
+    marginTop: 30,
+    marginBottom: 7,
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
@@ -852,9 +898,10 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: C.white,
-    fontSize: 17,
+    color: C.navyDark,
+    fontSize: 18,
     fontWeight: "900",
+    letterSpacing: -0.3,
   },
 
   sectionCaption: {
@@ -865,12 +912,12 @@ const styles = StyleSheet.create({
   },
 
   sectionIcon: {
-    width: 39,
-    height: 39,
-    borderRadius: 13,
-    backgroundColor: C.card2,
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: C.goldSoft,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#F0E4C6",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -881,14 +928,19 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginTop: 11,
     padding: 14,
-    borderRadius: 17,
-    backgroundColor: C.card,
+    borderRadius: 18,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    minHeight: 76,
+    minHeight: 77,
+    elevation: 2,
+    shadowColor: "#142B45",
+    shadowOpacity: 0.035,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
   },
 
   contactIcon: {
@@ -911,7 +963,7 @@ const styles = StyleSheet.create({
   },
 
   contactTitle: {
-    color: C.white,
+    color: C.navy,
     fontWeight: "900",
     fontSize: 12,
   },
@@ -923,22 +975,22 @@ const styles = StyleSheet.create({
   },
 
   recommendedTag: {
-    backgroundColor: "rgba(244,197,66,0.10)",
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    backgroundColor: C.goldSoft,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: 6,
   },
 
   recommendedText: {
-    color: C.gold,
+    color: "#A77A14",
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.4,
   },
 
   contactArrow: {
-    width: 32,
-    height: 32,
+    width: 33,
+    height: 33,
     borderRadius: 11,
     backgroundColor: C.card2,
     justifyContent: "center",
@@ -950,11 +1002,16 @@ const styles = StyleSheet.create({
   faqCard: {
     marginHorizontal: 20,
     marginTop: 11,
-    backgroundColor: C.card,
+    backgroundColor: C.white,
     borderRadius: 17,
     borderWidth: 1,
     borderColor: C.border,
     padding: 14,
+    elevation: 1,
+    shadowColor: C.navy,
+    shadowOpacity: 0.025,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
   },
 
   faqQuestion: {
@@ -965,6 +1022,37 @@ const styles = StyleSheet.create({
   },
 
   faqNumber: {
+    width: 31,
+    height: 31,
+    borderRadius: 10,
+    backgroundColor: C.card3,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  faqNumberActive: {
+    backgroundColor: C.goldSoft,
+  },
+
+  faqNumberText: {
+    color: C.muted,
+    fontSize: 9,
+    fontWeight: "900",
+  },
+
+  faqNumberTextActive: {
+    color: "#A77A14",
+  },
+
+  questionText: {
+    flex: 1,
+    color: C.navy,
+    fontSize: 11,
+    fontWeight: "800",
+    lineHeight: 18,
+  },
+
+  faqArrow: {
     width: 30,
     height: 30,
     borderRadius: 10,
@@ -973,31 +1061,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 
-  faqNumberText: {
-    color: C.gold,
-    fontSize: 9,
-    fontWeight: "900",
-  },
-
-  questionText: {
-    flex: 1,
-    color: C.white,
-    fontSize: 11,
-    fontWeight: "800",
-    lineHeight: 18,
-  },
-
-  faqArrow: {
-    width: 29,
-    height: 29,
-    borderRadius: 10,
-    backgroundColor: C.card2,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
   faqArrowActive: {
-    backgroundColor: C.gold,
+    backgroundColor: C.navy,
   },
 
   answerContainer: {
@@ -1010,7 +1075,7 @@ const styles = StyleSheet.create({
   },
 
   answerLine: {
-    width: 2,
+    width: 3,
     borderRadius: 3,
     backgroundColor: C.gold,
   },
@@ -1031,14 +1096,19 @@ const styles = StyleSheet.create({
   pageCard: {
     marginHorizontal: 20,
     padding: 13,
-    borderRadius: 16,
-    backgroundColor: C.card,
+    borderRadius: 17,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    minHeight: 70,
+    minHeight: 72,
+    elevation: 1,
+    shadowColor: C.navy,
+    shadowOpacity: 0.025,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
   },
 
   legalSpacer: {
@@ -1046,12 +1116,12 @@ const styles = StyleSheet.create({
   },
 
   pageIcon: {
-    width: 44,
-    height: 44,
+    width: 45,
+    height: 45,
     borderRadius: 14,
-    backgroundColor: C.card2,
+    backgroundColor: C.goldSoft,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#F0E5C8",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -1061,7 +1131,7 @@ const styles = StyleSheet.create({
   },
 
   pageTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1071,6 +1141,15 @@ const styles = StyleSheet.create({
     fontSize: 9,
     marginTop: 5,
     lineHeight: 14,
+  },
+
+  pageArrow: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    backgroundColor: C.card2,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   pressed: {
@@ -1084,26 +1163,31 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginTop: 25,
     padding: 17,
-    backgroundColor: C.card2,
-    borderRadius: 18,
+    backgroundColor: C.white,
+    borderRadius: 19,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#E9DFBF",
     flexDirection: "row",
     alignItems: "center",
     gap: 13,
+    elevation: 2,
+    shadowColor: "#B9A46D",
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 3 },
   },
 
   trustIcon: {
-    width: 46,
-    height: 46,
-    borderRadius: 14,
-    backgroundColor: "#29384B",
+    width: 47,
+    height: 47,
+    borderRadius: 15,
+    backgroundColor: C.goldSoft,
     alignItems: "center",
     justifyContent: "center",
   },
 
   trustTitle: {
-    color: C.white,
+    color: C.navy,
     fontWeight: "900",
     fontSize: 12,
   },
@@ -1119,7 +1203,7 @@ const styles = StyleSheet.create({
 
   footer: {
     paddingHorizontal: 20,
-    paddingTop: 28,
+    paddingTop: 29,
     paddingBottom: 15,
     alignItems: "center",
     marginTop: 10,
@@ -1132,18 +1216,19 @@ const styles = StyleSheet.create({
   },
 
   footerLogoIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: 10,
+    width: 32,
+    height: 32,
+    borderRadius: 11,
     backgroundColor: C.gold,
     justifyContent: "center",
     alignItems: "center",
   },
 
   footerTitle: {
-    color: C.gold,
+    color: C.navy,
     fontSize: 17,
     fontWeight: "900",
+    letterSpacing: -0.3,
   },
 
   footerText: {
@@ -1168,7 +1253,7 @@ const styles = StyleSheet.create({
   },
 
   footerLink: {
-    color: C.goldLight,
+    color: C.navy,
     fontSize: 10,
     fontWeight: "700",
   },
@@ -1180,7 +1265,7 @@ const styles = StyleSheet.create({
   },
 
   footerCopyright: {
-    color: "#64748B",
+    color: C.lightMuted,
     fontSize: 9,
     marginTop: 17,
   },

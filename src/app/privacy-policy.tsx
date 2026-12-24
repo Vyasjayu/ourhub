@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   Alert,
@@ -29,24 +28,34 @@ import {
   UserRound,
 } from "lucide-react-native";
 
-// Change this import path if your file is stored in a different folder.
 import { useLanguage } from "../../src/context/LanguageContext";
 
+// --------------------------------------------------
+// COLORS - WHITE PREMIUM THEME
+// --------------------------------------------------
+
 const COLORS = {
-  background: "#071321",
-  card: "#0C1623",
-  cardLight: "#121D2B",
-  gold: "#DFAE45",
-  goldLight: "#E7B94F",
+  background: "#F5F7FB",
+  card: "#FFFFFF",
+  cardLight: "#F8FAFC",
+  gold: "#C58D22",
+  goldLight: "#D8A43B",
   white: "#FFFFFF",
-  text: "#A5AFBD",
-  muted: "#687586",
-  border: "rgba(255,255,255,0.075)",
-  goldBorder: "rgba(223,174,69,0.22)",
-  green: "#42D99A",
+  text: "#172B45",
+  muted: "#68778B",
+  border: "#E5EAF1",
+  goldBorder: "#EBD9B5",
+  green: "#159B68",
+  navy: "#10243A",
+  softGold: "#FFF8E9",
+  softBlue: "#F1F5FA",
 };
 
 const SUPPORT_EMAIL = "support@ourhubservices.com";
+
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
 
 type PolicySection = {
   number: string;
@@ -55,6 +64,10 @@ type PolicySection = {
   paragraphs?: string[];
   bullets?: string[];
 };
+
+// --------------------------------------------------
+// ENGLISH CONTENT
+// --------------------------------------------------
 
 const EN = {
   heroBadge: "YOUR PRIVACY MATTERS",
@@ -204,6 +217,10 @@ const EN = {
   ],
 };
 
+// --------------------------------------------------
+// HINDI CONTENT
+// --------------------------------------------------
+
 const HI = {
   heroBadge: "आपकी गोपनीयता हमारे लिए महत्वपूर्ण है",
   heroTitle: "आपकी गोपनीयता की",
@@ -352,6 +369,10 @@ const HI = {
   ],
 };
 
+// --------------------------------------------------
+// SECTION CARD
+// --------------------------------------------------
+
 function SectionCard({
   section,
   expanded,
@@ -384,6 +405,7 @@ function SectionCard({
           <Text style={styles.sectionNumber}>
             {sectionLabel} {section.number}
           </Text>
+
           <Text style={styles.sectionTitle}>{section.title}</Text>
         </View>
 
@@ -396,7 +418,11 @@ function SectionCard({
           <ChevronDown
             size={17}
             color={expanded ? COLORS.gold : COLORS.muted}
-            style={expanded ? { transform: [{ rotate: "180deg" }] } : undefined}
+            style={
+              expanded
+                ? { transform: [{ rotate: "180deg" }] }
+                : undefined
+            }
           />
         </View>
       </Pressable>
@@ -412,6 +438,7 @@ function SectionCard({
           {section.bullets?.map((bullet, index) => (
             <View key={`b-${index}`} style={styles.bulletRow}>
               <View style={styles.bulletDot} />
+
               <Text style={[styles.bodyText, styles.bulletText]}>
                 {bullet}
               </Text>
@@ -423,10 +450,13 @@ function SectionCard({
   );
 }
 
+// --------------------------------------------------
+// MAIN SCREEN
+// --------------------------------------------------
+
 export default function PrivacyPolicyScreen() {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
-  // Reads the language selected in the app's global language context.
   const { language } = useLanguage();
   const isHindi = language === "hi";
   const t = isHindi ? HI : EN;
@@ -451,8 +481,8 @@ export default function PrivacyPolicyScreen() {
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
       <StatusBar
-        barStyle="light-content"
-        backgroundColor={COLORS.background}
+        barStyle="dark-content"
+        // backgroundColor={COLORS.background}
       />
 
       <ScrollView
@@ -466,7 +496,7 @@ export default function PrivacyPolicyScreen() {
 
         {/* Hero */}
         <LinearGradient
-          colors={["#172333", "#0C1724", "#080F18"]}
+          colors={["#FFFFFF", "#FFF9ED", "#F5F8FD"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.hero}
@@ -528,9 +558,7 @@ export default function PrivacyPolicyScreen() {
             </View>
           </View>
 
-          <Text style={styles.bodyText}>
-            {t.introText}
-          </Text>
+          <Text style={styles.bodyText}>{t.introText}</Text>
         </View>
 
         {/* Policy sections */}
@@ -560,7 +588,7 @@ export default function PrivacyPolicyScreen() {
 
         {/* Privacy support */}
         <LinearGradient
-          colors={["#192330", "#0D1621", "#0B131D"]}
+          colors={["#FFFFFF", "#FFF9EC", "#F8FAFD"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.supportCard}
@@ -587,7 +615,8 @@ export default function PrivacyPolicyScreen() {
               pressed && styles.emailButtonPressed,
             ]}
           >
-            <Mail size={17} color="#101010" strokeWidth={2.2} />
+            <Mail size={17} color="#FFFFFF" strokeWidth={2.2} />
+
             <Text style={styles.emailButtonText}>
               {t.supportButton}
             </Text>
@@ -612,7 +641,7 @@ export default function PrivacyPolicyScreen() {
         {/* Brand footer */}
         <View style={styles.brandCard}>
           <LinearGradient
-            colors={["rgba(223,174,69,0.15)", "rgba(223,174,69,0.04)"]}
+            colors={["#FFF4D9", "#FFFDF8"]}
             style={styles.brandIcon}
           >
             <Globe2 size={22} color={COLORS.gold} strokeWidth={1.8} />
@@ -632,20 +661,28 @@ export default function PrivacyPolicyScreen() {
   );
 }
 
+// --------------------------------------------------
+// STYLES - LIGHT PREMIUM THEME
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
   },
+
   screen: {
     flex: 1,
     backgroundColor: COLORS.background,
   },
+
   scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 24,
   },
+
+  // Background accents
   ambientGold: {
     position: "absolute",
     top: -50,
@@ -653,8 +690,9 @@ const styles = StyleSheet.create({
     width: 220,
     height: 220,
     borderRadius: 110,
-    backgroundColor: "rgba(223,174,69,0.045)",
+    backgroundColor: "rgba(223,174,69,0.07)",
   },
+
   ambientBlue: {
     position: "absolute",
     top: 570,
@@ -662,30 +700,39 @@ const styles = StyleSheet.create({
     width: 230,
     height: 230,
     borderRadius: 115,
-    backgroundColor: "rgba(59,130,246,0.035)",
+    backgroundColor: "rgba(59,130,246,0.045)",
   },
 
+  // Hero
   hero: {
     padding: 21,
     borderRadius: 28,
     borderWidth: 1,
     borderColor: COLORS.goldBorder,
     overflow: "hidden",
+    elevation: 2,
+    shadowColor: "#9A7B3E",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
   },
+
   heroTop: {
     alignItems: "flex-start",
     gap: 18,
   },
+
   heroIcon: {
     width: 58,
     height: 58,
     borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: COLORS.softGold,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.27)",
+    borderColor: COLORS.goldBorder,
   },
+
   heroBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -694,15 +741,17 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: "rgba(66,217,154,0.19)",
-    backgroundColor: "rgba(66,217,154,0.055)",
+    borderColor: "#CDEBDD",
+    backgroundColor: "#EFFAF4",
   },
+
   greenDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
     backgroundColor: COLORS.green,
   },
+
   heroBadgeText: {
     color: COLORS.green,
     fontSize: 9,
@@ -710,28 +759,33 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
     flexShrink: 1,
   },
+
   heroTitle: {
     marginTop: 22,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 31,
     fontWeight: "900",
     lineHeight: 39,
     letterSpacing: -0.8,
   },
+
   goldText: {
     color: COLORS.gold,
   },
+
   heroDescription: {
     marginTop: 12,
-    color: "#A2ADBB",
+    color: COLORS.muted,
     fontSize: 13,
     lineHeight: 23,
   },
+
   highlightRow: {
     flexDirection: "row",
     gap: 9,
     marginTop: 22,
   },
+
   highlightCard: {
     flex: 1,
     minHeight: 104,
@@ -742,15 +796,17 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     borderWidth: 1,
     borderColor: COLORS.border,
-    backgroundColor: "rgba(255,255,255,0.025)",
+    backgroundColor: "rgba(255,255,255,0.85)",
   },
+
   highlightTitle: {
     marginTop: 10,
-    color: "#E8EDF4",
+    color: COLORS.text,
     fontSize: 11,
     fontWeight: "800",
     textAlign: "center",
   },
+
   highlightCaption: {
     marginTop: 4,
     color: COLORS.muted,
@@ -758,6 +814,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 
+  // Introduction
   introCard: {
     marginTop: 22,
     padding: 18,
@@ -765,80 +822,100 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
+    elevation: 2,
+    shadowColor: "#24364B",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.045,
+    shadowRadius: 9,
   },
+
   headingRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     marginBottom: 16,
   },
+
   smallIcon: {
     width: 43,
     height: 43,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 14,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: COLORS.softGold,
   },
+
   headingTextWrap: {
     flex: 1,
   },
+
   eyebrow: {
     color: COLORS.gold,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1.3,
   },
+
   introTitle: {
     marginTop: 4,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 16,
     lineHeight: 23,
     fontWeight: "800",
   },
+
   bodyText: {
-    color: "#9AA6B5",
+    color: COLORS.muted,
     fontSize: 12,
     lineHeight: 21,
   },
-  inlineStrong: {
-    color: COLORS.white,
-    fontWeight: "800",
-  },
 
+  // Policy sections
   policyArea: {
     marginTop: 28,
   },
+
   policyHeading: {
     marginBottom: 16,
   },
+
   pageSectionTitle: {
     marginTop: 7,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 23,
     fontWeight: "900",
     letterSpacing: -0.4,
   },
+
   sectionHint: {
     marginTop: 6,
     color: COLORS.muted,
     fontSize: 11,
     lineHeight: 18,
   },
+
   accordionList: {
     gap: 11,
   },
+
   sectionCard: {
     overflow: "hidden",
     borderRadius: 21,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
+    elevation: 1,
+    shadowColor: "#24364B",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.035,
+    shadowRadius: 6,
   },
+
   sectionCardActive: {
-    borderColor: "rgba(223,174,69,0.32)",
-    backgroundColor: "#0E1927",
+    borderColor: COLORS.goldBorder,
+    backgroundColor: "#FFFEFB",
   },
+
   sectionHeader: {
     minHeight: 79,
     flexDirection: "row",
@@ -847,22 +924,26 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     gap: 11,
   },
+
   pressed: {
-    opacity: 0.8,
+    opacity: 0.75,
   },
+
   sectionIcon: {
     width: 43,
     height: 43,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.085)",
+    backgroundColor: COLORS.softGold,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.17)",
+    borderColor: "#F0E1C4",
   },
+
   sectionHeading: {
     flex: 1,
   },
+
   sectionNumber: {
     marginBottom: 5,
     color: COLORS.gold,
@@ -870,36 +951,42 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     letterSpacing: 1,
   },
+
   sectionTitle: {
-    color: "#F3F5F8",
+    color: COLORS.text,
     fontSize: 12,
     lineHeight: 19,
     fontWeight: "800",
   },
+
   chevronBox: {
     width: 29,
     height: 29,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 10,
-    backgroundColor: "rgba(255,255,255,0.025)",
+    backgroundColor: COLORS.softBlue,
   },
+
   chevronBoxActive: {
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: COLORS.softGold,
   },
+
   sectionContent: {
     paddingHorizontal: 16,
     paddingTop: 15,
     paddingBottom: 18,
     borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.06)",
+    borderTopColor: COLORS.border,
     gap: 12,
   },
+
   bulletRow: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 10,
   },
+
   bulletDot: {
     width: 6,
     height: 6,
@@ -907,10 +994,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
     backgroundColor: COLORS.gold,
   },
+
   bulletText: {
     flex: 1,
   },
 
+  // Support
   supportCard: {
     marginTop: 27,
     padding: 21,
@@ -918,32 +1007,42 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.goldBorder,
     overflow: "hidden",
+    elevation: 2,
+    shadowColor: "#9A7B3E",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
   },
+
   supportIcon: {
     width: 49,
     height: 49,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 16,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: COLORS.softGold,
   },
+
   supportEyebrow: {
     marginTop: 21,
   },
+
   supportTitle: {
     marginTop: 7,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 22,
     lineHeight: 31,
     fontWeight: "900",
     letterSpacing: -0.4,
   },
+
   supportDescription: {
     marginTop: 11,
-    color: "#A1ACBA",
+    color: COLORS.muted,
     fontSize: 12,
     lineHeight: 22,
   },
+
   emailButton: {
     minHeight: 51,
     marginTop: 20,
@@ -955,17 +1054,20 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     backgroundColor: COLORS.gold,
   },
+
   emailButtonPressed: {
     opacity: 0.82,
     transform: [{ scale: 0.985 }],
   },
+
   emailButtonText: {
-    color: "#111111",
+    color: "#FFFFFF",
     fontSize: 12,
     fontWeight: "900",
     textAlign: "center",
     flexShrink: 1,
   },
+
   supportEmail: {
     marginTop: 14,
     textAlign: "center",
@@ -974,6 +1076,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
+  // Status
   statusRow: {
     marginTop: 23,
     paddingTop: 18,
@@ -985,18 +1088,21 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 10,
   },
+
   statusLabel: {
     color: COLORS.muted,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 1.3,
   },
+
   updatedText: {
     marginTop: 7,
-    color: "#8793A2",
+    color: COLORS.muted,
     fontSize: 10,
     fontWeight: "600",
   },
+
   activeBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -1005,15 +1111,17 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: 25,
     borderWidth: 1,
-    borderColor: "rgba(66,217,154,0.15)",
-    backgroundColor: "rgba(66,217,154,0.045)",
+    borderColor: "#CDEBDD",
+    backgroundColor: "#EFFAF4",
   },
+
   activeText: {
     color: COLORS.green,
     fontSize: 9,
     fontWeight: "800",
   },
 
+  // Brand footer
   brandCard: {
     marginTop: 19,
     padding: 22,
@@ -1021,8 +1129,14 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 1,
     borderColor: COLORS.border,
-    backgroundColor: "#0A111A",
+    backgroundColor: COLORS.card,
+    elevation: 2,
+    shadowColor: "#24364B",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
   },
+
   brandIcon: {
     width: 48,
     height: 48,
@@ -1030,22 +1144,25 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.13)",
+    borderColor: COLORS.goldBorder,
   },
+
   brandName: {
     marginTop: 13,
-    color: COLORS.white,
+    color: COLORS.text,
     fontSize: 14,
     fontWeight: "900",
   },
+
   brandTagline: {
     marginTop: 6,
-    color: "#7B8797",
+    color: COLORS.muted,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.5,
     textAlign: "center",
   },
+
   brandDivider: {
     width: 45,
     height: 2,
@@ -1054,6 +1171,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.gold,
     opacity: 0.75,
   },
+
   brandCaption: {
     marginTop: 12,
     color: COLORS.muted,

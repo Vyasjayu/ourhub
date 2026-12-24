@@ -17,6 +17,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 
 import {
@@ -45,22 +46,35 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 
 // -------------------------------------
-// COLORS
+// PREMIUM WHITE THEME
 // -------------------------------------
 
 const C = {
-  bg: "#071321",
-  card: "#0D1B2B",
-  cardLight: "#12243A",
-  cardLighter: "#192E45",
-  gold: "#F4C542",
-  goldLight: "#FFD966",
+  bg: "#F7F8FC",
   white: "#FFFFFF",
-  text: "#DCE5F0",
+
+  card: "#FFFFFF",
+  cardLight: "#F8FAFC",
+  cardLighter: "#F1F5F9",
+
+  gold: "#D6A62E",
+  goldLight: "#F5D778",
+  goldSoft: "#FFF8E6",
+
+  navy: "#172B46",
+  navyLight: "#263D59",
+
+  text: "#172B46",
+  textSecondary: "#475569",
   muted: "#94A3B8",
-  border: "#203247",
-  green: "#22C55E",
-  input: "#091725",
+
+  border: "#E7ECF2",
+  input: "#F8FAFC",
+
+  green: "#16A36A",
+  greenSoft: "#EAF8F0",
+
+  red: "#DC5252",
 };
 
 // -------------------------------------
@@ -174,14 +188,18 @@ const SERVICES: Service[] = [
 // -------------------------------------
 
 export default function BookScreen() {
-  // Global language from app header
   const { language } = useLanguage();
+
   const hi = language === "hi";
 
-  const t = (en: string, hindi: string) => (hi ? hindi : en);
+  const t = (en: string, hindi: string) =>
+    hi ? hindi : en;
 
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const [selectedSubService, setSelectedSubService] = useState("");
+  const [selectedService, setSelectedService] =
+    useState<Service | null>(null);
+
+  const [selectedSubService, setSelectedSubService] =
+    useState("");
 
   const [dropdownType, setDropdownType] = useState<
     "service" | "subservice" | null
@@ -210,9 +228,9 @@ export default function BookScreen() {
       ? SERVICES
       : selectedSubServices;
 
-  // -----------------------------------
+  // -------------------------------------
   // SELECT SERVICE
-  // -----------------------------------
+  // -------------------------------------
 
   const selectService = (service: Service) => {
     setSelectedService(service);
@@ -225,9 +243,9 @@ export default function BookScreen() {
     setDropdownType(null);
   };
 
-  // -----------------------------------
-  // WHATSAPP BOOKING SUBMIT
-  // -----------------------------------
+  // -------------------------------------
+  // BOOKING SUBMISSION
+  // -------------------------------------
 
   const handleSubmit = async () => {
     if (submitting) return;
@@ -270,7 +288,10 @@ export default function BookScreen() {
     if (!location.trim()) {
       Alert.alert(
         t("Enter Location", "लोकेशन दर्ज करें"),
-        t("Please enter your service location.", "कृपया अपनी लोकेशन दर्ज करें।")
+        t(
+          "Please enter your service location.",
+          "कृपया अपनी लोकेशन दर्ज करें।"
+        )
       );
       return;
     }
@@ -278,14 +299,24 @@ export default function BookScreen() {
     if (!date.trim()) {
       Alert.alert(
         t("Enter Date", "तारीख दर्ज करें"),
-        t("Please enter your preferred date.", "कृपया पसंदीदा तारीख दर्ज करें।")
+        t(
+          "Please enter your preferred date.",
+          "कृपया पसंदीदा तारीख दर्ज करें।"
+        )
       );
       return;
     }
 
-    // ---------------------------------
-    // BOOKING MESSAGE
-    // ---------------------------------
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(date.trim())) {
+      Alert.alert(
+        t("Invalid Date", "गलत तारीख"),
+        t(
+          "Please enter date in DD/MM/YYYY format.",
+          "कृपया तारीख DD/MM/YYYY फॉर्मेट में दर्ज करें।"
+        )
+      );
+      return;
+    }
 
     const serviceName = hi
       ? selectedService.hindi
@@ -350,10 +381,6 @@ Thank you!
     const whatsappURL =
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    // ---------------------------------
-    // OPEN WHATSAPP
-    // ---------------------------------
-
     try {
       setSubmitting(true);
       await Linking.openURL(whatsappURL);
@@ -370,16 +397,23 @@ Thank you!
     }
   };
 
-  // -----------------------------------
+  // -------------------------------------
   // RENDER
-  // -----------------------------------
+  // -------------------------------------
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+    <SafeAreaView
+      style={styles.container}
+      edges={["top", "left", "right"]}
+    >
+      <StatusBar
+        barStyle="dark-content"
+        // backgroundColor={C.bg}
+        // translucent={false}
+      />
 
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={styles.keyboardContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
@@ -395,11 +429,14 @@ Thank you!
                 style={styles.backButton}
                 onPress={() => router.back()}
               >
-                <ArrowLeft size={20} color={C.white} />
+                <ArrowLeft size={20} color={C.navy} />
               </Pressable>
 
-              <View>
-                <Text style={styles.eyebrow}>OURHUB SERVICES</Text>
+              <View style={styles.headerTextWrap}>
+                <Text style={styles.eyebrow}>
+                  OURHUB SERVICES
+                </Text>
+
                 <Text style={styles.headerTitle}>
                   {t("Book a Service", "बुकिंग करें")}
                 </Text>
@@ -408,6 +445,7 @@ Thank you!
 
             <View style={styles.headerBadge}>
               <ShieldCheck size={14} color={C.green} />
+
               <Text style={styles.headerBadgeText}>
                 {t("Easy Booking", "आसान बुकिंग")}
               </Text>
@@ -420,12 +458,15 @@ Thank you!
             <View style={styles.introGlow} />
 
             <View style={styles.introIcon}>
-              <Sparkles size={23} color={C.gold} />
+              <Sparkles size={24} color={C.gold} />
             </View>
 
             <View style={styles.introContent}>
               <Text style={styles.introTitle}>
-                {t("Your Needs, Our Services", "आपकी जरूरत, हमारी सर्विस")}
+                {t(
+                  "Your Needs, Our Services",
+                  "आपकी जरूरत, हमारी सर्विस"
+                )}
               </Text>
 
               <Text style={styles.introDescription}>
@@ -452,6 +493,7 @@ Thank you!
 
             <View style={styles.requiredBadge}>
               <View style={styles.requiredDot} />
+
               <Text style={styles.requiredText}>
                 {t("Required", "अनिवार्य")}
               </Text>
@@ -461,8 +503,6 @@ Thank you!
           {/* FORM CARD */}
 
           <View style={styles.formCard}>
-            {/* MAIN SERVICE */}
-
             <FormLabel
               title={t("Main Service", "मुख्य सर्विस")}
               required
@@ -544,8 +584,8 @@ Thank you!
                         ? selectedSubLabel.hindi
                         : selectedSubLabel.label
                       : selectedService
-                      ? t("Choose a sub-service", "सब-सर्विस चुनें")
-                      : t("Select service first", "पहले सर्विस चुनें")}
+                        ? t("Choose a sub-service", "सब-सर्विस चुनें")
+                        : t("Select service first", "पहले सर्विस चुनें")}
                   </Text>
                 </View>
               </View>
@@ -647,7 +687,7 @@ Thank you!
               <MessageSquare
                 size={19}
                 color={C.gold}
-                style={{ marginTop: 3 }}
+                style={styles.textAreaIcon}
               />
 
               <TextInput
@@ -656,7 +696,7 @@ Thank you!
                   "Tell us more about your requirements...",
                   "अपनी जरूरत या काम के बारे में बताएं..."
                 )}
-                placeholderTextColor="#64748B"
+                placeholderTextColor={C.muted}
                 value={requirements}
                 onChangeText={setRequirements}
                 multiline
@@ -681,11 +721,11 @@ Thank you!
               disabled={submitting}
             >
               {submitting ? (
-                <ActivityIndicator color={C.bg} />
+                <ActivityIndicator color={C.white} />
               ) : (
                 <>
                   <View style={styles.submitIcon}>
-                    <MessageSquare size={18} color={C.bg} />
+                    <MessageSquare size={18} color={C.white} />
                   </View>
 
                   <Text style={styles.submitButtonText}>
@@ -696,7 +736,7 @@ Thank you!
                   </Text>
 
                   <View style={styles.submitArrow}>
-                    <ArrowRight size={18} color={C.bg} />
+                    <ArrowRight size={19} color={C.navy} />
                   </View>
                 </>
               )}
@@ -705,7 +745,7 @@ Thank you!
             {/* TRUST NOTE */}
 
             <View style={styles.secureNote}>
-              <ShieldCheck size={15} color={C.green} />
+              <ShieldCheck size={16} color={C.green} />
 
               <Text style={styles.secureText}>
                 {t(
@@ -720,12 +760,15 @@ Thank you!
 
           <View style={styles.helpCard}>
             <View style={styles.helpIcon}>
-              <Headset size={21} color={C.gold} />
+              <Headset size={22} color={C.gold} />
             </View>
 
             <View style={styles.helpContent}>
               <Text style={styles.helpTitle}>
-                {t("Need Help With Booking?", "बुकिंग में मदद चाहिए?")}
+                {t(
+                  "Need Help With Booking?",
+                  "बुकिंग में मदद चाहिए?"
+                )}
               </Text>
 
               <Text style={styles.helpDescription}>
@@ -740,20 +783,34 @@ Thank you!
               onPress={() => router.push("/(tabs)/help")}
               style={styles.helpArrow}
             >
-              <ArrowRight size={19} color={C.gold} />
+              <ArrowRight size={19} color={C.navy} />
             </Pressable>
           </View>
 
           {/* FOOTER */}
 
           <View style={styles.footer}>
-            <Text style={styles.footerBrand}>OurHub Services</Text>
+            <View style={styles.footerLogo}>
+              <Sparkles size={15} color={C.gold} />
+
+              <Text style={styles.footerBrand}>
+                OurHub Services
+              </Text>
+            </View>
+
             <Text style={styles.footerTagline}>
-              {t("All Services, One Hub.", "सभी सेवाएं, एक ही जगह।")}
+              {t(
+                "All Services, One Hub.",
+                "सभी सेवाएं, एक ही जगह।"
+              )}
+            </Text>
+
+            <Text style={styles.footerCopyright}>
+              © OurHub Services. All rights reserved.
             </Text>
           </View>
 
-          <View style={{ height: 25 }} />
+          <View style={styles.bottomSpace} />
         </ScrollView>
       </KeyboardAvoidingView>
 
@@ -776,7 +833,7 @@ Thank you!
             <View style={styles.modalHandle} />
 
             <View style={styles.modalHeader}>
-              <View>
+              <View style={styles.modalHeaderText}>
                 <Text style={styles.modalEyebrow}>
                   OURHUB SERVICES
                 </Text>
@@ -804,14 +861,15 @@ Thank you!
                 style={styles.modalClose}
                 onPress={() => setDropdownType(null)}
               >
-                <X size={20} color={C.white} />
+                <X size={20} color={C.navy} />
               </Pressable>
             </View>
 
             <ScrollView
               showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
               style={styles.modalOptions}
-              contentContainerStyle={{ paddingBottom: 15 }}
+              contentContainerStyle={styles.modalOptionsContent}
             >
               {dropdownOptions.map((item: any) => {
                 const isService = dropdownType === "service";
@@ -867,13 +925,13 @@ Thank you!
 
                     {active ? (
                       <View style={styles.optionCheck}>
-                        <Check size={15} color={C.bg} />
+                        <Check size={15} color={C.white} />
                       </View>
                     ) : (
                       <ChevronDown
-                        size={16}
+                        size={17}
                         color={C.muted}
-                        style={{ transform: [{ rotate: "-90deg" }] }}
+                        style={styles.optionChevron}
                       />
                     )}
                   </Pressable>
@@ -883,7 +941,7 @@ Thank you!
           </View>
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -901,7 +959,9 @@ function FormLabel({
   return (
     <Text style={styles.fieldLabel}>
       {title}
-      {required && <Text style={styles.requiredAsterisk}> *</Text>}
+      {required && (
+        <Text style={styles.requiredAsterisk}> *</Text>
+      )}
     </Text>
   );
 }
@@ -924,12 +984,14 @@ function InputField({
 }) {
   return (
     <View style={styles.inputContainer}>
-      <View style={styles.inputIcon}>{icon}</View>
+      <View style={styles.inputIcon}>
+        {icon}
+      </View>
 
       <TextInput
         {...props}
         style={styles.input}
-        placeholderTextColor="#64748B"
+        placeholderTextColor={C.muted}
         selectionColor={C.gold}
       />
     </View>
@@ -946,32 +1008,49 @@ const styles = StyleSheet.create({
     backgroundColor: C.bg,
   },
 
+  keyboardContainer: {
+    flex: 1,
+    backgroundColor: C.bg,
+  },
+
   scrollContent: {
-    paddingBottom: 10,
+    flexGrow: 1,
+    paddingBottom: 30,
+    backgroundColor: C.bg,
   },
 
   // HEADER
 
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 19,
+    paddingHorizontal: 19,
+    paddingTop: 10,
+    paddingBottom: 20,
+    backgroundColor: C.white,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    borderBottomWidth: 1,
+    borderBottomColor: C.border,
+    gap: 8,
   },
 
   headerLeft: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: 13,
+    gap: 12,
+    minWidth: 0,
+  },
+
+  headerTextWrap: {
+    flexShrink: 1,
   },
 
   backButton: {
     width: 43,
     height: 43,
     borderRadius: 14,
-    backgroundColor: C.card,
+    backgroundColor: "#F3F6FA",
     borderWidth: 1,
     borderColor: C.border,
     alignItems: "center",
@@ -982,13 +1061,13 @@ const styles = StyleSheet.create({
     color: C.gold,
     fontSize: 9,
     fontWeight: "900",
-    letterSpacing: 1.7,
+    letterSpacing: 1.6,
     marginBottom: 5,
   },
 
   headerTitle: {
-    color: C.white,
-    fontSize: 21,
+    color: C.navy,
+    fontSize: 20,
     fontWeight: "900",
   },
 
@@ -996,12 +1075,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    paddingHorizontal: 10,
+    paddingHorizontal: 9,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "rgba(34,197,94,0.08)",
+    backgroundColor: C.greenSoft,
     borderWidth: 1,
-    borderColor: "rgba(34,197,94,0.2)",
+    borderColor: "#D3EFDF",
+    flexShrink: 0,
   },
 
   headerBadgeText: {
@@ -1013,17 +1093,27 @@ const styles = StyleSheet.create({
   // INTRO
 
   introCard: {
-    marginHorizontal: 18,
+    marginHorizontal: 17,
+    marginTop: 19,
     marginBottom: 25,
-    backgroundColor: "#102238",
+    backgroundColor: C.white,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "#35465B",
+    borderColor: "#F0E4C8",
     padding: 16,
     flexDirection: "row",
     alignItems: "center",
     gap: 13,
     overflow: "hidden",
+
+    shadowColor: "#9CA3AF",
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    elevation: 2,
   },
 
   introGlow: {
@@ -1031,20 +1121,20 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 60,
-    backgroundColor: "rgba(244,197,66,0.06)",
+    backgroundColor: "rgba(214,166,46,0.08)",
     right: -40,
     top: -60,
   },
 
   introIcon: {
-    width: 47,
-    height: 47,
+    width: 48,
+    height: 48,
     borderRadius: 15,
-    backgroundColor: "#26364B",
+    backgroundColor: C.goldSoft,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#3A4A5E",
+    borderColor: "#F0E3C1",
   },
 
   introContent: {
@@ -1052,13 +1142,13 @@ const styles = StyleSheet.create({
   },
 
   introTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 13,
     fontWeight: "900",
   },
 
   introDescription: {
-    color: C.muted,
+    color: C.textSecondary,
     fontSize: 10,
     lineHeight: 16,
     marginTop: 5,
@@ -1072,18 +1162,19 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 8,
   },
 
   formEyebrow: {
     color: C.gold,
     fontSize: 8,
     fontWeight: "900",
-    letterSpacing: 1.4,
+    letterSpacing: 1.5,
     marginBottom: 5,
   },
 
   formTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 19,
     fontWeight: "900",
   },
@@ -1092,9 +1183,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    paddingHorizontal: 9,
+    paddingHorizontal: 10,
     paddingVertical: 7,
-    backgroundColor: C.card,
+    backgroundColor: C.white,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: C.border,
@@ -1108,7 +1199,7 @@ const styles = StyleSheet.create({
   },
 
   requiredText: {
-    color: C.muted,
+    color: C.textSecondary,
     fontSize: 9,
     fontWeight: "700",
   },
@@ -1116,16 +1207,25 @@ const styles = StyleSheet.create({
   // FORM CARD
 
   formCard: {
-    marginHorizontal: 16,
-    backgroundColor: C.card,
+    marginHorizontal: 15,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: 22,
     padding: 16,
+
+    shadowColor: "#64748B",
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    elevation: 2,
   },
 
   fieldLabel: {
-    color: "#E2E8F0",
+    color: C.navy,
     fontSize: 11,
     fontWeight: "800",
     marginTop: 17,
@@ -1147,7 +1247,7 @@ const styles = StyleSheet.create({
   // DROPDOWN
 
   dropdown: {
-    minHeight: 61,
+    minHeight: 62,
     backgroundColor: C.input,
     borderWidth: 1,
     borderColor: C.border,
@@ -1159,12 +1259,12 @@ const styles = StyleSheet.create({
   },
 
   dropdownSelected: {
-    borderColor: "rgba(244,197,66,0.65)",
-    backgroundColor: "#0C1C2D",
+    borderColor: "#E5C56F",
+    backgroundColor: "#FFFCF5",
   },
 
   dropdownDisabled: {
-    opacity: 0.48,
+    opacity: 0.5,
   },
 
   dropdownLeft: {
@@ -1172,19 +1272,21 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
+    minWidth: 0,
   },
 
   dropdownIcon: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     borderRadius: 12,
-    backgroundColor: "#172B40",
+    backgroundColor: C.goldSoft,
     alignItems: "center",
     justifyContent: "center",
   },
 
   dropdownTextWrap: {
     flex: 1,
+    minWidth: 0,
   },
 
   dropdownHint: {
@@ -1196,20 +1298,20 @@ const styles = StyleSheet.create({
   },
 
   dropdownText: {
-    color: C.white,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "700",
   },
 
   placeholder: {
-    color: "#64748B",
+    color: C.muted,
     fontWeight: "500",
   },
 
   // INPUTS
 
   inputContainer: {
-    minHeight: 54,
+    minHeight: 55,
     backgroundColor: C.input,
     borderWidth: 1,
     borderColor: C.border,
@@ -1221,18 +1323,19 @@ const styles = StyleSheet.create({
   },
 
   inputIcon: {
-    width: 32,
-    height: 32,
+    width: 34,
+    height: 34,
     borderRadius: 10,
-    backgroundColor: "#172B40",
+    backgroundColor: C.goldSoft,
     alignItems: "center",
     justifyContent: "center",
   },
 
   input: {
     flex: 1,
-    color: C.white,
-    fontSize: 11,
+    minWidth: 0,
+    color: C.navy,
+    fontSize: 12,
     paddingVertical: 13,
   },
 
@@ -1250,11 +1353,15 @@ const styles = StyleSheet.create({
     gap: 11,
   },
 
+  textAreaIcon: {
+    marginTop: 3,
+  },
+
   textArea: {
     flex: 1,
     minHeight: 90,
-    color: C.white,
-    fontSize: 11,
+    color: C.navy,
+    fontSize: 12,
     lineHeight: 19,
     padding: 0,
   },
@@ -1269,7 +1376,7 @@ const styles = StyleSheet.create({
   // SUBMIT BUTTON
 
   submitButton: {
-    minHeight: 56,
+    minHeight: 57,
     backgroundColor: C.gold,
     borderRadius: 15,
     marginTop: 24,
@@ -1278,28 +1385,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    elevation: 5,
+
     shadowColor: C.gold,
-    shadowOpacity: 0.2,
-    shadowRadius: 9,
+    shadowOpacity: 0.23,
+    shadowRadius: 10,
     shadowOffset: {
       width: 0,
-      height: 3,
+      height: 4,
     },
+    elevation: 4,
   },
 
   submitIcon: {
-    width: 35,
-    height: 35,
+    width: 36,
+    height: 36,
     borderRadius: 11,
-    backgroundColor: "rgba(7,19,33,0.1)",
+    backgroundColor: "rgba(23,43,70,0.13)",
     alignItems: "center",
     justifyContent: "center",
   },
 
   submitButtonText: {
     flex: 1,
-    color: C.bg,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "900",
     textAlign: "center",
@@ -1307,8 +1415,8 @@ const styles = StyleSheet.create({
   },
 
   submitArrow: {
-    width: 37,
-    height: 37,
+    width: 38,
+    height: 38,
     borderRadius: 11,
     backgroundColor: C.goldLight,
     alignItems: "center",
@@ -1334,7 +1442,7 @@ const styles = StyleSheet.create({
   },
 
   secureText: {
-    color: C.muted,
+    color: C.textSecondary,
     fontSize: 9,
     flex: 1,
     lineHeight: 14,
@@ -1343,23 +1451,32 @@ const styles = StyleSheet.create({
   // HELP CARD
 
   helpCard: {
-    marginHorizontal: 18,
+    marginHorizontal: 17,
     marginTop: 22,
-    padding: 14,
-    backgroundColor: "#102238",
+    padding: 15,
+    backgroundColor: C.white,
     borderRadius: 18,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     borderWidth: 1,
     borderColor: C.border,
+
+    shadowColor: "#64748B",
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    elevation: 2,
   },
 
   helpIcon: {
-    width: 43,
-    height: 43,
+    width: 45,
+    height: 45,
     borderRadius: 14,
-    backgroundColor: "#26364B",
+    backgroundColor: C.goldSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1369,23 +1486,23 @@ const styles = StyleSheet.create({
   },
 
   helpTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "900",
   },
 
   helpDescription: {
-    color: C.muted,
+    color: C.textSecondary,
     fontSize: 9,
     lineHeight: 15,
     marginTop: 5,
   },
 
   helpArrow: {
-    width: 35,
-    height: 35,
+    width: 36,
+    height: 36,
     borderRadius: 11,
-    backgroundColor: "#26364B",
+    backgroundColor: C.goldSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1395,22 +1512,39 @@ const styles = StyleSheet.create({
   footer: {
     alignItems: "center",
     marginTop: 25,
-    paddingTop: 17,
+    paddingTop: 19,
     borderTopWidth: 1,
     borderTopColor: C.border,
   },
 
+  footerLogo: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+  },
+
   footerBrand: {
-    color: C.white,
-    fontSize: 12,
+    color: C.navy,
+    fontSize: 13,
     fontWeight: "900",
     letterSpacing: 0.3,
   },
 
   footerTagline: {
     color: C.gold,
+    fontSize: 10,
+    fontWeight: "700",
+    marginTop: 6,
+  },
+
+  footerCopyright: {
+    color: C.muted,
     fontSize: 9,
-    marginTop: 5,
+    marginTop: 9,
+  },
+
+  bottomSpace: {
+    height: 25,
   },
 
   // MODAL
@@ -1418,11 +1552,11 @@ const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0,0,0,0.72)",
+    backgroundColor: "rgba(15,23,42,0.48)",
   },
 
   modalSheet: {
-    backgroundColor: "#0D1B2B",
+    backgroundColor: C.white,
     borderTopLeftRadius: 27,
     borderTopRightRadius: 27,
     borderWidth: 1,
@@ -1431,13 +1565,22 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 25,
     maxHeight: "82%",
+
+    shadowColor: "#000000",
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    shadowOffset: {
+      width: 0,
+      height: -5,
+    },
+    elevation: 12,
   },
 
   modalHandle: {
     width: 42,
     height: 4,
     borderRadius: 5,
-    backgroundColor: "#536477",
+    backgroundColor: "#CBD5E1",
     alignSelf: "center",
     marginBottom: 20,
   },
@@ -1447,6 +1590,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 18,
+    gap: 10,
+  },
+
+  modalHeaderText: {
+    flex: 1,
   },
 
   modalEyebrow: {
@@ -1458,20 +1606,20 @@ const styles = StyleSheet.create({
   },
 
   modalTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 19,
     fontWeight: "900",
   },
 
   modalSubtitle: {
-    color: C.muted,
+    color: C.textSecondary,
     fontSize: 10,
     marginTop: 5,
   },
 
   modalClose: {
-    width: 38,
-    height: 38,
+    width: 39,
+    height: 39,
     borderRadius: 12,
     backgroundColor: C.cardLight,
     alignItems: "center",
@@ -1484,12 +1632,16 @@ const styles = StyleSheet.create({
     maxHeight: 430,
   },
 
+  modalOptionsContent: {
+    paddingBottom: 20,
+  },
+
   option: {
-    minHeight: 59,
+    minHeight: 61,
     paddingHorizontal: 11,
     marginBottom: 9,
     borderRadius: 14,
-    backgroundColor: C.input,
+    backgroundColor: C.cardLight,
     borderWidth: 1,
     borderColor: C.border,
     flexDirection: "row",
@@ -1498,12 +1650,12 @@ const styles = StyleSheet.create({
   },
 
   optionActive: {
-    borderColor: C.gold,
-    backgroundColor: "#172B40",
+    borderColor: "#E5C56F",
+    backgroundColor: "#FFFCF4",
   },
 
   optionPressed: {
-    opacity: 0.8,
+    opacity: 0.75,
   },
 
   optionLeft: {
@@ -1511,47 +1663,57 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
+    minWidth: 0,
   },
 
   optionIcon: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     borderRadius: 12,
-    backgroundColor: "#26364B",
+    backgroundColor: C.white,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+    borderColor: C.border,
   },
 
   optionIconActive: {
-    backgroundColor: "rgba(244,197,66,0.13)",
+    backgroundColor: C.goldSoft,
+    borderColor: "#F0E3C1",
   },
 
   optionBullet: {
-    width: 35,
-    height: 35,
+    width: 36,
+    height: 36,
     borderRadius: 11,
-    backgroundColor: "#26364B",
+    backgroundColor: C.white,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+    borderColor: C.border,
   },
 
   optionText: {
-    color: C.text,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "700",
     flex: 1,
   },
 
   optionTextActive: {
-    color: C.goldLight,
+    color: "#A77B17",
   },
 
   optionCheck: {
-    width: 25,
-    height: 25,
+    width: 26,
+    height: 26,
     borderRadius: 9,
     backgroundColor: C.gold,
     alignItems: "center",
     justifyContent: "center",
+  },
+
+  optionChevron: {
+    transform: [{ rotate: "-90deg" }],
   },
 });

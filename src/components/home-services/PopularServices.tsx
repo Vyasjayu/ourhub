@@ -58,6 +58,26 @@ type PopularServicesProps = {
 };
 
 /* =========================================================
+   THEME
+========================================================= */
+
+const COLORS = {
+  background: "#F6F7FB",
+  surface: "#FFFFFF",
+  surfaceSoft: "#FBF8F0",
+  text: "#172B45",
+  textSecondary: "#64748B",
+  muted: "#8994A5",
+  gold: "#B88722",
+  goldDark: "#A87818",
+  goldSoft: "#FBF5E7",
+  border: "#E7EAF0",
+  green: "#26966B",
+  greenSoft: "#EAF7F0",
+  overlay: "rgba(15, 23, 42, 0.42)",
+};
+
+/* =========================================================
    IMAGES
 ========================================================= */
 
@@ -83,41 +103,13 @@ const DEFAULT_SERVICE_IMAGE =
 ========================================================= */
 
 const categories: CategoryItem[] = [
-  {
-    id: "all",
-    title: "All Services",
-    hindiTitle: "सभी सेवाएँ",
-  },
-  {
-    id: "ac-repair",
-    title: "AC Services",
-    hindiTitle: "AC सर्विस",
-  },
-  {
-    id: "electrician",
-    title: "Electrician",
-    hindiTitle: "इलेक्ट्रीशियन",
-  },
-  {
-    id: "plumber",
-    title: "Plumbing",
-    hindiTitle: "प्लंबिंग",
-  },
-  {
-    id: "cleaning",
-    title: "Cleaning",
-    hindiTitle: "सफाई",
-  },
-  {
-    id: "carpenter",
-    title: "Carpenter",
-    hindiTitle: "कारपेंटर",
-  },
-  {
-    id: "painting",
-    title: "Painting",
-    hindiTitle: "पेंटिंग",
-  },
+  { id: "all", title: "All Services", hindiTitle: "सभी सेवाएँ" },
+  { id: "ac-repair", title: "AC Services", hindiTitle: "AC सर्विस" },
+  { id: "electrician", title: "Electrician", hindiTitle: "इलेक्ट्रीशियन" },
+  { id: "plumber", title: "Plumbing", hindiTitle: "प्लंबिंग" },
+  { id: "cleaning", title: "Cleaning", hindiTitle: "सफाई" },
+  { id: "carpenter", title: "Carpenter", hindiTitle: "कारपेंटर" },
+  { id: "painting", title: "Painting", hindiTitle: "पेंटिंग" },
   {
     id: "appliance-repair",
     title: "Appliance Repair",
@@ -417,10 +409,6 @@ export default function PopularServices({
     });
   }, [activeCategory, localSearch]);
 
-  /* =====================================================
-     HELPERS
-  ===================================================== */
-
   const getImage = (item: ServiceItem): ImageSourcePropType => {
     return (
       SERVICE_IMAGES[item.imageKey] ??
@@ -436,21 +424,13 @@ export default function PopularServices({
   const getDescription = (item: ServiceItem) =>
     isHindi ? item.hindiDescription : item.description;
 
-  /* =====================================================
-     BOOKING
-  ===================================================== */
-
   const openBooking = (item: ServiceItem) => {
     setSheetVisible(false);
 
     const serviceName = getTitle(item);
 
     if (onSelectService) {
-      onSelectService(
-        item.categoryId,
-        item.id,
-        serviceName
-      );
+      onSelectService(item.categoryId, item.id, serviceName);
       return;
     }
 
@@ -465,10 +445,6 @@ export default function PopularServices({
     } as never);
   };
 
-  /* =====================================================
-     OPEN ALL
-  ===================================================== */
-
   const openAllServices = () => {
     setLocalSearch(search);
     setActiveCategory("all");
@@ -476,19 +452,14 @@ export default function PopularServices({
     onMoreClick?.();
   };
 
-  /* =====================================================
-     UI
-  ===================================================== */
-
   return (
     <View style={styles.container}>
-
       {/* SECTION HEADER */}
 
       <View style={styles.headingRow}>
         <View style={styles.headingLeft}>
           <View style={styles.headingIcon}>
-            <Sparkles size={18} color="#E9BD58" />
+            <Sparkles size={18} color={COLORS.gold} />
           </View>
 
           <View style={styles.headingTextWrap}>
@@ -516,8 +487,7 @@ export default function PopularServices({
           <Text style={styles.viewAllText}>
             {isHindi ? "सभी देखें" : "View All"}
           </Text>
-
-          <ArrowRight size={15} color="#E9BD58" />
+          <ArrowRight size={15} color={COLORS.gold} />
         </Pressable>
       </View>
 
@@ -532,9 +502,7 @@ export default function PopularServices({
             onPress={() => openBooking(item)}
             style={({ pressed }) => [
               styles.popularCard,
-              {
-                width: Math.max(0, (width - 52) / 2),
-              },
+              { width: Math.max(0, (width - 52) / 2) },
               pressed && styles.cardPressed,
             ]}
           >
@@ -546,20 +514,19 @@ export default function PopularServices({
               />
 
               <LinearGradient
-                colors={["transparent", "rgba(5, 11, 20, 0.52)"]}
+                colors={["transparent", "rgba(15, 23, 42, 0.42)"]}
                 style={styles.imageGradient}
               />
 
               <View style={styles.popularBadge}>
-                <Sparkles size={9} color="#17130A" />
-
+                <Sparkles size={9} color="#5C4210" />
                 <Text style={styles.popularBadgeText}>
                   {isHindi ? "लोकप्रिय" : "POPULAR"}
                 </Text>
               </View>
 
               <View style={styles.imageArrow}>
-                <ArrowRight size={14} color="#F4CB70" />
+                <ArrowRight size={14} color={COLORS.gold} />
               </View>
             </View>
 
@@ -576,8 +543,7 @@ export default function PopularServices({
                 <Text style={styles.bookText}>
                   {isHindi ? "सेवा बुक करें" : "Book Service"}
                 </Text>
-
-                <ChevronRight size={15} color="#E9BD58" />
+                <ChevronRight size={15} color={COLORS.gold} />
               </View>
             </View>
           </Pressable>
@@ -594,9 +560,6 @@ export default function PopularServices({
         onRequestClose={() => setSheetVisible(false)}
       >
         <View style={styles.modalRoot}>
-
-          {/* BACKDROP */}
-
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={isHindi ? "बंद करें" : "Close"}
@@ -604,14 +567,10 @@ export default function PopularServices({
             onPress={() => setSheetVisible(false)}
           />
 
-          {/* SHEET */}
-
           <View
             style={[
               styles.sheet,
-              {
-                height: Math.min(height * 0.91, 760),
-              },
+              { height: Math.min(height * 0.91, 760) },
             ]}
           >
             <View style={styles.sheetHandle} />
@@ -644,14 +603,14 @@ export default function PopularServices({
                   pressed && styles.pressed,
                 ]}
               >
-                <X size={19} color="#E8EDF5" />
+                <X size={19} color={COLORS.text} />
               </Pressable>
             </View>
 
             {/* SEARCH */}
 
             <View style={styles.searchBox}>
-              <Search size={18} color="#8F9BAE" />
+              <Search size={18} color={COLORS.muted} />
 
               <TextInput
                 value={localSearch}
@@ -661,7 +620,7 @@ export default function PopularServices({
                     ? "सेवा खोजें..."
                     : "Search for a service..."
                 }
-                placeholderTextColor="#78869B"
+                placeholderTextColor={COLORS.muted}
                 style={styles.searchInput}
                 returnKeyType="search"
                 autoCorrect={false}
@@ -676,7 +635,7 @@ export default function PopularServices({
                   onPress={() => setLocalSearch("")}
                   hitSlop={10}
                 >
-                  <X size={16} color="#9AA6B7" />
+                  <X size={16} color={COLORS.muted} />
                 </Pressable>
               )}
             </View>
@@ -684,7 +643,7 @@ export default function PopularServices({
             {/* CATEGORY HEADER */}
 
             <View style={styles.filterHeading}>
-              <SlidersHorizontal size={14} color="#D9B257" />
+              <SlidersHorizontal size={14} color={COLORS.gold} />
 
               <Text style={styles.filterHeadingText}>
                 {isHindi ? "कैटेगरी के अनुसार चुनें" : "FILTER BY CATEGORY"}
@@ -708,7 +667,9 @@ export default function PopularServices({
                       key={category.id}
                       accessibilityRole="button"
                       accessibilityState={{ selected }}
-                      onPress={() => setActiveCategory(category.id)}
+                      onPress={() => {
+                        setActiveCategory(category.id);
+                      }}
                       style={({ pressed }) => [
                         styles.categoryChip,
                         selected && styles.categoryChipActive,
@@ -718,7 +679,7 @@ export default function PopularServices({
                       {selected && (
                         <CheckCircle2
                           size={13}
-                          color="#17130A"
+                          color="#FFFFFF"
                           strokeWidth={2.7}
                         />
                       )}
@@ -796,7 +757,6 @@ export default function PopularServices({
 
                       <View style={styles.availableRow}>
                         <View style={styles.availableDot} />
-
                         <Text style={styles.availableText}>
                           {isHindi
                             ? "बुकिंग उपलब्ध है"
@@ -806,14 +766,14 @@ export default function PopularServices({
                     </View>
 
                     <View style={styles.listArrow}>
-                      <ChevronRight size={17} color="#E9BD58" />
+                      <ChevronRight size={17} color={COLORS.gold} />
                     </View>
                   </Pressable>
                 ))
               ) : (
                 <View style={styles.emptyState}>
                   <View style={styles.emptyIcon}>
-                    <Search size={24} color="#E9BD58" />
+                    <Search size={24} color={COLORS.gold} />
                   </View>
 
                   <Text style={styles.emptyTitle}>
@@ -864,7 +824,7 @@ export default function PopularServices({
 
               <ChevronDown
                 size={17}
-                color="#17130A"
+                color="#FFFFFF"
                 strokeWidth={2.8}
               />
             </Pressable>
@@ -883,16 +843,16 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 20,
-    backgroundColor: "#071321",
+    paddingTop: 14,
+    paddingBottom: 22,
+    backgroundColor: COLORS.background,
   },
 
   headingRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 16,
+    marginBottom: 17,
     gap: 8,
   },
 
@@ -904,12 +864,12 @@ const styles = StyleSheet.create({
   },
 
   headingIcon: {
-    width: 41,
-    height: 41,
-    borderRadius: 13,
-    backgroundColor: "#211D12",
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: COLORS.goldSoft,
     borderWidth: 1,
-    borderColor: "#514326",
+    borderColor: "#F0E2C2",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -919,15 +879,15 @@ const styles = StyleSheet.create({
   },
 
   eyebrow: {
-    color: "#D8B65F",
+    color: COLORS.goldDark,
     fontSize: 8,
-    letterSpacing: 1.5,
+    letterSpacing: 1.4,
     fontWeight: "800",
     marginBottom: 3,
   },
 
   heading: {
-    color: "#F5F7FB",
+    color: COLORS.text,
     fontSize: 20,
     fontWeight: "800",
     letterSpacing: -0.5,
@@ -941,13 +901,13 @@ const styles = StyleSheet.create({
     gap: 5,
     paddingHorizontal: 11,
     borderRadius: 11,
-    backgroundColor: "#171C23",
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: "#383324",
+    borderColor: "#EADBB9",
   },
 
   viewAllText: {
-    color: "#E9BD58",
+    color: COLORS.goldDark,
     fontSize: 11,
     fontWeight: "800",
   },
@@ -956,26 +916,31 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 11,
+    rowGap: 12,
   },
 
   popularCard: {
     overflow: "hidden",
     borderRadius: 17,
-    backgroundColor: "#0D1A2A",
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: "#243246",
+    borderColor: COLORS.border,
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.055,
+    shadowRadius: 9,
+    elevation: 2,
   },
 
   cardPressed: {
-    opacity: 0.82,
+    opacity: 0.86,
     transform: [{ scale: 0.985 }],
   },
 
   imageWrap: {
     height: 110,
     width: "100%",
-    backgroundColor: "#152236",
+    backgroundColor: "#EDF0F4",
     position: "relative",
   },
 
@@ -996,13 +961,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#E9BD58",
+    backgroundColor: "#F5D991",
     paddingHorizontal: 7,
     borderRadius: 7,
   },
 
   popularBadgeText: {
-    color: "#17130A",
+    color: "#5C4210",
     fontSize: 7.5,
     fontWeight: "900",
     letterSpacing: 0.4,
@@ -1012,31 +977,31 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 8,
     bottom: 8,
-    width: 27,
-    height: 27,
+    width: 28,
+    height: 28,
     borderRadius: 9,
-    backgroundColor: "#0B1522",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#5D4A25",
+    borderColor: "#F0DCA9",
     alignItems: "center",
     justifyContent: "center",
   },
 
   popularCardContent: {
     paddingHorizontal: 10,
-    paddingTop: 10,
-    paddingBottom: 11,
+    paddingTop: 11,
+    paddingBottom: 12,
   },
 
   serviceTitle: {
-    color: "#F5F7FB",
+    color: COLORS.text,
     fontSize: 13,
     fontWeight: "800",
     marginBottom: 4,
   },
 
   serviceDescription: {
-    color: "#9AA8BB",
+    color: COLORS.textSecondary,
     fontSize: 9.5,
     lineHeight: 14,
     minHeight: 28,
@@ -1046,58 +1011,65 @@ const styles = StyleSheet.create({
     marginTop: 9,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: "#263448",
+    borderTopColor: "#EEF0F4",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
 
   bookText: {
-    color: "#E9BD58",
+    color: COLORS.goldDark,
     fontSize: 10.5,
     fontWeight: "800",
   },
 
+  /* MODAL */
+
   modalRoot: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0,0,0,0.4)",
+    backgroundColor: COLORS.overlay,
   },
 
   backdrop: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(1,5,11,0.78)",
+    backgroundColor: "rgba(15, 23, 42, 0.30)",
   },
 
   sheet: {
     width: "100%",
     alignSelf: "center",
-    backgroundColor: "#071321",
+    backgroundColor: "#FFFFFF",
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     borderTopWidth: 1,
-    borderColor: "#344153",
-    paddingTop: 8,
+    borderColor: COLORS.border,
+    paddingTop: 9,
     paddingHorizontal: 15,
-    paddingBottom: 9,
+    paddingBottom: 10,
     overflow: "hidden",
     flexDirection: "column",
+    shadowColor: "#172B45",
+    shadowOffset: { width: 0, height: -5 },
+    shadowOpacity: 0.10,
+    shadowRadius: 16,
+    elevation: 15,
   },
 
   sheetHandle: {
     width: 38,
     height: 4,
     borderRadius: 4,
-    backgroundColor: "#536176",
+    backgroundColor: "#D5DAE3",
     alignSelf: "center",
-    marginBottom: 11,
+    marginBottom: 12,
   },
 
   sheetHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
+    marginBottom: 12,
   },
 
   sheetTitleWrap: {
@@ -1105,69 +1077,69 @@ const styles = StyleSheet.create({
   },
 
   sheetEyebrow: {
-    color: "#D8B65F",
+    color: COLORS.goldDark,
     fontSize: 7.5,
     fontWeight: "900",
     letterSpacing: 1.7,
-    marginBottom: 2,
+    marginBottom: 3,
   },
 
   sheetTitle: {
-    color: "#F6F8FC",
+    color: COLORS.text,
     fontSize: 20,
     fontWeight: "900",
     letterSpacing: -0.5,
   },
 
   sheetSubtitle: {
-    color: "#8796AA",
+    color: COLORS.muted,
     fontSize: 9.5,
-    marginTop: 2,
+    marginTop: 3,
   },
 
   closeButton: {
     width: 36,
     height: 36,
     borderRadius: 11,
-    backgroundColor: "#152235",
+    backgroundColor: "#F3F5F8",
     borderWidth: 1,
-    borderColor: "#334258",
+    borderColor: COLORS.border,
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 9,
   },
 
   searchBox: {
-    height: 44,
+    height: 45,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    paddingHorizontal: 11,
-    backgroundColor: "#101E30",
+    paddingHorizontal: 12,
+    backgroundColor: "#F7F8FA",
     borderWidth: 1,
-    borderColor: "#2C3C52",
+    borderColor: COLORS.border,
     borderRadius: 12,
-    marginBottom: 9,
+    marginBottom: 10,
   },
 
   searchInput: {
     flex: 1,
     height: "100%",
     paddingVertical: 0,
-    color: "#F4F6FA",
+    color: COLORS.text,
     fontSize: 12.5,
   },
 
   filterHeading: {
-    height: 18,
+    height: 19,
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    marginBottom: 4,
+    marginBottom: 5,
   },
 
   filterHeadingText: {
-    color: "#BFC9D7",
+    color: COLORS.textSecondary,
     fontSize: 8.5,
     fontWeight: "900",
     letterSpacing: 0.9,
@@ -1175,8 +1147,8 @@ const styles = StyleSheet.create({
 
   categoryWrapper: {
     width: "100%",
-    height: 35,
-    marginBottom: 7,
+    height: 36,
+    marginBottom: 8,
   },
 
   categoryList: {
@@ -1187,59 +1159,59 @@ const styles = StyleSheet.create({
   },
 
   categoryChip: {
-    height: 32,
+    height: 33,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 4,
-    paddingHorizontal: 10,
+    paddingHorizontal: 11,
     borderRadius: 9,
-    backgroundColor: "#101E30",
+    backgroundColor: "#F7F8FA",
     borderWidth: 1,
-    borderColor: "#2A3B50",
+    borderColor: COLORS.border,
   },
 
   categoryChipActive: {
-    backgroundColor: "#E9BD58",
-    borderColor: "#E9BD58",
+    backgroundColor: COLORS.goldDark,
+    borderColor: COLORS.goldDark,
   },
 
   categoryChipText: {
-    color: "#C0CBD9",
+    color: COLORS.textSecondary,
     fontSize: 9.5,
     fontWeight: "700",
   },
 
   categoryChipTextActive: {
-    color: "#17130A",
+    color: "#FFFFFF",
     fontWeight: "900",
   },
 
   resultHeader: {
-    height: 25,
+    height: 27,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 2,
-    marginBottom: 4,
+    marginBottom: 5,
   },
 
   resultTitle: {
-    color: "#E5EAF1",
+    color: COLORS.text,
     fontSize: 11,
     fontWeight: "800",
   },
 
   resultCount: {
-    minWidth: 24,
-    height: 20,
+    minWidth: 25,
+    height: 21,
     paddingHorizontal: 6,
     borderRadius: 7,
     alignItems: "center",
     textAlign: "center",
     textAlignVertical: "center",
-    backgroundColor: "#1B2635",
-    color: "#DDB95E",
+    backgroundColor: COLORS.goldSoft,
+    color: COLORS.goldDark,
     fontSize: 9,
     fontWeight: "900",
     overflow: "hidden",
@@ -1249,13 +1221,13 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
     marginTop: 0,
-    marginBottom: 5,
+    marginBottom: 6,
   },
 
   servicesList: {
-    paddingTop: 0,
-    paddingBottom: 4,
-    gap: 7,
+    paddingTop: 1,
+    paddingBottom: 5,
+    gap: 8,
   },
 
   listServiceCard: {
@@ -1264,14 +1236,14 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#0D1B2C",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#26364A",
+    borderColor: COLORS.border,
   },
 
   listCardPressed: {
-    backgroundColor: "#142338",
-    borderColor: "#796337",
+    backgroundColor: "#FBF8F0",
+    borderColor: "#E4D2A7",
     transform: [{ scale: 0.99 }],
   },
 
@@ -1279,7 +1251,7 @@ const styles = StyleSheet.create({
     width: 62,
     height: 62,
     borderRadius: 10,
-    backgroundColor: "#18263A",
+    backgroundColor: "#EDF0F4",
   },
 
   listServiceInfo: {
@@ -1291,17 +1263,17 @@ const styles = StyleSheet.create({
   },
 
   listServiceTitle: {
-    color: "#F4F6FA",
+    color: COLORS.text,
     fontSize: 11.5,
     fontWeight: "800",
-    marginBottom: 2,
+    marginBottom: 3,
   },
 
   listServiceDescription: {
-    color: "#8998AC",
+    color: COLORS.textSecondary,
     fontSize: 8.7,
     lineHeight: 12.5,
-    marginBottom: 4,
+    marginBottom: 5,
   },
 
   availableRow: {
@@ -1314,20 +1286,20 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 3,
-    backgroundColor: "#5ED6A0",
+    backgroundColor: COLORS.green,
   },
 
   availableText: {
-    color: "#83CDAA",
+    color: COLORS.green,
     fontSize: 7.5,
     fontWeight: "700",
   },
 
   listArrow: {
-    width: 28,
+    width: 29,
     height: 32,
     borderRadius: 9,
-    backgroundColor: "#171F2A",
+    backgroundColor: COLORS.goldSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1343,23 +1315,23 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 16,
-    backgroundColor: "#1C2024",
+    backgroundColor: COLORS.goldSoft,
     borderWidth: 1,
-    borderColor: "#514326",
+    borderColor: "#F0E2C2",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 11,
   },
 
   emptyTitle: {
-    color: "#F4F6FA",
+    color: COLORS.text,
     fontSize: 14,
     fontWeight: "800",
     marginBottom: 5,
   },
 
   emptyDescription: {
-    color: "#8E9BAE",
+    color: COLORS.textSecondary,
     fontSize: 10.5,
     textAlign: "center",
     lineHeight: 16,
@@ -1370,30 +1342,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     height: 36,
     borderRadius: 10,
-    backgroundColor: "#E9BD58",
+    backgroundColor: COLORS.goldDark,
     alignItems: "center",
     justifyContent: "center",
   },
 
   resetButtonText: {
-    color: "#17130A",
+    color: "#FFFFFF",
     fontSize: 10,
     fontWeight: "900",
   },
 
   doneButton: {
-    height: 44,
+    height: 45,
     borderRadius: 12,
-    backgroundColor: "#E9BD58",
+    backgroundColor: COLORS.goldDark,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
     gap: 6,
-    marginTop: 3,
+    marginTop: 4,
   },
 
   doneButtonText: {
-    color: "#17130A",
+    color: "#FFFFFF",
     fontSize: 12.5,
     fontWeight: "900",
   },

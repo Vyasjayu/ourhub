@@ -1,7 +1,14 @@
 
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+
+import {
+  View,
+  Text,
+  StyleSheet,
+} from "react-native";
+
 import { LinearGradient } from "expo-linear-gradient";
+
 import {
   ShieldCheck,
   BadgeCheck,
@@ -11,16 +18,38 @@ import {
   ArrowUpRight,
 } from "lucide-react-native";
 
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
+
 type WhyChooseUsProps = {
   language?: "en" | "hi";
 };
 
+// --------------------------------------------------
+// COLORS
+// --------------------------------------------------
+
+const GOLD = "#C28B2C";
+const GOLD_LIGHT = "#E7B94F";
+
+const DARK = "#172033";
+const WHITE = "#FFFFFF";
+
 const CARD_GAP = 10;
+
+// --------------------------------------------------
+// COMPONENT
+// --------------------------------------------------
 
 export default function WhyChooseUs({
   language = "en",
 }: WhyChooseUsProps) {
   const isHindi = language === "hi";
+
+  // ------------------------------------------------
+  // FEATURES
+  // ------------------------------------------------
 
   const features = [
     {
@@ -57,28 +86,42 @@ export default function WhyChooseUs({
     },
   ];
 
-  // Explicitly create two rows with two cards in each row
+  // Two rows with two cards each
   const featureRows = [
     features.slice(0, 2),
     features.slice(2, 4),
   ];
 
+  // ------------------------------------------------
+  // UI
+  // ------------------------------------------------
+
   return (
     <View style={styles.section}>
-      <LinearGradient
-        colors={["#101F32", "#091422", "#07111E"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.outerCard}
-      >
-        <View pointerEvents="none" style={styles.glowTop} />
-        <View pointerEvents="none" style={styles.glowBottom} />
+      <View style={styles.outerCard}>
+
+        {/* Soft Gold Ambient Glow */}
+
+        <View
+          pointerEvents="none"
+          style={styles.glowTop}
+        />
+
+        <View
+          pointerEvents="none"
+          style={styles.glowBottom}
+        />
 
         {/* Heading */}
+
         <View style={styles.header}>
           <View style={styles.headingRow}>
             <View style={styles.sparkleIcon}>
-              <Sparkles size={16} color="#E7B94F" />
+              <Sparkles
+                size={16}
+                color={GOLD}
+                strokeWidth={2}
+              />
             </View>
 
             <Text style={styles.eyebrow}>
@@ -89,7 +132,9 @@ export default function WhyChooseUs({
           </View>
 
           <Text style={styles.title}>
-            {isHindi ? "हमें क्यों चुनें?" : "Why Choose Us?"}
+            {isHindi
+              ? "हमें क्यों चुनें?"
+              : "Why Choose Us?"}
           </Text>
 
           <Text style={styles.subtitle}>
@@ -99,7 +144,8 @@ export default function WhyChooseUs({
           </Text>
         </View>
 
-        {/* Two explicit rows */}
+        {/* Features Grid */}
+
         <View style={styles.featuresGrid}>
           {featureRows.map((row, rowIndex) => (
             <View
@@ -120,9 +166,11 @@ export default function WhyChooseUs({
                       cardIndex === 0 && styles.firstCard,
                     ]}
                   >
+                    {/* Card Highlight */}
+
                     <LinearGradient
                       colors={[
-                        "rgba(223,174,69,0.09)",
+                        "rgba(223,174,69,0.10)",
                         "rgba(223,174,69,0.015)",
                       ]}
                       start={{ x: 0, y: 0 }}
@@ -131,26 +179,34 @@ export default function WhyChooseUs({
                       pointerEvents="none"
                     />
 
+                    {/* Icon */}
+
                     <View style={styles.iconBox}>
                       <Icon
                         size={20}
-                        color="#E7B94F"
-                        strokeWidth={1.8}
+                        color={GOLD}
+                        strokeWidth={1.9}
                       />
                     </View>
+
+                    {/* Title */}
 
                     <Text style={styles.featureTitle}>
                       {feature.title}
                     </Text>
 
+                    {/* Description */}
+
                     <Text style={styles.featureDescription}>
                       {feature.description}
                     </Text>
 
+                    {/* Arrow */}
+
                     <View style={styles.arrowBox}>
                       <ArrowUpRight
                         size={14}
-                        color="#DFAE45"
+                        color={GOLD}
                         strokeWidth={2}
                       />
                     </View>
@@ -161,12 +217,17 @@ export default function WhyChooseUs({
           ))}
         </View>
 
-        {/* Trust footer */}
+        {/* Trust Footer */}
+
         <View style={styles.footer}>
           <View style={styles.footerLine} />
 
           <View style={styles.footerContent}>
-            <ShieldCheck size={15} color="#E7B94F" />
+            <ShieldCheck
+              size={15}
+              color={GOLD}
+              strokeWidth={2}
+            />
 
             <Text style={styles.footerText}>
               {isHindi
@@ -177,10 +238,15 @@ export default function WhyChooseUs({
 
           <View style={styles.footerLine} />
         </View>
-      </LinearGradient>
+
+      </View>
     </View>
   );
 }
+
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
 
 const styles = StyleSheet.create({
   section: {
@@ -189,20 +255,38 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 8,
     paddingBottom: 10,
+    backgroundColor: WHITE,
   },
+
+  // Main White Card
 
   outerCard: {
     width: "100%",
     alignSelf: "stretch",
     overflow: "hidden",
     position: "relative",
+
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.19)",
+    borderColor: "#F0E2C6",
+
+    backgroundColor: WHITE,
+
     paddingHorizontal: 12,
     paddingTop: 19,
     paddingBottom: 14,
+
+    shadowColor: "#172033",
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    shadowOpacity: 0.055,
+    shadowRadius: 12,
+    elevation: 3,
   },
+
+  // Ambient Gold Glow
 
   glowTop: {
     position: "absolute",
@@ -211,7 +295,7 @@ const styles = StyleSheet.create({
     width: 180,
     height: 150,
     borderRadius: 100,
-    backgroundColor: "rgba(223,174,69,0.065)",
+    backgroundColor: "rgba(223,174,69,0.075)",
   },
 
   glowBottom: {
@@ -221,8 +305,10 @@ const styles = StyleSheet.create({
     width: 180,
     height: 150,
     borderRadius: 100,
-    backgroundColor: "rgba(40,100,160,0.08)",
+    backgroundColor: "rgba(40,100,160,0.035)",
   },
+
+  // Header
 
   header: {
     marginBottom: 16,
@@ -238,23 +324,26 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 9,
+
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.11)",
+
+    backgroundColor: "#FFF8E9",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
+    borderColor: "#F0DFB9",
+
     marginRight: 8,
   },
 
   eyebrow: {
-    color: "#DFAE45",
+    color: GOLD,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1.1,
   },
 
   title: {
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 22,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -262,10 +351,12 @@ const styles = StyleSheet.create({
   },
 
   subtitle: {
-    color: "#9AA6B6",
+    color: "#7B8493",
     fontSize: 11,
     lineHeight: 17,
   },
+
+  // Features Grid
 
   featuresGrid: {
     width: "100%",
@@ -284,19 +375,34 @@ const styles = StyleSheet.create({
     marginTop: CARD_GAP,
   },
 
+  // Individual Feature Card
+
   featureCard: {
     position: "relative",
     overflow: "hidden",
+
     flex: 1,
     minWidth: 0,
     minHeight: 155,
+
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.075)",
-    backgroundColor: "#0B1727",
+    borderColor: "#EFE7D9",
+
+    backgroundColor: "#FFFEFC",
+
     paddingHorizontal: 10,
     paddingTop: 11,
     paddingBottom: 10,
+
+    shadowColor: "#172033",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.035,
+    shadowRadius: 5,
+    elevation: 1,
   },
 
   firstCard: {
@@ -313,19 +419,26 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 18,
   },
 
+  // Icon Box
+
   iconBox: {
     width: 38,
     height: 38,
     borderRadius: 12,
+
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.3)",
-    backgroundColor: "rgba(223,174,69,0.07)",
+    borderColor: "#EFDFBB",
+
+    backgroundColor: "#FFF8E9",
+
     alignItems: "center",
     justifyContent: "center",
   },
 
+  // Feature Text
+
   featureTitle: {
-    color: "#FFFFFF",
+    color: DARK,
     fontSize: 11,
     fontWeight: "800",
     lineHeight: 16,
@@ -333,24 +446,32 @@ const styles = StyleSheet.create({
   },
 
   featureDescription: {
-    color: "#9199A8",
+    color: "#7D8795",
     fontSize: 9,
     lineHeight: 14,
     marginTop: 4,
     flexGrow: 1,
   },
 
+  // Arrow
+
   arrowBox: {
     width: 24,
     height: 24,
     borderRadius: 8,
+
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: "#F0E3C9",
+
+    backgroundColor: "#FFFAF0",
+
     alignItems: "center",
     justifyContent: "center",
+
     marginTop: 8,
   },
+
+  // Footer
 
   footer: {
     flexDirection: "row",
@@ -363,7 +484,7 @@ const styles = StyleSheet.create({
   footerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: "rgba(223,174,69,0.18)",
+    backgroundColor: "#EDE1CB",
   },
 
   footerContent: {
@@ -373,7 +494,7 @@ const styles = StyleSheet.create({
   },
 
   footerText: {
-    color: "#D9C18C",
+    color: "#987536",
     fontSize: 9,
     fontWeight: "700",
   },

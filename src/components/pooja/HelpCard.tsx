@@ -84,19 +84,13 @@ export default function HelpCard({
   };
 
   const openHelpCenter = () => {
-    // Change this route if your Help Center uses a different path.
     router.push("/help" as never);
   };
 
   return (
     <View style={styles.section}>
-      <LinearGradient
-        colors={["#0D1A2B", "#091422", "#050B14"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.container}
-      >
-        {/* Ambient glow */}
+      <View style={styles.container}>
+        {/* Decorative gold glow */}
         <View
           pointerEvents="none"
           style={styles.topGlow}
@@ -107,13 +101,9 @@ export default function HelpCard({
           style={styles.bottomGlow}
         />
 
-        {/* Top gold accent */}
+        {/* Top accent */}
         <LinearGradient
-          colors={[
-            "transparent",
-            "rgba(223,174,69,0.75)",
-            "transparent",
-          ]}
+          colors={["transparent", "#DFAE45", "transparent"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={styles.topAccent}
@@ -122,29 +112,26 @@ export default function HelpCard({
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <LinearGradient
-              colors={[
-                "rgba(223,174,69,0.20)",
-                "rgba(223,174,69,0.035)",
-              ]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.headphoneBox}
-            >
-              <Headphones
-                size={26}
-                color="#F3C75F"
-                strokeWidth={1.8}
-              />
+            <View style={styles.headphoneBox}>
+              <LinearGradient
+                colors={["#FFF8E9", "#FCEBC8"]}
+                style={styles.headphoneGradient}
+              >
+                <Headphones
+                  size={27}
+                  color="#B98525"
+                  strokeWidth={1.9}
+                />
+              </LinearGradient>
 
               <View style={styles.liveDot} />
-            </LinearGradient>
+            </View>
 
             <View style={styles.headerText}>
               <View style={styles.eyebrowRow}>
                 <Sparkles
                   size={12}
-                  color="#DFAE45"
+                  color="#C18A2E"
                   strokeWidth={2}
                 />
 
@@ -163,11 +150,11 @@ export default function HelpCard({
             </View>
           </View>
 
-          {/* 24/7 badge */}
+          {/* Availability badge */}
           <View style={styles.badge}>
             <Clock3
               size={12}
-              color="#34D399"
+              color="#16A36A"
               strokeWidth={2}
             />
 
@@ -177,16 +164,11 @@ export default function HelpCard({
 
         {/* Information card */}
         <View style={styles.infoCard}>
-          <View
-            pointerEvents="none"
-            style={styles.infoGlow}
-          />
-
           <View style={styles.infoRow}>
             <View style={styles.shieldBox}>
               <ShieldCheck
-                size={19}
-                color="#F3C75F"
+                size={21}
+                color="#B98525"
                 strokeWidth={1.9}
               />
             </View>
@@ -209,9 +191,7 @@ export default function HelpCard({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={text.callNow}
-            onPress={() =>
-              openLink(`tel:${PHONE_NUMBER}`)
-            }
+            onPress={() => openLink(`tel:${PHONE_NUMBER}`)}
             style={({ pressed }) => [
               styles.contactButton,
               styles.callButton,
@@ -219,15 +199,15 @@ export default function HelpCard({
             ]}
           >
             <LinearGradient
-              colors={["#DFAE45", "#F3C75F"]}
+              colors={["#EBC46D", "#D9A441"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.callGradient}
             >
               <Phone
                 size={17}
-                color="#050B14"
-                strokeWidth={2.1}
+                color="#392608"
+                strokeWidth={2.2}
               />
 
               <Text style={styles.callText}>
@@ -241,9 +221,7 @@ export default function HelpCard({
             accessibilityRole="button"
             accessibilityLabel={text.whatsapp}
             onPress={() =>
-              openLink(
-                `https://wa.me/${WHATSAPP_NUMBER}`
-              )
+              openLink(`https://wa.me/${WHATSAPP_NUMBER}`)
             }
             style={({ pressed }) => [
               styles.contactButton,
@@ -253,7 +231,7 @@ export default function HelpCard({
           >
             <MessageCircle
               size={18}
-              color="#34D399"
+              color="#16A36A"
               strokeWidth={1.9}
             />
 
@@ -263,7 +241,7 @@ export default function HelpCard({
 
             <ArrowUpRight
               size={14}
-              color="#34D399"
+              color="#16A36A"
               strokeWidth={2}
             />
           </Pressable>
@@ -282,8 +260,8 @@ export default function HelpCard({
           <View style={styles.helpLeft}>
             <View style={styles.helpIconBox}>
               <Headphones
-                size={16}
-                color="#DFAE45"
+                size={17}
+                color="#B98525"
                 strokeWidth={2}
               />
             </View>
@@ -295,21 +273,21 @@ export default function HelpCard({
 
           <View style={styles.chevronBox}>
             <ChevronRight
-              size={17}
-              color="#DFAE45"
+              size={18}
+              color="#B98525"
               strokeWidth={2}
             />
           </View>
         </Pressable>
 
-        {/* Bottom trust label */}
+        {/* Trust footer */}
         <View style={styles.footer}>
           <View style={styles.footerLine} />
 
           <View style={styles.footerContent}>
             <ShieldCheck
-              size={12}
-              color="#DFAE45"
+              size={13}
+              color="#B98525"
               strokeWidth={2}
             />
 
@@ -321,18 +299,14 @@ export default function HelpCard({
           <View style={styles.footerLine} />
         </View>
 
-        {/* Bottom gold accent */}
+        {/* Bottom accent */}
         <LinearGradient
-          colors={[
-            "transparent",
-            "rgba(223,174,69,0.45)",
-            "transparent",
-          ]}
+          colors={["transparent", "#DFAE45", "transparent"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={styles.bottomAccent}
         />
-      </LinearGradient>
+      </View>
     </View>
   );
 }
@@ -343,38 +317,46 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 12,
     paddingBottom: 12,
+    backgroundColor: "#FFFFFF",
   },
 
   container: {
     position: "relative",
     overflow: "hidden",
     width: "100%",
-    borderRadius: 26,
+    borderRadius: 25,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.25)",
+    borderColor: "#F0E3C9",
+    backgroundColor: "#FFFFFF",
     padding: 16,
     paddingTop: 20,
-    paddingBottom: 17,
+    paddingBottom: 18,
+
+    shadowColor: "#A87928",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.07,
+    shadowRadius: 14,
+    elevation: 3,
   },
 
   topGlow: {
     position: "absolute",
-    top: -65,
+    top: -85,
     right: -65,
     width: 190,
     height: 180,
     borderRadius: 100,
-    backgroundColor: "rgba(223,174,69,0.075)",
+    backgroundColor: "#FFF8E9",
   },
 
   bottomGlow: {
     position: "absolute",
-    bottom: -70,
-    left: -70,
+    bottom: -80,
+    left: -75,
     width: 180,
     height: 150,
     borderRadius: 100,
-    backgroundColor: "rgba(223,174,69,0.045)",
+    backgroundColor: "#FFFBF2",
   },
 
   topAccent: {
@@ -382,7 +364,7 @@ const styles = StyleSheet.create({
     top: 0,
     alignSelf: "center",
     width: "65%",
-    height: 1,
+    height: 2,
   },
 
   header: {
@@ -401,26 +383,35 @@ const styles = StyleSheet.create({
   },
 
   headphoneBox: {
-    width: 54,
-    height: 54,
+    width: 55,
+    height: 55,
     flexShrink: 0,
-    alignItems: "center",
-    justifyContent: "center",
     borderRadius: 17,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.30)",
+    borderColor: "#F1E1BD",
+    backgroundColor: "#FFF9EC",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  headphoneGradient: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   liveDot: {
     position: "absolute",
-    top: 8,
-    right: 8,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: "#34D399",
-    borderWidth: 1,
-    borderColor: "#0D1A2B",
+    top: 7,
+    right: 7,
+    width: 9,
+    height: 9,
+    borderRadius: 5,
+    backgroundColor: "#16A36A",
+    borderWidth: 1.5,
+    borderColor: "#FFFFFF",
   },
 
   headerText: {
@@ -437,22 +428,22 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     flexShrink: 1,
-    color: "#DFAE45",
+    color: "#B98525",
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.7,
   },
 
   title: {
-    color: "#FFFFFF",
-    fontSize: 22,
+    color: "#172033",
+    fontSize: 23,
     fontWeight: "800",
-    letterSpacing: -0.5,
+    letterSpacing: -0.6,
   },
 
   availability: {
     marginTop: 4,
-    color: "#9CA3AF",
+    color: "#7B8492",
     fontSize: 10,
     lineHeight: 15,
     flexShrink: 1,
@@ -466,35 +457,23 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(52,211,153,0.22)",
-    backgroundColor: "rgba(52,211,153,0.08)",
+    borderColor: "#D9F1E5",
+    backgroundColor: "#F0FAF5",
   },
 
   badgeText: {
-    color: "#34D399",
-    fontSize: 9,
+    color: "#15945E",
+    fontSize: 10,
     fontWeight: "800",
   },
 
   infoCard: {
-    position: "relative",
-    overflow: "hidden",
     marginTop: 19,
-    padding: 13,
-    borderRadius: 19,
+    padding: 14,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.075)",
-    backgroundColor: "rgba(255,255,255,0.035)",
-  },
-
-  infoGlow: {
-    position: "absolute",
-    top: -28,
-    right: -20,
-    width: 90,
-    height: 80,
-    borderRadius: 50,
-    backgroundColor: "rgba(223,174,69,0.065)",
+    borderColor: "#F0E7D8",
+    backgroundColor: "#FFFCF6",
   },
 
   infoRow: {
@@ -504,13 +483,13 @@ const styles = StyleSheet.create({
   },
 
   shieldBox: {
-    width: 36,
-    height: 36,
+    width: 38,
+    height: 38,
     flexShrink: 0,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.22)",
-    backgroundColor: "rgba(223,174,69,0.10)",
+    borderColor: "#F0DFC0",
+    backgroundColor: "#FFF5DF",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -521,15 +500,15 @@ const styles = StyleSheet.create({
   },
 
   infoHeading: {
-    color: "#FFFFFF",
+    color: "#202B3D",
     fontSize: 12,
-    fontWeight: "700",
-    lineHeight: 18,
+    fontWeight: "800",
+    lineHeight: 19,
   },
 
   infoDescription: {
     marginTop: 5,
-    color: "#9CA3AF",
+    color: "#727C8B",
     fontSize: 11,
     lineHeight: 18,
   },
@@ -538,13 +517,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "stretch",
     gap: 10,
-    marginTop: 15,
+    marginTop: 16,
   },
 
   contactButton: {
     flex: 1,
     minWidth: 0,
-    height: 50,
+    height: 49,
     overflow: "hidden",
     borderRadius: 15,
     alignItems: "center",
@@ -556,9 +535,9 @@ const styles = StyleSheet.create({
   callButton: {
     backgroundColor: "#DFAE45",
     shadowColor: "#DFAE45",
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.16,
-    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.19,
+    shadowRadius: 9,
     elevation: 3,
   },
 
@@ -573,7 +552,7 @@ const styles = StyleSheet.create({
   },
 
   callText: {
-    color: "#050B14",
+    color: "#392608",
     fontSize: 12,
     fontWeight: "800",
     flexShrink: 1,
@@ -581,13 +560,13 @@ const styles = StyleSheet.create({
 
   whatsappButton: {
     borderWidth: 1,
-    borderColor: "rgba(52,211,153,0.28)",
-    backgroundColor: "rgba(52,211,153,0.075)",
+    borderColor: "#BCE8D2",
+    backgroundColor: "#F0FAF5",
     paddingHorizontal: 6,
   },
 
   whatsappText: {
-    color: "#34D399",
+    color: "#168B59",
     fontSize: 12,
     fontWeight: "800",
     flexShrink: 1,
@@ -599,22 +578,28 @@ const styles = StyleSheet.create({
   },
 
   helpButton: {
-    minHeight: 47,
+    minHeight: 49,
     marginTop: 12,
     paddingHorizontal: 11,
     paddingVertical: 7,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.17)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: "#F0E4CE",
+    backgroundColor: "#FFFFFF",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+
+    shadowColor: "#9A783E",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 5,
+    elevation: 1,
   },
 
   helpPressed: {
-    backgroundColor: "rgba(223,174,69,0.09)",
-    borderColor: "rgba(223,174,69,0.4)",
+    backgroundColor: "#FFFAEF",
+    borderColor: "#DDBB79",
   },
 
   helpLeft: {
@@ -625,28 +610,30 @@ const styles = StyleSheet.create({
   },
 
   helpIconBox: {
-    width: 30,
-    height: 30,
+    width: 32,
+    height: 32,
     borderRadius: 10,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#FFF5DF",
+    borderWidth: 1,
+    borderColor: "#F0E3C9",
     alignItems: "center",
     justifyContent: "center",
   },
 
   helpText: {
     flexShrink: 1,
-    color: "#D1D5DB",
+    color: "#273449",
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "800",
   },
 
   chevronBox: {
-    width: 28,
-    height: 28,
+    width: 29,
+    height: 29,
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
-    backgroundColor: "rgba(255,255,255,0.025)",
+    borderColor: "#F0E3C9",
+    backgroundColor: "#FFFBF2",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -655,13 +642,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
-    marginTop: 16,
+    marginTop: 17,
   },
 
   footerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: "rgba(255,255,255,0.07)",
+    backgroundColor: "#EEE7DC",
   },
 
   footerContent: {
@@ -671,7 +658,7 @@ const styles = StyleSheet.create({
   },
 
   footerText: {
-    color: "#7D8796",
+    color: "#9A793F",
     fontSize: 8,
     fontWeight: "800",
     letterSpacing: 1.1,
@@ -682,6 +669,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     alignSelf: "center",
     width: "45%",
-    height: 1,
+    height: 2,
   },
 });

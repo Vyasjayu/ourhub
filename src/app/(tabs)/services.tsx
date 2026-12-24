@@ -12,6 +12,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 
 import {
@@ -31,21 +32,30 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 
 // --------------------------------------------------
-// COLORS
+// PREMIUM WHITE THEME
 // --------------------------------------------------
 
 const C = {
-  bg: "#071321",
-  surface: "#0D1B2B",
-  surface2: "#11243A",
-  surface3: "#172C43",
-  gold: "#F4C542",
-  goldLight: "#FFD96A",
+  bg: "#FFFFFF",
+  surface: "#FFFFFF",
+  surface2: "#F5F8FC",
+  surface3: "#EDF2F8",
+
+  navy: "#142D4E",
+  navyLight: "#24476D",
+  blue: "#3478D4",
+  blueLight: "#EAF2FF",
+
+  gold: "#D9A928",
+  goldLight: "#F5CB62",
+
   white: "#FFFFFF",
-  text: "#DCE5F0",
-  muted: "#8FA1B5",
-  border: "#20364D",
-  green: "#39C98A",
+  text: "#182B43",
+  muted: "#8290A3",
+  border: "#E8EDF3",
+
+  green: "#20A477",
+  red: "#E15C5C",
 };
 
 // --------------------------------------------------
@@ -53,7 +63,6 @@ const C = {
 // --------------------------------------------------
 
 const SERVICE_IMAGES = {
-  // pooja: require("../../../assets/images/categories/religious.png"),
   pooja: require("../../../assets/images/pooja.png"),
 
   electrician: require("../../../assets/images/home-service/electrician.jpg"),
@@ -191,18 +200,27 @@ const SERVICES = [
 export default function ServicesScreen() {
   const { width } = useWindowDimensions();
 
-  // Uses the language selected from the app's Global Header.
   const { language } = useLanguage();
   const isHindi = language === "hi";
 
   const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState("");
 
+  // Responsive grid calculation
   const horizontalPadding = 18;
   const cardGap = 12;
-  const cardWidth = (width - horizontalPadding * 2 - cardGap) / 2;
 
-  const t = (en: string, hi: string) => (isHindi ? hi : en);
+  const availableWidth = Math.max(
+    280,
+    width - horizontalPadding * 2
+  );
+
+  const cardWidth = Math.floor(
+    (availableWidth - cardGap) / 2
+  );
+
+  const t = (en: string, hi: string) =>
+    isHindi ? hi : en;
 
   const filteredServices = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -226,7 +244,9 @@ export default function ServicesScreen() {
     router.push(route as any);
   };
 
-  const featuredService = SERVICES.find((item) => item.id === "pooja")!;
+  const featuredService = SERVICES.find(
+    (item) => item.id === "pooja"
+  )!;
 
   const getTagLabel = (tag: string) => {
     if (tag === "POPULAR") return t("POPULAR", "लोकप्रिय");
@@ -235,12 +255,22 @@ export default function ServicesScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+    <SafeAreaView
+      style={styles.container}
+      edges={["top", "left", "right"]}
+    >
+      <StatusBar
+        barStyle="dark-content"
+        // backgroundColor={C.white}
+        // translucent={false}
+      />
 
       <ScrollView
+        style={styles.mainScroll}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
       >
         {/* BRAND HEADER */}
 
@@ -259,21 +289,19 @@ export default function ServicesScreen() {
             </View>
           </View>
 
-          <View style={styles.headerRight}>
-            <View style={styles.headerTrustBadge}>
-              <ShieldCheck size={14} color={C.green} />
-              <Text style={styles.headerTrustText}>
-                {t("Trusted", "भरोसेमंद")}
-              </Text>
-            </View>
+          <View style={styles.headerTrustBadge}>
+            <ShieldCheck size={15} color={C.green} />
+            <Text style={styles.headerTrustText}>
+              {t("Trusted", "भरोसेमंद")}
+            </Text>
           </View>
         </View>
 
-        {/* LOCATION / INTRO */}
+        {/* LOCATION */}
 
         <View style={styles.locationRow}>
           <View style={styles.locationIcon}>
-            <MapPin size={14} color={C.gold} />
+            <MapPin size={15} color={C.blue} />
           </View>
 
           <Text style={styles.locationLabel}>
@@ -294,14 +322,17 @@ export default function ServicesScreen() {
 
           <View style={styles.heroTop}>
             <View style={styles.heroBadge}>
-              <Sparkles size={12} color={C.gold} />
+              <Sparkles size={13} color={C.gold} />
               <Text style={styles.heroBadgeText}>
-                {t("YOUR ONE-STOP SERVICE HUB", "आपका अपना सर्विस हब")}
+                {t(
+                  "YOUR ONE-STOP SERVICE HUB",
+                  "आपका अपना सर्विस हब"
+                )}
               </Text>
             </View>
 
             <View style={styles.heroDecoration}>
-              <Zap size={19} color={C.gold} />
+              <Zap size={20} color={C.goldLight} />
             </View>
           </View>
 
@@ -322,14 +353,14 @@ export default function ServicesScreen() {
 
           <View style={styles.heroBottom}>
             <View style={styles.heroFeature}>
-              <ShieldCheck size={15} color={C.gold} />
+              <ShieldCheck size={15} color={C.goldLight} />
               <Text style={styles.heroFeatureText}>
                 {t("Easy Booking", "आसान बुकिंग")}
               </Text>
             </View>
 
             <View style={styles.heroFeature}>
-              <CalendarCheck size={15} color={C.gold} />
+              <CalendarCheck size={15} color={C.goldLight} />
               <Text style={styles.heroFeatureText}>
                 {t("Quick Requests", "त्वरित अनुरोध")}
               </Text>
@@ -340,7 +371,7 @@ export default function ServicesScreen() {
         {/* SEARCH */}
 
         <View style={styles.searchContainer}>
-          <Search size={19} color={C.gold} />
+          <Search size={19} color={C.blue} />
 
           <TextInput
             value={search}
@@ -352,7 +383,7 @@ export default function ServicesScreen() {
             placeholderTextColor={C.muted}
             style={styles.searchInput}
             returnKeyType="search"
-            selectionColor={C.gold}
+            selectionColor={C.blue}
           />
 
           {search.length > 0 && (
@@ -366,7 +397,7 @@ export default function ServicesScreen() {
           )}
         </View>
 
-        {/* CATEGORY FILTER */}
+        {/* CATEGORY HEADER */}
 
         <View style={styles.sectionHeader}>
           <View>
@@ -380,29 +411,37 @@ export default function ServicesScreen() {
           </View>
 
           <View style={styles.filterIcon}>
-            <SlidersHorizontal size={18} color={C.gold} />
+            <SlidersHorizontal size={18} color={C.blue} />
           </View>
         </View>
+
+        {/* CATEGORY FILTER */}
 
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.categoryList}
+          nestedScrollEnabled
         >
           {CATEGORIES.map((category) => {
-            const active = activeCategory === category.id;
+            const active =
+              activeCategory === category.id;
 
             return (
               <Pressable
                 key={category.id}
-                onPress={() => setActiveCategory(category.id)}
+                onPress={() =>
+                  setActiveCategory(category.id)
+                }
                 style={({ pressed }) => [
                   styles.categoryChip,
                   active && styles.categoryChipActive,
                   pressed && styles.categoryPressed,
                 ]}
               >
-                {active && <Sparkles size={12} color={C.bg} />}
+                {active && (
+                  <Sparkles size={12} color={C.white} />
+                )}
 
                 <Text
                   style={[
@@ -419,7 +458,8 @@ export default function ServicesScreen() {
 
         {/* FEATURED SERVICE */}
 
-        {activeCategory === "all" && search.trim().length === 0 && (
+        {activeCategory === "all" &&
+          search.trim().length === 0 && (
           <>
             <View style={styles.sectionHeader}>
               <View>
@@ -433,12 +473,18 @@ export default function ServicesScreen() {
               </View>
 
               <View style={styles.featuredStar}>
-                <Star size={17} color={C.gold} fill={C.gold} />
+                <Star
+                  size={17}
+                  color={C.gold}
+                  fill={C.gold}
+                />
               </View>
             </View>
 
             <Pressable
-              onPress={() => openService(featuredService.route)}
+              onPress={() =>
+                openService(featuredService.route)
+              }
               style={({ pressed }) => [
                 styles.featuredCard,
                 pressed && styles.pressed,
@@ -453,7 +499,7 @@ export default function ServicesScreen() {
               <View style={styles.featuredShade} />
 
               <View style={styles.featuredBadge}>
-                <Sparkles size={11} color={C.bg} />
+                <Sparkles size={11} color={C.navy} />
                 <Text style={styles.featuredBadgeText}>
                   {t("POPULAR CHOICE", "लोकप्रिय सेवा")}
                 </Text>
@@ -479,7 +525,7 @@ export default function ServicesScreen() {
                   <Text style={styles.featuredButtonText}>
                     {t("Explore Service", "सेवा देखें")}
                   </Text>
-                  <ArrowRight size={15} color={C.bg} />
+                  <ArrowRight size={15} color={C.navy} />
                 </View>
               </View>
             </Pressable>
@@ -540,7 +586,8 @@ export default function ServicesScreen() {
                     <View
                       style={[
                         styles.serviceTag,
-                        item.tag === "TRENDING" && styles.trendingTag,
+                        item.tag === "TRENDING" &&
+                          styles.trendingTag,
                       ]}
                     >
                       <Text style={styles.serviceTagText}>
@@ -550,7 +597,7 @@ export default function ServicesScreen() {
                   ) : null}
 
                   <View style={styles.imageArrow}>
-                    <ArrowRight size={15} color={C.bg} />
+                    <ArrowRight size={15} color={C.white} />
                   </View>
                 </View>
 
@@ -576,7 +623,10 @@ export default function ServicesScreen() {
                       {t("Book Now", "बुक करें")}
                     </Text>
 
-                    <ChevronRight size={16} color={C.gold} />
+                    <ChevronRight
+                      size={16}
+                      color={C.blue}
+                    />
                   </View>
                 </View>
               </Pressable>
@@ -589,7 +639,7 @@ export default function ServicesScreen() {
         {filteredServices.length === 0 && (
           <View style={styles.emptyState}>
             <View style={styles.emptyIcon}>
-              <Search size={27} color={C.gold} />
+              <Search size={27} color={C.blue} />
             </View>
 
             <Text style={styles.emptyTitle}>
@@ -613,7 +663,8 @@ export default function ServicesScreen() {
               <Text style={styles.resetButtonText}>
                 {t("Show All Services", "सभी सेवाएं देखें")}
               </Text>
-              <ArrowRight size={14} color={C.bg} />
+
+              <ArrowRight size={14} color={C.white} />
             </Pressable>
           </View>
         )}
@@ -622,7 +673,7 @@ export default function ServicesScreen() {
 
         <View style={styles.trustCard}>
           <View style={styles.trustIcon}>
-            <ShieldCheck size={23} color={C.gold} />
+            <ShieldCheck size={24} color={C.blue} />
           </View>
 
           <View style={styles.trustContent}>
@@ -639,7 +690,7 @@ export default function ServicesScreen() {
           </View>
 
           <View style={styles.trustArrow}>
-            <ChevronRight size={18} color={C.gold} />
+            <ChevronRight size={19} color={C.blue} />
           </View>
         </View>
 
@@ -652,9 +703,15 @@ export default function ServicesScreen() {
             </View>
 
             <View style={styles.footerBrandText}>
-              <Text style={styles.footerTitle}>OurHub Services</Text>
+              <Text style={styles.footerTitle}>
+                OurHub Services
+              </Text>
+
               <Text style={styles.footerTagline}>
-                {t("All Services, One Hub.", "सभी सेवाएं, एक ही जगह।")}
+                {t(
+                  "All Services, One Hub.",
+                  "सभी सेवाएं, एक ही जगह।"
+                )}
               </Text>
             </View>
           </View>
@@ -667,17 +724,21 @@ export default function ServicesScreen() {
             </Text>
 
             <Text style={styles.footerRights}>
-              {t("All rights reserved.", "सर्वाधिकार सुरक्षित।")}
+              {t(
+                "All rights reserved.",
+                "सर्वाधिकार सुरक्षित।"
+              )}
             </Text>
           </View>
         </View>
+
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
 // --------------------------------------------------
-// STYLES
+// PREMIUM WHITE STYLES
 // --------------------------------------------------
 
 const styles = StyleSheet.create({
@@ -686,19 +747,27 @@ const styles = StyleSheet.create({
     backgroundColor: C.bg,
   },
 
+  mainScroll: {
+    flex: 1,
+    backgroundColor: C.bg,
+  },
+
   scrollContent: {
+    flexGrow: 1,
     paddingBottom: 35,
+    backgroundColor: C.bg,
   },
 
   // HEADER
 
   header: {
     paddingHorizontal: 20,
-    paddingTop: 17,
+    paddingTop: 10,
     paddingBottom: 15,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    backgroundColor: C.white,
   },
 
   brandRow: {
@@ -708,23 +777,23 @@ const styles = StyleSheet.create({
   },
 
   brandLogo: {
-    width: 44,
-    height: 44,
+    width: 45,
+    height: 45,
     borderRadius: 15,
-    backgroundColor: C.gold,
+    backgroundColor: C.navy,
     alignItems: "center",
     justifyContent: "center",
     position: "relative",
-    shadowColor: C.gold,
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
+    shadowColor: C.navy,
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
     shadowOffset: { width: 0, height: 4 },
-    elevation: 5,
+    elevation: 4,
   },
 
   brandLogoText: {
-    color: C.bg,
-    fontSize: 26,
+    color: C.goldLight,
+    fontSize: 27,
     fontWeight: "900",
   },
 
@@ -739,8 +808,8 @@ const styles = StyleSheet.create({
   },
 
   brandName: {
-    color: C.white,
-    fontSize: 20,
+    color: C.navy,
+    fontSize: 21,
     fontWeight: "900",
     letterSpacing: 0.2,
   },
@@ -753,11 +822,6 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
 
-  headerRight: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
   headerTrustBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -765,9 +829,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "rgba(57,201,138,0.09)",
+    backgroundColor: "#EAF8F2",
     borderWidth: 1,
-    borderColor: "rgba(57,201,138,0.2)",
+    borderColor: "#D5F0E4",
   },
 
   headerTrustText: {
@@ -787,10 +851,10 @@ const styles = StyleSheet.create({
   },
 
   locationIcon: {
-    width: 25,
-    height: 25,
+    width: 27,
+    height: 27,
     borderRadius: 9,
-    backgroundColor: "rgba(244,197,66,0.1)",
+    backgroundColor: C.blueLight,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -810,7 +874,7 @@ const styles = StyleSheet.create({
   },
 
   locationHint: {
-    color: C.gold,
+    color: C.blue,
     fontSize: 9,
     fontWeight: "800",
   },
@@ -821,18 +885,23 @@ const styles = StyleSheet.create({
     marginHorizontal: 18,
     padding: 20,
     borderRadius: 24,
-    backgroundColor: C.surface2,
+    backgroundColor: C.navy,
     borderWidth: 1,
-    borderColor: "#34465C",
+    borderColor: C.navyLight,
     overflow: "hidden",
+    shadowColor: C.navy,
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 5,
   },
 
   heroGlow: {
     position: "absolute",
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    backgroundColor: "rgba(244,197,66,0.055)",
+    width: 190,
+    height: 190,
+    borderRadius: 95,
+    backgroundColor: "rgba(255,217,106,0.08)",
     top: -85,
     right: -55,
   },
@@ -847,47 +916,50 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
-    backgroundColor: "rgba(244,197,66,0.1)",
+    backgroundColor: "rgba(255,217,106,0.12)",
     borderWidth: 1,
-    borderColor: "rgba(244,197,66,0.2)",
+    borderColor: "rgba(255,217,106,0.23)",
     borderRadius: 30,
     paddingHorizontal: 10,
     paddingVertical: 7,
+    flexShrink: 1,
   },
 
   heroBadgeText: {
-    color: C.gold,
+    color: C.goldLight,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.6,
+    flexShrink: 1,
   },
 
   heroDecoration: {
-    width: 38,
-    height: 38,
+    width: 39,
+    height: 39,
     borderRadius: 13,
-    backgroundColor: "#293B50",
+    backgroundColor: "#294766",
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#3B5068",
+    borderColor: "#456181",
+    marginLeft: 8,
   },
 
   heroTitle: {
     color: C.white,
     fontSize: 27,
-    lineHeight: 35,
+    lineHeight: 36,
     fontWeight: "900",
     marginTop: 19,
     letterSpacing: -0.6,
   },
 
   heroTitleGold: {
-    color: C.gold,
+    color: C.goldLight,
   },
 
   heroDescription: {
-    color: "#B4C1D0",
+    color: "#D0DCE9",
     fontSize: 11,
     lineHeight: 19,
     marginTop: 10,
@@ -902,7 +974,7 @@ const styles = StyleSheet.create({
     marginTop: 19,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: "#35465B",
+    borderTopColor: "#456181",
   },
 
   heroFeature: {
@@ -920,30 +992,35 @@ const styles = StyleSheet.create({
   // SEARCH
 
   searchContainer: {
-    height: 54,
+    height: 55,
     marginHorizontal: 18,
-    marginTop: 19,
+    marginTop: 20,
     paddingHorizontal: 15,
     borderRadius: 16,
-    backgroundColor: C.surface,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
+    shadowColor: "#183653",
+    shadowOpacity: 0.045,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
 
   searchInput: {
     flex: 1,
-    color: C.white,
+    color: C.text,
     fontSize: 12,
     fontWeight: "500",
     paddingVertical: 0,
   },
 
   clearSearch: {
-    width: 28,
-    height: 28,
+    width: 29,
+    height: 29,
     borderRadius: 9,
     backgroundColor: C.surface2,
     alignItems: "center",
@@ -953,7 +1030,7 @@ const styles = StyleSheet.create({
   // SECTION HEADERS
 
   sectionHeader: {
-    marginTop: 27,
+    marginTop: 28,
     marginBottom: 14,
     paddingHorizontal: 20,
     flexDirection: "row",
@@ -970,19 +1047,19 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 19,
     fontWeight: "900",
     letterSpacing: -0.3,
   },
 
   filterIcon: {
-    width: 39,
-    height: 39,
+    width: 40,
+    height: 40,
     borderRadius: 13,
-    backgroundColor: C.surface2,
+    backgroundColor: C.blueLight,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#DCE8FA",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1001,40 +1078,40 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 15,
     paddingVertical: 11,
-    backgroundColor: C.surface,
+    backgroundColor: C.white,
     borderRadius: 30,
     borderWidth: 1,
     borderColor: C.border,
   },
 
   categoryChipActive: {
-    backgroundColor: C.gold,
-    borderColor: C.gold,
+    backgroundColor: C.navy,
+    borderColor: C.navy,
   },
 
   categoryChipText: {
-    color: C.muted,
+    color: "#68788C",
     fontSize: 10,
     fontWeight: "800",
   },
 
   categoryChipTextActive: {
-    color: C.bg,
+    color: C.white,
   },
 
   categoryPressed: {
-    opacity: 0.8,
+    opacity: 0.75,
   },
 
   // FEATURED SERVICE
 
   featuredStar: {
-    width: 38,
-    height: 38,
+    width: 39,
+    height: 39,
     borderRadius: 13,
-    backgroundColor: C.surface2,
+    backgroundColor: "#FFF8E8",
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#F3E5BD",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1044,9 +1121,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 18,
     borderRadius: 22,
     overflow: "hidden",
-    backgroundColor: C.surface2,
+    backgroundColor: C.navy,
     borderWidth: 1,
     borderColor: C.border,
+    shadowColor: C.navy,
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 4,
   },
 
   featuredImage: {
@@ -1057,7 +1139,7 @@ const styles = StyleSheet.create({
 
   featuredShade: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(3, 10, 20, 0.64)",
+    backgroundColor: "rgba(8,20,37,0.67)",
   },
 
   featuredBadge: {
@@ -1067,14 +1149,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: C.gold,
+    backgroundColor: C.goldLight,
     borderRadius: 8,
     paddingHorizontal: 9,
     paddingVertical: 7,
   },
 
   featuredBadgeText: {
-    color: C.bg,
+    color: C.navy,
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 0.4,
@@ -1113,7 +1195,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
-    backgroundColor: C.gold,
+    backgroundColor: C.goldLight,
     borderRadius: 10,
     paddingHorizontal: 13,
     paddingVertical: 9,
@@ -1121,12 +1203,12 @@ const styles = StyleSheet.create({
   },
 
   featuredButtonText: {
-    color: C.bg,
+    color: C.navy,
     fontSize: 9,
     fontWeight: "900",
   },
 
-  // SERVICE HEADER
+  // SERVICES HEADER
 
   servicesHeader: {
     paddingHorizontal: 20,
@@ -1148,18 +1230,18 @@ const styles = StyleSheet.create({
   },
 
   countBadge: {
-    width: 43,
-    height: 43,
+    width: 44,
+    height: 44,
     borderRadius: 14,
-    backgroundColor: C.surface2,
+    backgroundColor: C.blueLight,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#DCE8FA",
     alignItems: "center",
     justifyContent: "center",
   },
 
   countText: {
-    color: C.gold,
+    color: C.blue,
     fontSize: 14,
     fontWeight: "900",
   },
@@ -1171,15 +1253,20 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 13,
+    rowGap: 14,
   },
 
   serviceCard: {
-    backgroundColor: C.surface,
+    backgroundColor: C.white,
     borderRadius: 18,
     overflow: "hidden",
     borderWidth: 1,
     borderColor: C.border,
+    shadowColor: "#1A3553",
+    shadowOpacity: 0.07,
+    shadowRadius: 9,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
 
   pressed: {
@@ -1201,7 +1288,7 @@ const styles = StyleSheet.create({
 
   imageShade: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.12)",
+    backgroundColor: "rgba(15,30,48,0.07)",
   },
 
   serviceTag: {
@@ -1211,15 +1298,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 6,
-    backgroundColor: C.gold,
+    backgroundColor: C.goldLight,
   },
 
   trendingTag: {
-    backgroundColor: C.green,
+    backgroundColor: "#B9F1D8",
   },
 
   serviceTagText: {
-    color: C.bg,
+    color: C.navy,
     fontSize: 7,
     fontWeight: "900",
     letterSpacing: 0.35,
@@ -1229,10 +1316,10 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 9,
     bottom: 9,
-    width: 29,
-    height: 29,
+    width: 30,
+    height: 30,
     borderRadius: 10,
-    backgroundColor: C.gold,
+    backgroundColor: C.navy,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1244,7 +1331,7 @@ const styles = StyleSheet.create({
   },
 
   serviceName: {
-    color: C.white,
+    color: C.navy,
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1268,7 +1355,7 @@ const styles = StyleSheet.create({
   },
 
   bookNow: {
-    color: C.gold,
+    color: C.blue,
     fontSize: 9,
     fontWeight: "900",
   },
@@ -1281,7 +1368,7 @@ const styles = StyleSheet.create({
     paddingVertical: 42,
     marginHorizontal: 18,
     borderRadius: 20,
-    backgroundColor: C.surface,
+    backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
   },
@@ -1290,14 +1377,14 @@ const styles = StyleSheet.create({
     width: 62,
     height: 62,
     borderRadius: 21,
-    backgroundColor: C.surface2,
+    backgroundColor: C.blueLight,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 14,
   },
 
   emptyTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 16,
     fontWeight: "900",
   },
@@ -1314,7 +1401,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: C.gold,
+    backgroundColor: C.navy,
     paddingHorizontal: 16,
     paddingVertical: 11,
     borderRadius: 11,
@@ -1322,7 +1409,7 @@ const styles = StyleSheet.create({
   },
 
   resetButtonText: {
-    color: C.bg,
+    color: C.white,
     fontSize: 10,
     fontWeight: "900",
   },
@@ -1334,19 +1421,21 @@ const styles = StyleSheet.create({
     marginTop: 27,
     padding: 14,
     borderRadius: 18,
-    backgroundColor: C.surface2,
+    backgroundColor: "#F3F7FD",
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: "#E4ECF7",
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
   },
 
   trustIcon: {
-    width: 43,
-    height: 43,
+    width: 44,
+    height: 44,
     borderRadius: 14,
-    backgroundColor: "#29364A",
+    backgroundColor: C.white,
+    borderWidth: 1,
+    borderColor: "#E5EDF8",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1356,23 +1445,23 @@ const styles = StyleSheet.create({
   },
 
   trustTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 11,
     fontWeight: "900",
   },
 
   trustDescription: {
-    color: C.muted,
+    color: "#75859A",
     fontSize: 9,
     lineHeight: 15,
     marginTop: 5,
   },
 
   trustArrow: {
-    width: 27,
-    height: 27,
+    width: 29,
+    height: 29,
     borderRadius: 9,
-    backgroundColor: "rgba(244,197,66,0.1)",
+    backgroundColor: C.white,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1385,6 +1474,7 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     borderTopWidth: 1,
     borderTopColor: C.border,
+    backgroundColor: C.white,
   },
 
   footerBrand: {
@@ -1397,13 +1487,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 13,
-    backgroundColor: C.gold,
+    backgroundColor: C.navy,
     alignItems: "center",
     justifyContent: "center",
   },
 
   footerLogoText: {
-    color: C.bg,
+    color: C.goldLight,
     fontSize: 23,
     fontWeight: "900",
   },
@@ -1413,7 +1503,7 @@ const styles = StyleSheet.create({
   },
 
   footerTitle: {
-    color: C.white,
+    color: C.navy,
     fontSize: 13,
     fontWeight: "900",
   },
@@ -1437,15 +1527,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingBottom: 8,
+    flexWrap: "wrap",
+    gap: 5,
   },
 
   footerCopyright: {
-    color: "#718196",
+    color: "#8996A7",
     fontSize: 9,
   },
 
   footerRights: {
-    color: "#718196",
+    color: "#8996A7",
     fontSize: 9,
   },
 });

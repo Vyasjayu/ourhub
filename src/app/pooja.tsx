@@ -19,7 +19,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Clock3,
   HeartHandshake,
   MapPin,
   MessageCircle,
@@ -44,13 +43,18 @@ import TrendingSection from "@/components/pooja/TrendingSection";
 import WhyChooseUs from "@/components/pooja/WhyChooseUs";
 import { useLanguage } from "@/context/LanguageContext";
 
-const BG = "#071424";
-const CARD = "#0D1C30";
-const GOLD = "#DFAE45";
-const MUTED = "#9BA9BC";
-const BORDER = "#26384E";
+// --------------------------------------------------
+// THEME - WHITE & PREMIUM GOLD
+// --------------------------------------------------
 
-type Language = "en" | "hi";
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const GOLD = "#C28B2C";
+const MUTED = "#64748B";
+const BORDER = "#E5E7EB";
+const DARK = "#172B45";
+const LIGHT_BG = "#F8FAFC";
+
 type PoojaType = "online" | "offline";
 
 type PoojaItem = {
@@ -60,6 +64,10 @@ type PoojaItem = {
   icon: string;
   type: PoojaType;
 };
+
+// --------------------------------------------------
+// ALL 50 POOJAS
+// --------------------------------------------------
 
 const ALL_POOJAS: PoojaItem[] = [
   { id: "ganesh-pooja", name: "Ganesh Pooja", hindi: "गणेश पूजा", icon: "🙏", type: "online" },
@@ -116,6 +124,10 @@ const ALL_POOJAS: PoojaItem[] = [
 
 const BOOKING_ROUTE = "/pooja/booking" as const;
 
+// --------------------------------------------------
+// HOW IT WORKS
+// --------------------------------------------------
+
 const HOW_STEPS = [
   {
     icon: "search",
@@ -151,6 +163,10 @@ const HOW_STEPS = [
   },
 ];
 
+// --------------------------------------------------
+// FAQ
+// --------------------------------------------------
+
 const FAQS = [
   {
     question: "Can I book a pooja online?",
@@ -178,9 +194,13 @@ const FAQS = [
   },
 ];
 
+// --------------------------------------------------
+// MAIN SCREEN
+// --------------------------------------------------
+
 export default function PoojaScreen() {
-   const { language } = useLanguage();
-  // const [language] = useState<Language>("en");
+  const { language } = useLanguage();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [selectedType, setSelectedType] = useState<PoojaType | "all">("all");
@@ -237,7 +257,8 @@ export default function PoojaScreen() {
         item.hindi.toLowerCase().includes(query) ||
         item.id.toLowerCase().includes(query);
 
-      const matchesType = selectedType === "all" || item.type === selectedType;
+      const matchesType =
+        selectedType === "all" || item.type === selectedType;
 
       return matchesSearch && matchesType;
     });
@@ -257,7 +278,6 @@ export default function PoojaScreen() {
 
   const closeSheet = () => setSheetOpen(false);
 
-  // All pooja cards navigate to the same booking screen with selected pooja details.
   const openBooking = (item: PoojaItem) => {
     setSheetOpen(false);
 
@@ -301,12 +321,9 @@ export default function PoojaScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar barStyle="dark-content" />
 
       <View style={styles.screen}>
-        <View pointerEvents="none" style={styles.glow} />
-        <View pointerEvents="none" style={styles.glowSecond} />
-
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
@@ -358,9 +375,21 @@ export default function PoojaScreen() {
 
           {/* SERVICE COUNTS */}
           <View style={styles.statsRow}>
-            <StatCard icon="pooja" value="50" label={hi ? "पूजा सेवाएँ" : "Pooja Services"} />
-            <StatCard icon="online" value="Online" label={hi ? "ऑनलाइन विकल्प" : "Remote Rituals"} />
-            <StatCard icon="home" value="Home" label={hi ? "घर पर पूजा" : "At-home Requests"} />
+            <StatCard
+              icon="pooja"
+              value="50"
+              label={hi ? "पूजा सेवाएँ" : "Pooja Services"}
+            />
+            <StatCard
+              icon="online"
+              value="Online"
+              label={hi ? "ऑनलाइन विकल्प" : "Remote Rituals"}
+            />
+            <StatCard
+              icon="home"
+              value="Home"
+              label={hi ? "घर पर पूजा" : "At-home Requests"}
+            />
           </View>
 
           {/* SERVICE TYPE CHOICES */}
@@ -403,9 +432,9 @@ export default function PoojaScreen() {
               pressed && styles.pressed,
             ]}
           >
-            <Sparkles size={17} color={BG} />
+            <Sparkles size={17} color="#FFFFFF" />
             <Text style={styles.exploreButtonText}>{t.explore}</Text>
-            <ArrowRight size={17} color={BG} />
+            <ArrowRight size={17} color="#FFFFFF" />
           </Pressable>
 
           {/* POPULAR POOJAS */}
@@ -431,16 +460,25 @@ export default function PoojaScreen() {
               <View key={step.number} style={styles.stepRow}>
                 <View style={styles.stepIconColumn}>
                   <View style={styles.stepIconCircle}>
-                    {step.icon === "search" && <Search size={19} color={GOLD} />}
-                    {step.icon === "calendar" && <CalendarCheck size={19} color={GOLD} />}
-                    {step.icon === "pandit" && <Users size={19} color={GOLD} />}
-                    {step.icon === "pooja" && <Sparkles size={19} color={GOLD} />}
+                    {step.icon === "search" && (
+                      <Search size={19} color={GOLD} />
+                    )}
+                    {step.icon === "calendar" && (
+                      <CalendarCheck size={19} color={GOLD} />
+                    )}
+                    {step.icon === "pandit" && (
+                      <Users size={19} color={GOLD} />
+                    )}
+                    {step.icon === "pooja" && (
+                      <Sparkles size={19} color={GOLD} />
+                    )}
                   </View>
                 </View>
 
                 <View style={styles.stepContent}>
                   <View style={styles.stepTopRow}>
                     <Text style={styles.stepNumber}>{step.number}</Text>
+
                     {index === 0 && (
                       <View style={styles.recommendedPill}>
                         <Text style={styles.recommendedPillText}>
@@ -453,6 +491,7 @@ export default function PoojaScreen() {
                   <Text style={styles.stepTitle}>
                     {hi ? step.hindi : step.title}
                   </Text>
+
                   <Text style={styles.stepDescription}>
                     {hi ? step.hindiDescription : step.description}
                   </Text>
@@ -469,8 +508,11 @@ export default function PoojaScreen() {
 
             <View style={styles.assuranceCopy}>
               <Text style={styles.assuranceTitle}>
-                {hi ? "आपकी सुविधा, हमारी प्राथमिकता" : "Your Ritual, Your Requirements"}
+                {hi
+                  ? "आपकी सुविधा, हमारी प्राथमिकता"
+                  : "Your Ritual, Your Requirements"}
               </Text>
+
               <Text style={styles.assuranceText}>
                 {hi
                   ? "पूजा की तारीख, स्थान, सामग्री और अन्य आवश्यकताओं पर बुकिंग से पहले चर्चा करें।"
@@ -509,6 +551,7 @@ export default function PoojaScreen() {
                   : "Confirm the pandit's details and availability before booking."
               }
             />
+
             <BenefitCard
               icon="calendar"
               title={hi ? "अपनी तारीख चुनें" : "Flexible Scheduling"}
@@ -518,6 +561,7 @@ export default function PoojaScreen() {
                   : "Request a date and time that suits your plans."
               }
             />
+
             <BenefitCard
               icon="wallet"
               title={hi ? "मूल्य की स्पष्टता" : "Pricing Clarity"}
@@ -527,6 +571,7 @@ export default function PoojaScreen() {
                   : "Confirm the final price based on your requirements."
               }
             />
+
             <BenefitCard
               icon="message"
               title={hi ? "सीधी बातचीत" : "Direct Coordination"}
@@ -592,7 +637,6 @@ export default function PoojaScreen() {
 
           {/* FINAL CTA */}
           <View style={styles.finalCta}>
-            <View style={styles.finalCtaGlow} />
             <View style={styles.finalCtaIcon}>
               <Sparkles size={23} color={GOLD} />
             </View>
@@ -602,7 +646,9 @@ export default function PoojaScreen() {
             </Text>
 
             <Text style={styles.finalCtaTitle}>
-              {hi ? "अपनी पूजा की रिक्वेस्ट आज भेजें" : "Ready to Arrange Your Pooja?"}
+              {hi
+                ? "अपनी पूजा की रिक्वेस्ट आज भेजें"
+                : "Ready to Arrange Your Pooja?"}
             </Text>
 
             <Text style={styles.finalCtaDescription}>
@@ -619,7 +665,7 @@ export default function PoojaScreen() {
               ]}
             >
               <Text style={styles.finalCtaButtonText}>{t.explore}</Text>
-              <ArrowRight size={18} color={BG} />
+              <ArrowRight size={18} color="#FFFFFF" />
             </Pressable>
 
             <View style={styles.finalCtaTrust}>
@@ -664,7 +710,9 @@ export default function PoojaScreen() {
                     </View>
 
                     <Text style={styles.sheetTitle}>{t.choose}</Text>
-                    <Text style={styles.sheetSubtitle}>{t.directBooking}</Text>
+                    <Text style={styles.sheetSubtitle}>
+                      {t.directBooking}
+                    </Text>
                   </View>
 
                   <Pressable
@@ -673,10 +721,11 @@ export default function PoojaScreen() {
                     accessibilityRole="button"
                     accessibilityLabel="Close pooja list"
                   >
-                    <X color="#FFFFFF" size={20} />
+                    <X color={DARK} size={20} />
                   </Pressable>
                 </View>
 
+                {/* SEARCH */}
                 <View style={styles.sheetSearch}>
                   <Search size={18} color={GOLD} />
 
@@ -684,7 +733,7 @@ export default function PoojaScreen() {
                     value={searchQuery}
                     onChangeText={setSearchQuery}
                     placeholder={t.search}
-                    placeholderTextColor="#77869A"
+                    placeholderTextColor="#94A3B8"
                     style={styles.sheetSearchInput}
                     returnKeyType="search"
                     autoCorrect={false}
@@ -703,6 +752,7 @@ export default function PoojaScreen() {
                   )}
                 </View>
 
+                {/* TYPE CARDS */}
                 <View style={styles.typeCardsRow}>
                   <TypeCard
                     icon="online"
@@ -721,6 +771,7 @@ export default function PoojaScreen() {
                   />
                 </View>
 
+                {/* LIST HEADER */}
                 <View style={styles.listHeader}>
                   <View>
                     <Text style={styles.listTitle}>
@@ -732,24 +783,30 @@ export default function PoojaScreen() {
                     </Text>
 
                     <Text style={styles.listSubtitle}>
-                      {filteredPoojas.length} {hi ? "पूजा उपलब्ध" : "poojas available"}
+                      {filteredPoojas.length}{" "}
+                      {hi ? "पूजा उपलब्ध" : "poojas available"}
                     </Text>
                   </View>
 
-                  <Text style={styles.resultCount}>{filteredPoojas.length}</Text>
+                  <Text style={styles.resultCount}>
+                    {filteredPoojas.length}
+                  </Text>
                 </View>
 
+                {/* FILTERS */}
                 <View style={styles.filterRow}>
                   <FilterChip
                     label={t.all}
                     active={selectedType === "all"}
                     onPress={() => setSelectedType("all")}
                   />
+
                   <FilterChip
                     label={t.onlineShort}
                     active={selectedType === "online"}
                     onPress={() => setSelectedType("online")}
                   />
+
                   <FilterChip
                     label={t.offlineShort}
                     active={selectedType === "offline"}
@@ -757,6 +814,7 @@ export default function PoojaScreen() {
                   />
                 </View>
 
+                {/* POOJA LIST */}
                 <ScrollView
                   style={styles.sheetList}
                   contentContainerStyle={styles.sheetListContent}
@@ -786,7 +844,10 @@ export default function PoojaScreen() {
                         </View>
 
                         <View style={styles.poojaItemCopy}>
-                          <Text style={styles.poojaItemTitle} numberOfLines={2}>
+                          <Text
+                            style={styles.poojaItemTitle}
+                            numberOfLines={2}
+                          >
                             {hi ? item.hindi : item.name}
                           </Text>
 
@@ -803,7 +864,9 @@ export default function PoojaScreen() {
 
                             <View style={styles.itemDot} />
 
-                            <Text style={styles.bookNowMini}>{t.bookNow}</Text>
+                            <Text style={styles.bookNowMini}>
+                              {t.bookNow}
+                            </Text>
                           </View>
                         </View>
 
@@ -819,7 +882,9 @@ export default function PoojaScreen() {
                       </View>
 
                       <Text style={styles.emptyTitle}>{t.noResults}</Text>
-                      <Text style={styles.emptyDescription}>{t.tryAgain}</Text>
+                      <Text style={styles.emptyDescription}>
+                        {t.tryAgain}
+                      </Text>
 
                       <Pressable
                         onPress={() => {
@@ -841,7 +906,9 @@ export default function PoojaScreen() {
 
                       <View style={styles.bookingInfoCopy}>
                         <Text style={styles.bookingInfoTitle}>
-                          {hi ? "सीधी बुकिंग रिक्वेस्ट" : "Direct Booking Request"}
+                          {hi
+                            ? "सीधी बुकिंग रिक्वेस्ट"
+                            : "Direct Booking Request"}
                         </Text>
 
                         <Text style={styles.bookingInfoText}>
@@ -864,6 +931,10 @@ export default function PoojaScreen() {
   );
 }
 
+// --------------------------------------------------
+// SECTION HEADING
+// --------------------------------------------------
+
 function SectionHeading({
   eyebrow,
   title,
@@ -879,11 +950,16 @@ function SectionHeading({
         <Sparkles size={13} color={GOLD} />
         <Text style={styles.sectionEyebrow}>{eyebrow}</Text>
       </View>
+
       <Text style={styles.sectionTitle}>{title}</Text>
       <Text style={styles.sectionSubtitle}>{subtitle}</Text>
     </View>
   );
 }
+
+// --------------------------------------------------
+// TRUST ITEM
+// --------------------------------------------------
 
 function TrustItem({
   icon,
@@ -897,10 +973,17 @@ function TrustItem({
       {icon === "shield" && <ShieldCheck size={16} color={GOLD} />}
       {icon === "sparkles" && <Sparkles size={16} color={GOLD} />}
       {icon === "star" && <Star size={16} color={GOLD} fill={GOLD} />}
-      <Text numberOfLines={1} style={styles.trustLabel}>{label}</Text>
+
+      <Text numberOfLines={1} style={styles.trustLabel}>
+        {label}
+      </Text>
     </View>
   );
 }
+
+// --------------------------------------------------
+// STAT CARD
+// --------------------------------------------------
 
 function StatCard({
   icon,
@@ -918,11 +1001,19 @@ function StatCard({
         {icon === "online" && <Video size={17} color={GOLD} />}
         {icon === "home" && <MapPin size={17} color={GOLD} />}
       </View>
+
       <Text style={styles.statValue}>{value}</Text>
-      <Text numberOfLines={2} style={styles.statLabel}>{label}</Text>
+
+      <Text numberOfLines={2} style={styles.statLabel}>
+        {label}
+      </Text>
     </View>
   );
 }
+
+// --------------------------------------------------
+// EXPERIENCE CARD
+// --------------------------------------------------
 
 function ExperienceCard({
   icon,
@@ -953,6 +1044,7 @@ function ExperienceCard({
             <MapPin size={23} color={GOLD} />
           )}
         </View>
+
         <View style={styles.experienceArrow}>
           <ArrowRight size={16} color={GOLD} />
         </View>
@@ -976,6 +1068,10 @@ function ExperienceCard({
   );
 }
 
+// --------------------------------------------------
+// BENEFIT CARD
+// --------------------------------------------------
+
 function BenefitCard({
   icon,
   title,
@@ -993,11 +1089,16 @@ function BenefitCard({
         {icon === "wallet" && <Wallet size={20} color={GOLD} />}
         {icon === "message" && <MessageCircle size={20} color={GOLD} />}
       </View>
+
       <Text style={styles.benefitTitle}>{title}</Text>
       <Text style={styles.benefitDescription}>{description}</Text>
     </View>
   );
 }
+
+// --------------------------------------------------
+// TYPE CARD
+// --------------------------------------------------
 
 function TypeCard({
   icon,
@@ -1029,16 +1130,22 @@ function TypeCard({
             <MapPin size={21} color={GOLD} />
           )}
         </View>
+
         <ChevronRight size={17} color={GOLD} />
       </View>
 
       <Text style={styles.typeCardTitle}>{title}</Text>
+
       <Text style={styles.typeCardDescription} numberOfLines={2}>
         {description}
       </Text>
     </Pressable>
   );
 }
+
+// --------------------------------------------------
+// FILTER CHIP
+// --------------------------------------------------
 
 function FilterChip({
   label,
@@ -1054,39 +1161,52 @@ function FilterChip({
       onPress={onPress}
       style={[styles.filterChip, active && styles.filterChipActive]}
     >
-      <Text style={[styles.filterChipText, active && styles.filterChipTextActive]}>
+      <Text
+        style={[
+          styles.filterChipText,
+          active && styles.filterChipTextActive,
+        ]}
+      >
         {label}
       </Text>
     </Pressable>
   );
 }
 
+// --------------------------------------------------
+// STYLES - WHITE PREMIUM THEME
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: BG },
-  screen: { flex: 1, backgroundColor: BG, overflow: "hidden" },
-  scrollContent: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 20 },
-
-  glow: {
-    position: "absolute",
-    top: -110,
-    alignSelf: "center",
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: "rgba(223,174,69,0.075)",
-  },
-  glowSecond: {
-    position: "absolute",
-    top: 600,
-    right: -180,
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: "rgba(47,103,151,0.07)",
+  safeArea: {
+    flex: 1,
+    backgroundColor: BG,
   },
 
-  intro: { marginTop: 12, marginBottom: 20 },
-  eyebrowRow: { flexDirection: "row", alignItems: "center" },
+  screen: {
+    flex: 1,
+    backgroundColor: BG,
+    overflow: "hidden",
+  },
+
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 20,
+  },
+
+  // HERO
+
+  intro: {
+    marginTop: 12,
+    marginBottom: 20,
+  },
+
+  eyebrowRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
   eyebrow: {
     color: GOLD,
     fontSize: 10,
@@ -1094,8 +1214,21 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
     marginLeft: 6,
   },
-  heading: { color: "#FFFFFF", fontSize: 31, fontWeight: "900", marginTop: 10 },
-  subtitle: { color: MUTED, fontSize: 13, lineHeight: 20, marginTop: 6 },
+
+  heading: {
+    color: DARK,
+    fontSize: 31,
+    fontWeight: "900",
+    marginTop: 10,
+  },
+
+  subtitle: {
+    color: MUTED,
+    fontSize: 13,
+    lineHeight: 20,
+    marginTop: 6,
+  },
+
   heroPill: {
     alignSelf: "flex-start",
     flexDirection: "row",
@@ -1104,11 +1237,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "rgba(223,174,69,0.09)",
+    backgroundColor: "#FFF8E9",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.2)",
+    borderColor: "#F0DDB8",
   },
-  heroPillText: { color: "#D9C18E", fontSize: 10, fontWeight: "700", marginLeft: 7 },
+
+  heroPillText: {
+    color: "#94651D",
+    fontSize: 10,
+    fontWeight: "700",
+    marginLeft: 7,
+  },
+
+  // TRUST STRIP
 
   trustStrip: {
     width: "100%",
@@ -1122,15 +1263,45 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.18)",
-    backgroundColor: "#0B1421",
-    elevation: 3,
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
+    elevation: 2,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
   },
-  trustDivider: { width: 1, height: 27, backgroundColor: "rgba(223,174,69,0.22)" },
-  trustItem: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", paddingHorizontal: 3 },
-  trustLabel: { color: MUTED, fontSize: 10, fontWeight: "700", flexShrink: 1, marginLeft: 5 },
 
-  statsRow: { flexDirection: "row", marginHorizontal: -4, marginBottom: 10 },
+  trustDivider: {
+    width: 1,
+    height: 27,
+    backgroundColor: "#E8D8B8",
+  },
+
+  trustItem: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 3,
+  },
+
+  trustLabel: {
+    color: MUTED,
+    fontSize: 10,
+    fontWeight: "700",
+    flexShrink: 1,
+    marginLeft: 5,
+  },
+
+  // STATS
+
+  statsRow: {
+    flexDirection: "row",
+    marginHorizontal: -4,
+    marginBottom: 10,
+  },
+
   statCard: {
     flex: 1,
     minWidth: 0,
@@ -1142,18 +1313,79 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     backgroundColor: CARD,
+    elevation: 2,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
   },
-  statIcon: { width: 33, height: 33, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: "#1A2B40", marginBottom: 8 },
-  statValue: { color: "#FFFFFF", fontSize: 15, fontWeight: "900" },
-  statLabel: { color: MUTED, fontSize: 9, lineHeight: 13, textAlign: "center", marginTop: 4 },
 
-  sectionHeading: { marginTop: 28, marginBottom: 15 },
-  sectionEyebrowRow: { flexDirection: "row", alignItems: "center", marginBottom: 7 },
-  sectionEyebrow: { color: GOLD, fontSize: 9, fontWeight: "900", letterSpacing: 1.1, marginLeft: 6 },
-  sectionTitle: { color: "#FFFFFF", fontSize: 23, fontWeight: "900", lineHeight: 30 },
-  sectionSubtitle: { color: MUTED, fontSize: 12, lineHeight: 19, marginTop: 5 },
+  statIcon: {
+    width: 33,
+    height: 33,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+    marginBottom: 8,
+  },
 
-  experienceRow: { flexDirection: "row", marginHorizontal: -4 },
+  statValue: {
+    color: DARK,
+    fontSize: 15,
+    fontWeight: "900",
+  },
+
+  statLabel: {
+    color: MUTED,
+    fontSize: 9,
+    lineHeight: 13,
+    textAlign: "center",
+    marginTop: 4,
+  },
+
+  // SECTION HEADINGS
+
+  sectionHeading: {
+    marginTop: 28,
+    marginBottom: 15,
+  },
+
+  sectionEyebrowRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 7,
+  },
+
+  sectionEyebrow: {
+    color: GOLD,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.1,
+    marginLeft: 6,
+  },
+
+  sectionTitle: {
+    color: DARK,
+    fontSize: 23,
+    fontWeight: "900",
+    lineHeight: 30,
+  },
+
+  sectionSubtitle: {
+    color: MUTED,
+    fontSize: 12,
+    lineHeight: 19,
+    marginTop: 5,
+  },
+
+  // EXPERIENCE CARDS
+
+  experienceRow: {
+    flexDirection: "row",
+    marginHorizontal: -4,
+  },
+
   experienceCard: {
     flex: 1,
     minWidth: 0,
@@ -1161,18 +1393,88 @@ const styles = StyleSheet.create({
     padding: 13,
     borderRadius: 19,
     borderWidth: 1,
-    borderColor: "#2B3C51",
+    borderColor: BORDER,
     backgroundColor: CARD,
+    elevation: 2,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
   },
-  experienceCardTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 13 },
-  experienceIcon: { width: 43, height: 43, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "#1A2B40", borderWidth: 1, borderColor: "rgba(223,174,69,0.18)" },
-  experienceArrow: { width: 29, height: 29, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "#17273A" },
-  experienceTitle: { color: "#FFFFFF", fontSize: 13, lineHeight: 18, fontWeight: "900" },
-  experienceDescription: { color: MUTED, fontSize: 10, lineHeight: 15, marginTop: 5, minHeight: 45 },
-  experiencePoint: { flexDirection: "row", alignItems: "flex-start", marginTop: 8 },
-  experiencePointText: { flex: 1, color: "#B8C4D2", fontSize: 9, lineHeight: 14, marginLeft: 5 },
-  experienceCta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: "#293A4F", marginTop: 13, paddingTop: 11 },
-  experienceCtaText: { color: GOLD, fontSize: 10, fontWeight: "900" },
+
+  experienceCardTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 13,
+  },
+
+  experienceIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+    borderWidth: 1,
+    borderColor: "#F1E2C5",
+  },
+
+  experienceArrow: {
+    width: 29,
+    height: 29,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF8EC",
+  },
+
+  experienceTitle: {
+    color: DARK,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: "900",
+  },
+
+  experienceDescription: {
+    color: MUTED,
+    fontSize: 10,
+    lineHeight: 15,
+    marginTop: 5,
+    minHeight: 45,
+  },
+
+  experiencePoint: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    marginTop: 8,
+  },
+
+  experiencePointText: {
+    flex: 1,
+    color: "#64748B",
+    fontSize: 9,
+    lineHeight: 14,
+    marginLeft: 5,
+  },
+
+  experienceCta: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    borderTopWidth: 1,
+    borderTopColor: BORDER,
+    marginTop: 13,
+    paddingTop: 11,
+  },
+
+  experienceCtaText: {
+    color: GOLD,
+    fontSize: 10,
+    fontWeight: "900",
+  },
+
+  // EXPLORE BUTTON
 
   exploreButton: {
     flexDirection: "row",
@@ -1184,8 +1486,19 @@ const styles = StyleSheet.create({
     marginTop: 15,
     paddingHorizontal: 15,
   },
-  exploreButtonText: { color: BG, fontSize: 12, fontWeight: "900", marginHorizontal: 10 },
-  existingSection: { marginTop: 10 },
+
+  exploreButtonText: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "900",
+    marginHorizontal: 10,
+  },
+
+  existingSection: {
+    marginTop: 10,
+  },
+
+  // HOW IT WORKS
 
   howCard: {
     position: "relative",
@@ -1193,137 +1506,776 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     borderWidth: 1,
     borderColor: BORDER,
-    backgroundColor: "#0B192B",
+    backgroundColor: "#FFFFFF",
     overflow: "hidden",
+    elevation: 2,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
   },
+
   howTimeline: {
     position: "absolute",
     left: 36,
     top: 55,
     bottom: 55,
     width: 1,
-    backgroundColor: "rgba(223,174,69,0.28)",
+    backgroundColor: "#E9D5AD",
   },
-  stepRow: { flexDirection: "row", marginBottom: 23 },
-  stepIconColumn: { width: 40, alignItems: "center", marginRight: 13 },
+
+  stepRow: {
+    flexDirection: "row",
+    marginBottom: 23,
+  },
+
+  stepIconColumn: {
+    width: 40,
+    alignItems: "center",
+    marginRight: 13,
+  },
+
   stepIconCircle: {
     width: 39,
     height: 39,
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#1B2C41",
+    backgroundColor: "#FFF8EA",
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.3)",
+    borderColor: "#EEDDBD",
   },
-  stepContent: { flex: 1, paddingTop: 1 },
-  stepTopRow: { flexDirection: "row", alignItems: "center", marginBottom: 4 },
-  stepNumber: { color: GOLD, fontSize: 9, fontWeight: "900", letterSpacing: 1.2 },
-  recommendedPill: { marginLeft: 8, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6, backgroundColor: "rgba(223,174,69,0.12)" },
-  recommendedPillText: { color: GOLD, fontSize: 8, fontWeight: "900" },
-  stepTitle: { color: "#FFFFFF", fontSize: 13, fontWeight: "900", lineHeight: 19 },
-  stepDescription: { color: MUTED, fontSize: 11, lineHeight: 17, marginTop: 4 },
 
-  assuranceCard: { flexDirection: "row", alignItems: "flex-start", padding: 15, marginTop: 16, borderRadius: 18, borderWidth: 1, borderColor: "rgba(223,174,69,0.25)", backgroundColor: "#101F32" },
-  assuranceIcon: { width: 43, height: 43, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(223,174,69,0.1)" },
-  assuranceCopy: { flex: 1, marginLeft: 12 },
-  assuranceTitle: { color: "#FFFFFF", fontSize: 12, fontWeight: "900", lineHeight: 18 },
-  assuranceText: { color: MUTED, fontSize: 10, lineHeight: 16, marginTop: 5 },
+  stepContent: {
+    flex: 1,
+    paddingTop: 1,
+  },
 
-  benefitsGrid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -4 },
-  benefitCard: { width: "48%", flexGrow: 1, flexBasis: "44%", margin: 4, padding: 14, borderRadius: 17, borderWidth: 1, borderColor: BORDER, backgroundColor: CARD },
-  benefitIcon: { width: 39, height: 39, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "#1A2B40", marginBottom: 11 },
-  benefitTitle: { color: "#FFFFFF", fontSize: 12, lineHeight: 17, fontWeight: "900" },
-  benefitDescription: { color: MUTED, fontSize: 10, lineHeight: 16, marginTop: 5 },
+  stepTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 4,
+  },
 
-  faqCard: { paddingHorizontal: 14, paddingVertical: 2, borderRadius: 19, borderWidth: 1, borderColor: BORDER, backgroundColor: CARD },
-  faqItem: { borderBottomWidth: 1, borderBottomColor: "#25364B", paddingVertical: 14 },
-  faqItemLast: { borderBottomWidth: 0 },
-  faqQuestionRow: { flexDirection: "row", alignItems: "center" },
-  faqNumber: { width: 29, height: 29, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: "#192B40" },
-  faqNumberText: { color: GOLD, fontSize: 9, fontWeight: "900" },
-  faqQuestion: { flex: 1, color: "#F5F7FA", fontSize: 11, lineHeight: 17, fontWeight: "800", marginHorizontal: 10 },
-  faqChevronOpen: { transform: [{ rotate: "180deg" }] },
-  faqAnswer: { color: MUTED, fontSize: 11, lineHeight: 18, marginTop: 10, marginLeft: 39, marginRight: 7 },
+  stepNumber: {
+    color: GOLD,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+  },
 
-  finalCta: { position: "relative", alignItems: "center", overflow: "hidden", paddingHorizontal: 19, paddingVertical: 24, marginTop: 27, marginBottom: 12, borderRadius: 23, borderWidth: 1, borderColor: "rgba(223,174,69,0.35)", backgroundColor: "#0D1B2D" },
-  finalCtaGlow: { position: "absolute", top: -90, width: 230, height: 180, borderRadius: 100, backgroundColor: "rgba(223,174,69,0.08)" },
-  finalCtaIcon: { width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(223,174,69,0.1)", borderWidth: 1, borderColor: "rgba(223,174,69,0.22)" },
-  finalCtaEyebrow: { color: GOLD, fontSize: 9, fontWeight: "900", letterSpacing: 1.4, marginTop: 15 },
-  finalCtaTitle: { color: "#FFFFFF", fontSize: 21, lineHeight: 28, fontWeight: "900", textAlign: "center", marginTop: 8 },
-  finalCtaDescription: { color: MUTED, fontSize: 11, lineHeight: 18, textAlign: "center", marginTop: 7 },
-  finalCtaButton: { flexDirection: "row", alignItems: "center", justifyContent: "center", backgroundColor: GOLD, borderRadius: 14, paddingHorizontal: 17, minHeight: 47, marginTop: 17 },
-  finalCtaButtonText: { color: BG, fontSize: 11, fontWeight: "900", marginRight: 9 },
-  finalCtaTrust: { flexDirection: "row", alignItems: "center", justifyContent: "center", marginTop: 13 },
-  finalCtaTrustText: { color: "#9CAABD", fontSize: 9, marginLeft: 5, textAlign: "center", flexShrink: 1 },
+  recommendedPill: {
+    marginLeft: 8,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 6,
+    backgroundColor: "#FFF5DF",
+  },
 
-  bottomSpace: { height: 70 },
+  recommendedPillText: {
+    color: GOLD,
+    fontSize: 8,
+    fontWeight: "900",
+  },
 
-  modalBackdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.72)" },
-  backdropTouch: { flex: 1 },
-  sheetKeyboard: { width: "100%", maxHeight: "94%", justifyContent: "flex-end" },
-  sheet: { height: "94%", backgroundColor: "#0B192B", borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 18, paddingTop: 10, paddingBottom: Platform.OS === "ios" ? 26 : 12, borderTopWidth: 1, borderColor: "rgba(223,174,69,0.28)" },
-  sheetHandle: { width: 42, height: 4, borderRadius: 2, backgroundColor: "#526074", alignSelf: "center", marginBottom: 17 },
-  sheetHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 14 },
-  sheetHeadingCopy: { flex: 1, paddingRight: 12 },
-  sheetEyebrowRow: { flexDirection: "row", alignItems: "center", marginBottom: 6 },
-  sheetEyebrow: { color: GOLD, fontSize: 9, fontWeight: "900", letterSpacing: 1.3, marginLeft: 5 },
-  sheetTitle: { color: "#FFFFFF", fontSize: 21, fontWeight: "900" },
-  sheetSubtitle: { color: MUTED, fontSize: 11, lineHeight: 16, marginTop: 4 },
-  closeButton: { width: 40, height: 40, borderRadius: 14, backgroundColor: "#1A2A3E", borderWidth: 1, borderColor: "#2B3C52", alignItems: "center", justifyContent: "center" },
+  stepTitle: {
+    color: DARK,
+    fontSize: 13,
+    fontWeight: "900",
+    lineHeight: 19,
+  },
 
-  sheetSearch: { minHeight: 47, flexDirection: "row", alignItems: "center", paddingHorizontal: 13, borderRadius: 14, borderWidth: 1, borderColor: "#2B3D53", backgroundColor: "#071424", marginBottom: 14 },
-  sheetSearchInput: { flex: 1, color: "#FFFFFF", fontSize: 13, paddingVertical: 10, marginLeft: 10 },
+  stepDescription: {
+    color: MUTED,
+    fontSize: 11,
+    lineHeight: 17,
+    marginTop: 4,
+  },
 
-  typeCardsRow: { flexDirection: "row", alignItems: "stretch", marginHorizontal: -4, marginBottom: 17 },
-  typeCard: { flex: 1, minWidth: 0, padding: 12, marginHorizontal: 4, borderRadius: 17, backgroundColor: CARD, borderWidth: 1, borderColor: "#293A50" },
-  typeCardActive: { borderColor: GOLD, backgroundColor: "#13253A" },
-  typeCardTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 11 },
-  typeIcon: { width: 39, height: 39, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "#192B40", borderWidth: 1, borderColor: "rgba(223,174,69,0.16)" },
-  typeIconActive: { backgroundColor: "#26364A", borderColor: "rgba(223,174,69,0.45)" },
-  typeCardTitle: { color: "#FFFFFF", fontSize: 12, fontWeight: "900" },
-  typeCardDescription: { color: MUTED, fontSize: 10, lineHeight: 15, minHeight: 30, marginTop: 5 },
+  // ASSURANCE
 
-  listHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 },
-  listTitle: { color: "#FFFFFF", fontSize: 15, fontWeight: "900" },
-  listSubtitle: { color: "#708096", fontSize: 9, marginTop: 3 },
-  resultCount: { color: GOLD, backgroundColor: "rgba(223,174,69,0.12)", borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4, fontSize: 10, fontWeight: "900", overflow: "hidden" },
+  assuranceCard: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    padding: 15,
+    marginTop: 16,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#EAD8B6",
+    backgroundColor: "#FFFCF5",
+  },
 
-  filterRow: { flexDirection: "row", marginBottom: 12 },
-  filterChip: { borderRadius: 10, borderWidth: 1, borderColor: "#2A3B51", backgroundColor: "#102036", paddingHorizontal: 12, paddingVertical: 8, marginRight: 8 },
-  filterChipActive: { backgroundColor: GOLD, borderColor: GOLD },
-  filterChipText: { color: "#B7C2D0", fontSize: 10, fontWeight: "800" },
-  filterChipTextActive: { color: BG },
+  assuranceIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF3D9",
+  },
 
-  sheetList: { flex: 1, minHeight: 0 },
-  sheetListContent: { paddingBottom: 14 },
-  poojaItem: { flexDirection: "row", alignItems: "center", paddingVertical: 10, paddingHorizontal: 8, marginBottom: 8, borderRadius: 15, borderWidth: 1, borderColor: "#24364B", backgroundColor: CARD },
-  poojaItemPressed: { opacity: 0.72, borderColor: GOLD, transform: [{ scale: 0.99 }] },
-  itemNumber: { width: 27, height: 27, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(223,174,69,0.07)", marginRight: 6 },
-  itemNumberText: { color: "#6F7E91", fontSize: 9, fontWeight: "800" },
-  poojaItemIcon: { width: 45, height: 45, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "#192B40", borderWidth: 1, borderColor: "rgba(223,174,69,0.14)" },
-  poojaEmoji: { fontSize: 21 },
-  poojaItemCopy: { flex: 1, marginLeft: 10, marginRight: 8 },
-  poojaItemTitle: { color: "#FFFFFF", fontSize: 12, fontWeight: "800" },
-  itemTypeRow: { flexDirection: "row", alignItems: "center", marginTop: 5 },
-  itemTypeText: { color: GOLD, fontSize: 10, marginLeft: 5 },
-  itemDot: { width: 3, height: 3, borderRadius: 2, backgroundColor: "#68778A", marginHorizontal: 6 },
-  bookNowMini: { color: "#AEBAC8", fontSize: 9, fontWeight: "700" },
-  bookingArrow: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(223,174,69,0.09)", borderWidth: 1, borderColor: "rgba(223,174,69,0.18)" },
+  assuranceCopy: {
+    flex: 1,
+    marginLeft: 12,
+  },
 
-  emptyState: { alignItems: "center", justifyContent: "center", paddingVertical: 24, paddingHorizontal: 12 },
-  emptyIcon: { width: 52, height: 52, borderRadius: 17, backgroundColor: "#192B40", alignItems: "center", justifyContent: "center", marginBottom: 12 },
-  emptyTitle: { color: "#FFFFFF", fontSize: 14, fontWeight: "900" },
-  emptyDescription: { color: MUTED, fontSize: 11, textAlign: "center", marginTop: 6 },
-  clearButton: { marginTop: 12, paddingHorizontal: 15, paddingVertical: 9, borderRadius: 10, backgroundColor: "rgba(223,174,69,0.12)", borderWidth: 1, borderColor: "rgba(223,174,69,0.3)" },
-  clearButtonText: { color: GOLD, fontSize: 11, fontWeight: "800" },
+  assuranceTitle: {
+    color: DARK,
+    fontSize: 12,
+    fontWeight: "900",
+    lineHeight: 18,
+  },
 
-  bookingInfoCard: { flexDirection: "row", alignItems: "center", paddingHorizontal: 12, paddingVertical: 11, marginTop: 4, marginBottom: 6, borderRadius: 14, backgroundColor: "#101F32", borderWidth: 1, borderColor: "rgba(223,174,69,0.18)" },
-  bookingInfoIcon: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(223,174,69,0.10)" },
-  bookingInfoCopy: { flex: 1, marginLeft: 10 },
-  bookingInfoTitle: { color: "#FFFFFF", fontSize: 11, fontWeight: "900" },
-  bookingInfoText: { color: "#7F8DA0", fontSize: 9, lineHeight: 14, marginTop: 2 },
-  sheetFooter: { color: "#718198", fontSize: 10, textAlign: "center", marginTop: 8, marginBottom: 5 },
+  assuranceText: {
+    color: MUTED,
+    fontSize: 10,
+    lineHeight: 16,
+    marginTop: 5,
+  },
 
-  pressed: { opacity: 0.76 },
+  // BENEFITS
+
+  benefitsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginHorizontal: -4,
+  },
+
+  benefitCard: {
+    width: "48%",
+    flexGrow: 1,
+    flexBasis: "44%",
+    margin: 4,
+    padding: 14,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: BORDER,
+    backgroundColor: CARD,
+  },
+
+  benefitIcon: {
+    width: 39,
+    height: 39,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+    marginBottom: 11,
+  },
+
+  benefitTitle: {
+    color: DARK,
+    fontSize: 12,
+    lineHeight: 17,
+    fontWeight: "900",
+  },
+
+  benefitDescription: {
+    color: MUTED,
+    fontSize: 10,
+    lineHeight: 16,
+    marginTop: 5,
+  },
+
+  // FAQ
+
+  faqCard: {
+    paddingHorizontal: 14,
+    paddingVertical: 2,
+    borderRadius: 19,
+    borderWidth: 1,
+    borderColor: BORDER,
+    backgroundColor: CARD,
+  },
+
+  faqItem: {
+    borderBottomWidth: 1,
+    borderBottomColor: "#EEF0F3",
+    paddingVertical: 14,
+  },
+
+  faqItemLast: {
+    borderBottomWidth: 0,
+  },
+
+  faqQuestionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  faqNumber: {
+    width: 29,
+    height: 29,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+  },
+
+  faqNumberText: {
+    color: GOLD,
+    fontSize: 9,
+    fontWeight: "900",
+  },
+
+  faqQuestion: {
+    flex: 1,
+    color: DARK,
+    fontSize: 11,
+    lineHeight: 17,
+    fontWeight: "800",
+    marginHorizontal: 10,
+  },
+
+  faqChevronOpen: {
+    transform: [{ rotate: "180deg" }],
+  },
+
+  faqAnswer: {
+    color: MUTED,
+    fontSize: 11,
+    lineHeight: 18,
+    marginTop: 10,
+    marginLeft: 39,
+    marginRight: 7,
+  },
+
+  // FINAL CTA
+
+  finalCta: {
+    position: "relative",
+    alignItems: "center",
+    overflow: "hidden",
+    paddingHorizontal: 19,
+    paddingVertical: 24,
+    marginTop: 27,
+    marginBottom: 12,
+    borderRadius: 23,
+    borderWidth: 1,
+    borderColor: "#E8D4AD",
+    backgroundColor: "#FFFCF5",
+  },
+
+  finalCtaIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF4DC",
+    borderWidth: 1,
+    borderColor: "#EAD9B9",
+  },
+
+  finalCtaEyebrow: {
+    color: GOLD,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.4,
+    marginTop: 15,
+  },
+
+  finalCtaTitle: {
+    color: DARK,
+    fontSize: 21,
+    lineHeight: 28,
+    fontWeight: "900",
+    textAlign: "center",
+    marginTop: 8,
+  },
+
+  finalCtaDescription: {
+    color: MUTED,
+    fontSize: 11,
+    lineHeight: 18,
+    textAlign: "center",
+    marginTop: 7,
+  },
+
+  finalCtaButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: GOLD,
+    borderRadius: 14,
+    paddingHorizontal: 17,
+    minHeight: 47,
+    marginTop: 17,
+  },
+
+  finalCtaButtonText: {
+    color: "#FFFFFF",
+    fontSize: 11,
+    fontWeight: "900",
+    marginRight: 9,
+  },
+
+  finalCtaTrust: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 13,
+  },
+
+  finalCtaTrustText: {
+    color: MUTED,
+    fontSize: 9,
+    marginLeft: 5,
+    textAlign: "center",
+    flexShrink: 1,
+  },
+
+  bottomSpace: {
+    height: 70,
+  },
+
+  // MODAL BACKDROP
+
+  modalBackdrop: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(15,23,42,0.45)",
+  },
+
+  backdropTouch: {
+    flex: 1,
+  },
+
+  sheetKeyboard: {
+    width: "100%",
+    maxHeight: "94%",
+    justifyContent: "flex-end",
+  },
+
+  // BOTTOM SHEET
+
+  sheet: {
+    height: "94%",
+    backgroundColor: "#FFFFFF",
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    paddingHorizontal: 18,
+    paddingTop: 10,
+    paddingBottom: Platform.OS === "ios" ? 26 : 12,
+    borderTopWidth: 1,
+    borderColor: "#E8D7B6",
+  },
+
+  sheetHandle: {
+    width: 42,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: "#CBD5E1",
+    alignSelf: "center",
+    marginBottom: 17,
+  },
+
+  sheetHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 14,
+  },
+
+  sheetHeadingCopy: {
+    flex: 1,
+    paddingRight: 12,
+  },
+
+  sheetEyebrowRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 6,
+  },
+
+  sheetEyebrow: {
+    color: GOLD,
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.3,
+    marginLeft: 5,
+  },
+
+  sheetTitle: {
+    color: DARK,
+    fontSize: 21,
+    fontWeight: "900",
+  },
+
+  sheetSubtitle: {
+    color: MUTED,
+    fontSize: 11,
+    lineHeight: 16,
+    marginTop: 4,
+  },
+
+  closeButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 14,
+    backgroundColor: "#F1F5F9",
+    borderWidth: 1,
+    borderColor: BORDER,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // SHEET SEARCH
+
+  sheetSearch: {
+    minHeight: 47,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 13,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: BORDER,
+    backgroundColor: LIGHT_BG,
+    marginBottom: 14,
+  },
+
+  sheetSearchInput: {
+    flex: 1,
+    color: DARK,
+    fontSize: 13,
+    paddingVertical: 10,
+    marginLeft: 10,
+  },
+
+  // TYPE CARDS
+
+  typeCardsRow: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    marginHorizontal: -4,
+    marginBottom: 17,
+  },
+
+  typeCard: {
+    flex: 1,
+    minWidth: 0,
+    padding: 12,
+    marginHorizontal: 4,
+    borderRadius: 17,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: BORDER,
+  },
+
+  typeCardActive: {
+    borderColor: GOLD,
+    backgroundColor: "#FFFCF5",
+  },
+
+  typeCardTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 11,
+  },
+
+  typeIcon: {
+    width: 39,
+    height: 39,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+    borderWidth: 1,
+    borderColor: "#F1E2C5",
+  },
+
+  typeIconActive: {
+    backgroundColor: "#FFF1D4",
+    borderColor: "#E7C98F",
+  },
+
+  typeCardTitle: {
+    color: DARK,
+    fontSize: 12,
+    fontWeight: "900",
+  },
+
+  typeCardDescription: {
+    color: MUTED,
+    fontSize: 10,
+    lineHeight: 15,
+    minHeight: 30,
+    marginTop: 5,
+  },
+
+  // LIST HEADER
+
+  listHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+
+  listTitle: {
+    color: DARK,
+    fontSize: 15,
+    fontWeight: "900",
+  },
+
+  listSubtitle: {
+    color: MUTED,
+    fontSize: 9,
+    marginTop: 3,
+  },
+
+  resultCount: {
+    color: GOLD,
+    backgroundColor: "#FFF5DF",
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    fontSize: 10,
+    fontWeight: "900",
+    overflow: "hidden",
+  },
+
+  // FILTERS
+
+  filterRow: {
+    flexDirection: "row",
+    marginBottom: 12,
+  },
+
+  filterChip: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: BORDER,
+    backgroundColor: "#F8FAFC",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    marginRight: 8,
+  },
+
+  filterChipActive: {
+    backgroundColor: GOLD,
+    borderColor: GOLD,
+  },
+
+  filterChipText: {
+    color: "#64748B",
+    fontSize: 10,
+    fontWeight: "800",
+  },
+
+  filterChipTextActive: {
+    color: "#FFFFFF",
+  },
+
+  // POOJA LIST
+
+  sheetList: {
+    flex: 1,
+    minHeight: 0,
+  },
+
+  sheetListContent: {
+    paddingBottom: 14,
+  },
+
+  poojaItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 10,
+    paddingHorizontal: 8,
+    marginBottom: 8,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
+  },
+
+  poojaItemPressed: {
+    opacity: 0.72,
+    borderColor: GOLD,
+    transform: [{ scale: 0.99 }],
+  },
+
+  itemNumber: {
+    width: 27,
+    height: 27,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+    marginRight: 6,
+  },
+
+  itemNumberText: {
+    color: "#94A3B8",
+    fontSize: 9,
+    fontWeight: "800",
+  },
+
+  poojaItemIcon: {
+    width: 45,
+    height: 45,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF7E8",
+    borderWidth: 1,
+    borderColor: "#F1E2C5",
+  },
+
+  poojaEmoji: {
+    fontSize: 21,
+  },
+
+  poojaItemCopy: {
+    flex: 1,
+    marginLeft: 10,
+    marginRight: 8,
+  },
+
+  poojaItemTitle: {
+    color: DARK,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+
+  itemTypeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 5,
+  },
+
+  itemTypeText: {
+    color: GOLD,
+    fontSize: 10,
+    marginLeft: 5,
+  },
+
+  itemDot: {
+    width: 3,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: "#94A3B8",
+    marginHorizontal: 6,
+  },
+
+  bookNowMini: {
+    color: MUTED,
+    fontSize: 9,
+    fontWeight: "700",
+  },
+
+  bookingArrow: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF8EA",
+    borderWidth: 1,
+    borderColor: "#F0E0C0",
+  },
+
+  // EMPTY STATE
+
+  emptyState: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 24,
+    paddingHorizontal: 12,
+  },
+
+  emptyIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 17,
+    backgroundColor: "#FFF7E8",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 12,
+  },
+
+  emptyTitle: {
+    color: DARK,
+    fontSize: 14,
+    fontWeight: "900",
+  },
+
+  emptyDescription: {
+    color: MUTED,
+    fontSize: 11,
+    textAlign: "center",
+    marginTop: 6,
+  },
+
+  clearButton: {
+    marginTop: 12,
+    paddingHorizontal: 15,
+    paddingVertical: 9,
+    borderRadius: 10,
+    backgroundColor: "#FFF7E8",
+    borderWidth: 1,
+    borderColor: "#EAD8B6",
+  },
+
+  clearButtonText: {
+    color: GOLD,
+    fontSize: 11,
+    fontWeight: "800",
+  },
+
+  // BOOKING INFO
+
+  bookingInfoCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    marginTop: 4,
+    marginBottom: 6,
+    borderRadius: 14,
+    backgroundColor: "#FFFCF5",
+    borderWidth: 1,
+    borderColor: "#EAD8B6",
+  },
+
+  bookingInfoIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF3D9",
+  },
+
+  bookingInfoCopy: {
+    flex: 1,
+    marginLeft: 10,
+  },
+
+  bookingInfoTitle: {
+    color: DARK,
+    fontSize: 11,
+    fontWeight: "900",
+  },
+
+  bookingInfoText: {
+    color: MUTED,
+    fontSize: 9,
+    lineHeight: 14,
+    marginTop: 2,
+  },
+
+  sheetFooter: {
+    color: MUTED,
+    fontSize: 10,
+    textAlign: "center",
+    marginTop: 8,
+    marginBottom: 5,
+  },
+
+  pressed: {
+    opacity: 0.76,
+  },
 });

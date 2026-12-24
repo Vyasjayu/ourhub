@@ -49,10 +49,14 @@ type ProjectType = {
 };
 
 const GOLD = "#DFAE45";
-const BG = "#05070A";
-const CARD = "#10141A";
-const MUTED = "#858B96";
-const BORDER = "rgba(255,255,255,0.09)";
+const GOLD_DARK = "#A97820";
+const BG = "#FFFFFF";
+const CARD = "#FFFFFF";
+const CARD_SOFT = "#FFFCF6";
+const TEXT = "#172033";
+const MUTED = "#7B8494";
+const BORDER = "#E8EAF0";
+const BORDER_GOLD = "#EAD9A8";
 
 const projectTypes: ProjectType[] = [
   {
@@ -314,6 +318,7 @@ export default function ConstructionRequestScreen() {
 
   const goBack = () => {
     if (submitting) return;
+
     if (step > 1) {
       setStep((current) => current - 1);
     } else {
@@ -322,6 +327,7 @@ export default function ConstructionRequestScreen() {
   };
 
   const handleClose = () => {
+    if (submitting) return;
     router.replace("/construction" as never);
   };
 
@@ -431,7 +437,7 @@ Mobile: +91 ${mobile}
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <StatusBar barStyle="dark-content" />
 
       <KeyboardAvoidingView
         style={styles.flex}
@@ -447,7 +453,7 @@ Mobile: +91 ${mobile}
               pressed && styles.pressed,
             ]}
           >
-            <ArrowLeft size={21} color="#FFFFFF" />
+            <ArrowLeft size={21} color={TEXT} />
           </Pressable>
 
           <View style={styles.headerCenter}>
@@ -463,7 +469,7 @@ Mobile: +91 ${mobile}
               pressed && styles.pressed,
             ]}
           >
-            <X size={20} color="#FFFFFF" />
+            <X size={20} color={TEXT} />
           </Pressable>
         </View>
 
@@ -476,14 +482,16 @@ Mobile: +91 ${mobile}
           {/* Selected service */}
           <View style={styles.serviceCard}>
             <View style={styles.serviceIcon}>
-              <Building2 size={23} color={GOLD} />
+              <Building2 size={23} color={GOLD_DARK} />
             </View>
+
             <View style={styles.serviceText}>
               <Text style={styles.eyebrow}>{t.selected}</Text>
               <Text style={styles.serviceName}>{serviceName}</Text>
             </View>
+
             <View style={styles.serviceBadge}>
-              <Check size={14} color={GOLD} />
+              <Check size={14} color={GOLD_DARK} />
             </View>
           </View>
 
@@ -493,6 +501,7 @@ Mobile: +91 ${mobile}
               <Text style={styles.progressLabel}>
                 {t.step} {step} {t.of} {totalSteps}
               </Text>
+
               <Text style={styles.progressPercent}>
                 {Math.round(progress * 100)}% {t.complete}
               </Text>
@@ -510,6 +519,7 @@ Mobile: +91 ${mobile}
             <View style={styles.stepLabels}>
               {stepTitles.map((title, index) => {
                 const active = index + 1 <= step;
+
                 return (
                   <View key={title} style={styles.stepLabelItem}>
                     <View
@@ -519,7 +529,7 @@ Mobile: +91 ${mobile}
                       ]}
                     >
                       {index + 1 < step ? (
-                        <Check size={10} color="#090A0C" />
+                        <Check size={10} color="#FFFFFF" />
                       ) : (
                         <Text
                           style={[
@@ -531,6 +541,7 @@ Mobile: +91 ${mobile}
                         </Text>
                       )}
                     </View>
+
                     <Text
                       numberOfLines={1}
                       style={[
@@ -578,7 +589,7 @@ Mobile: +91 ${mobile}
                       >
                         <Icon
                           size={21}
-                          color={selected ? "#08090B" : GOLD}
+                          color={selected ? "#FFFFFF" : GOLD_DARK}
                         />
                       </View>
 
@@ -586,15 +597,16 @@ Mobile: +91 ${mobile}
                         <Text style={styles.optionTitle}>
                           {item.title[lang]}
                         </Text>
+
                         <Text style={styles.optionSubtitle}>
                           {item.subtitle[lang]}
                         </Text>
                       </View>
 
                       {selected ? (
-                        <CheckCircle2 size={21} color={GOLD} />
+                        <CheckCircle2 size={21} color={GOLD_DARK} />
                       ) : (
-                        <ChevronRight size={19} color="#555C66" />
+                        <ChevronRight size={19} color="#A2A9B4" />
                       )}
                     </Pressable>
                   );
@@ -737,7 +749,7 @@ Mobile: +91 ${mobile}
                       >
                         <CalendarDays
                           size={21}
-                          color={selected ? "#08090B" : GOLD}
+                          color={selected ? "#FFFFFF" : GOLD_DARK}
                         />
                       </View>
 
@@ -745,13 +757,14 @@ Mobile: +91 ${mobile}
                         <Text style={styles.optionTitle}>
                           {item.title[lang]}
                         </Text>
+
                         <Text style={styles.optionSubtitle}>
                           {item.subtitle[lang]}
                         </Text>
                       </View>
 
                       {selected && (
-                        <CheckCircle2 size={21} color={GOLD} />
+                        <CheckCircle2 size={21} color={GOLD_DARK} />
                       )}
                     </Pressable>
                   );
@@ -782,25 +795,28 @@ Mobile: +91 ${mobile}
               <FieldLabel label={t.mobile} topSpacing={20} />
 
               <View style={styles.phoneInputWrap}>
-                <Phone size={19} color={GOLD} />
+                <Phone size={19} color={GOLD_DARK} />
+
                 <View style={styles.countryCode}>
                   <Text style={styles.countryCodeText}>+91</Text>
                 </View>
+
                 <TextInput
                   value={mobile}
                   onChangeText={(value) =>
                     setMobile(value.replace(/\D/g, "").slice(0, 10))
                   }
                   placeholder={t.enterMobile}
-                  placeholderTextColor="#59616C"
+                  placeholderTextColor="#9AA2AE"
                   keyboardType="number-pad"
                   maxLength={10}
                   style={styles.input}
                   selectionColor={GOLD}
                   accessibilityLabel={t.mobile}
                 />
+
                 {mobile.length === 10 && (
-                  <CheckCircle2 size={19} color={GOLD} />
+                  <CheckCircle2 size={19} color={GOLD_DARK} />
                 )}
               </View>
 
@@ -808,8 +824,9 @@ Mobile: +91 ${mobile}
               <View style={styles.summaryCard}>
                 <View style={styles.summaryHeader}>
                   <View style={styles.summaryHeaderIcon}>
-                    <CircleHelp size={17} color={GOLD} />
+                    <CircleHelp size={17} color={GOLD_DARK} />
                   </View>
+
                   <Text style={styles.summaryTitle}>{t.summary}</Text>
                 </View>
 
@@ -822,12 +839,14 @@ Mobile: +91 ${mobile}
                   label={t.city}
                   value={city.trim() || "-"}
                 />
+
                 {area.trim().length > 0 && (
                   <SummaryRow
                     label={t.area}
                     value={area.trim()}
                   />
                 )}
+
                 <SummaryRow
                   label={t.timeline}
                   value={selectedTimeline}
@@ -851,7 +870,7 @@ Mobile: +91 ${mobile}
                 pressed && styles.pressed,
               ]}
             >
-              <ArrowLeft size={19} color="#FFFFFF" />
+              <ArrowLeft size={19} color={TEXT} />
             </Pressable>
           )}
 
@@ -883,12 +902,12 @@ Mobile: +91 ${mobile}
             {step === totalSteps ? (
               <CheckCircle2
                 size={19}
-                color={canContinue() ? "#08090B" : "#62666D"}
+                color={canContinue() && !submitting ? "#172033" : "#9299A4"}
               />
             ) : (
               <ArrowRight
                 size={19}
-                color={canContinue() ? "#08090B" : "#62666D"}
+                color={canContinue() && !submitting ? "#172033" : "#9299A4"}
               />
             )}
           </Pressable>
@@ -913,9 +932,11 @@ function SectionHeading({
     <View style={styles.sectionHeading}>
       <Text style={styles.eyebrow}>{eyebrow}</Text>
       <Text style={styles.sectionTitle}>{title}</Text>
+
       {description ? (
         <Text style={styles.sectionDescription}>{description}</Text>
       ) : null}
+
       <View style={styles.goldDivider} />
     </View>
   );
@@ -933,8 +954,9 @@ function FieldHeading({
   return (
     <View style={[styles.fieldHeading, { marginTop: topSpacing }]}>
       <View style={styles.fieldHeadingIcon}>
-        <Icon size={17} color={GOLD} />
+        <Icon size={17} color={GOLD_DARK} />
       </View>
+
       <Text style={styles.fieldHeadingText}>{title}</Text>
     </View>
   );
@@ -952,6 +974,7 @@ function FieldLabel({
   return (
     <View style={[styles.fieldLabelRow, { marginTop: topSpacing }]}>
       <Text style={styles.fieldLabel}>{label}</Text>
+
       {optional ? (
         <Text style={styles.optionalText}>{optional}</Text>
       ) : null}
@@ -974,21 +997,23 @@ function InputField({
 }) {
   return (
     <View style={styles.inputWrap}>
-      <Icon size={19} color={GOLD} />
+      <Icon size={19} color={GOLD_DARK} />
+
       <TextInput
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#59616C"
+        placeholderTextColor="#9AA2AE"
         autoCapitalize={autoCapitalize}
         style={styles.input}
         selectionColor={GOLD}
         accessibilityLabel={placeholder}
         returnKeyType="next"
       />
+
       {value.trim().length > 0 && (
         <Pressable onPress={() => onChangeText("")} hitSlop={8}>
-          <X size={17} color="#6B727D" />
+          <X size={17} color="#8992A0" />
         </Pressable>
       )}
     </View>
@@ -1021,7 +1046,8 @@ function OptionChip({
       >
         {label}
       </Text>
-      {selected && <CheckCircle2 size={16} color={GOLD} />}
+
+      {selected && <CheckCircle2 size={16} color={GOLD_DARK} />}
     </Pressable>
   );
 }
@@ -1036,6 +1062,7 @@ function SummaryRow({
   return (
     <View style={styles.summaryRow}>
       <Text style={styles.summaryLabel}>{label}</Text>
+
       <Text style={styles.summaryValue} numberOfLines={2}>
         {value || "-"}
       </Text>
@@ -1043,14 +1070,18 @@ function SummaryRow({
   );
 }
 
+/* Styles */
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: BG,
   },
+
   flex: {
     flex: 1,
   },
+
   header: {
     minHeight: 64,
     paddingHorizontal: 17,
@@ -1059,171 +1090,212 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     backgroundColor: BG,
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255,255,255,0.055)",
+    borderBottomColor: BORDER,
   },
+
   headerButton: {
     width: 42,
     height: 42,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 15,
-    backgroundColor: "#11151B",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 5,
+    elevation: 1,
   },
+
   headerCenter: {
     alignItems: "center",
     flex: 1,
   },
+
   brand: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 4,
   },
+
   headerTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "800",
     marginTop: 4,
   },
+
   scrollContent: {
     paddingHorizontal: 18,
     paddingTop: 18,
     paddingBottom: 12,
   },
+
   serviceCard: {
     flexDirection: "row",
     alignItems: "center",
     borderRadius: 22,
     padding: 15,
-    backgroundColor: "rgba(223,174,69,0.055)",
+    backgroundColor: CARD_SOFT,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.24)",
+    borderColor: BORDER_GOLD,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    elevation: 2,
   },
+
   serviceIcon: {
     width: 48,
     height: 48,
     borderRadius: 17,
-    backgroundColor: "rgba(223,174,69,0.12)",
+    backgroundColor: "#F8EFD9",
     alignItems: "center",
     justifyContent: "center",
   },
+
   serviceText: {
     flex: 1,
     marginLeft: 13,
   },
+
   eyebrow: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 9,
-    fontWeight: "800",
-    letterSpacing: 1.7,
+    fontWeight: "900",
+    letterSpacing: 1.5,
   },
+
   serviceName: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "900",
     marginTop: 6,
   },
+
   serviceBadge: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+    width: 27,
+    height: 27,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#F6EBCF",
   },
+
   progressSection: {
     marginTop: 25,
   },
+
   progressTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
+
   progressLabel: {
-    color: "#A1A7B1",
-    fontSize: 10,
-    fontWeight: "700",
-    letterSpacing: 0.7,
-  },
-  progressPercent: {
-    color: GOLD,
+    color: MUTED,
     fontSize: 10,
     fontWeight: "800",
+    letterSpacing: 0.7,
   },
+
+  progressPercent: {
+    color: GOLD_DARK,
+    fontSize: 10,
+    fontWeight: "900",
+  },
+
   progressTrack: {
-    height: 5,
-    backgroundColor: "#1C2027",
+    height: 6,
+    backgroundColor: "#F0F1F4",
     borderRadius: 10,
     marginTop: 12,
     overflow: "hidden",
   },
+
   progressFill: {
     height: "100%",
     backgroundColor: GOLD,
     borderRadius: 10,
   },
+
   stepLabels: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginTop: 16,
   },
+
   stepLabelItem: {
     alignItems: "center",
     flex: 1,
     gap: 6,
   },
+
   stepDot: {
-    width: 23,
-    height: 23,
+    width: 24,
+    height: 24,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#343A43",
-    backgroundColor: "#11151A",
+    borderColor: "#DDE1E8",
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
   },
+
   stepDotActive: {
     backgroundColor: GOLD,
     borderColor: GOLD,
   },
+
   stepDotText: {
-    color: "#8B929D",
+    color: MUTED,
     fontSize: 9,
-    fontWeight: "800",
+    fontWeight: "900",
   },
+
   stepDotTextActive: {
-    color: "#08090B",
+    color: "#172033",
   },
+
   stepLabelText: {
-    color: "#606772",
+    color: "#A0A7B2",
     fontSize: 9,
-    fontWeight: "600",
+    fontWeight: "700",
   },
+
   stepLabelTextActive: {
-    color: "#E8D2A5",
+    color: GOLD_DARK,
+    fontWeight: "900",
   },
+
   stepContent: {
     paddingTop: 32,
   },
+
   sectionHeading: {
     marginBottom: 22,
   },
+
   sectionTitle: {
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 25,
     lineHeight: 34,
     fontWeight: "900",
     marginTop: 10,
     letterSpacing: -0.6,
   },
+
   sectionDescription: {
-    color: "#8A919C",
+    color: MUTED,
     fontSize: 12,
     lineHeight: 20,
     marginTop: 10,
   },
+
   goldDivider: {
     height: 3,
     width: 42,
@@ -1231,9 +1303,11 @@ const styles = StyleSheet.create({
     backgroundColor: GOLD,
     marginTop: 16,
   },
+
   optionsList: {
     gap: 11,
   },
+
   projectOption: {
     minHeight: 82,
     flexDirection: "row",
@@ -1243,63 +1317,80 @@ const styles = StyleSheet.create({
     backgroundColor: CARD,
     borderWidth: 1,
     borderColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.035,
+    shadowRadius: 6,
+    elevation: 1,
   },
+
   optionSelected: {
-    backgroundColor: "rgba(223,174,69,0.075)",
-    borderColor: "rgba(223,174,69,0.65)",
+    backgroundColor: CARD_SOFT,
+    borderColor: GOLD,
+    borderWidth: 1.3,
   },
+
   optionIcon: {
     width: 47,
     height: 47,
     borderRadius: 16,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#FBF5E8",
     alignItems: "center",
     justifyContent: "center",
   },
+
   optionIconSelected: {
     backgroundColor: GOLD,
   },
+
   optionText: {
     flex: 1,
     marginLeft: 12,
     marginRight: 8,
   },
+
   optionTitle: {
-    color: "#F5F6F8",
+    color: TEXT,
     fontSize: 13,
-    fontWeight: "800",
+    fontWeight: "900",
   },
+
   optionSubtitle: {
-    color: "#8B929D",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 15,
     marginTop: 5,
   },
+
   fieldHeading: {
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
     marginBottom: 14,
   },
+
   fieldHeadingIcon: {
     width: 30,
     height: 30,
     borderRadius: 10,
-    backgroundColor: "rgba(223,174,69,0.10)",
+    backgroundColor: "#FBF3E1",
     alignItems: "center",
     justifyContent: "center",
   },
+
   fieldHeadingText: {
-    color: "#F2F3F5",
+    color: TEXT,
     fontSize: 13,
-    fontWeight: "800",
+    fontWeight: "900",
   },
+
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
     gap: 10,
   },
+
   optionChip: {
     width: "48%",
     minHeight: 57,
@@ -1314,36 +1405,44 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 5,
   },
+
   optionChipSelected: {
-    backgroundColor: "rgba(223,174,69,0.09)",
-    borderColor: "rgba(223,174,69,0.65)",
+    backgroundColor: CARD_SOFT,
+    borderColor: GOLD,
+    borderWidth: 1.3,
   },
+
   optionChipText: {
     flex: 1,
-    color: "#C3C8D0",
+    color: "#586273",
     fontSize: 11,
     lineHeight: 16,
-    fontWeight: "600",
+    fontWeight: "700",
   },
+
   optionChipTextSelected: {
-    color: "#EAC779",
-    fontWeight: "800",
+    color: GOLD_DARK,
+    fontWeight: "900",
   },
+
   fieldLabelRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
     marginBottom: 10,
   },
+
   fieldLabel: {
-    color: "#F0F1F4",
+    color: TEXT,
     fontSize: 12,
-    fontWeight: "800",
+    fontWeight: "900",
   },
+
   optionalText: {
-    color: "#727985",
+    color: MUTED,
     fontSize: 10,
   },
+
   inputWrap: {
     minHeight: 55,
     paddingHorizontal: 15,
@@ -1351,17 +1450,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 12,
     borderRadius: 17,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.025,
+    shadowRadius: 5,
+    elevation: 1,
   },
+
   input: {
     flex: 1,
     minWidth: 0,
-    color: "#FFFFFF",
+    color: TEXT,
     fontSize: 13,
     paddingVertical: Platform.OS === "ios" ? 15 : 10,
   },
+
   phoneInputWrap: {
     minHeight: 55,
     paddingHorizontal: 15,
@@ -1369,48 +1475,60 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 12,
     borderRadius: 17,
-    backgroundColor: CARD,
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.025,
+    shadowRadius: 5,
+    elevation: 1,
   },
+
   countryCode: {
     borderRightWidth: 1,
     borderRightColor: BORDER,
     paddingRight: 12,
   },
+
   countryCodeText: {
-    color: "#A8AFB9",
+    color: TEXT,
     fontSize: 12,
-    fontWeight: "700",
+    fontWeight: "900",
   },
+
   summaryCard: {
     marginTop: 28,
     padding: 16,
     borderRadius: 21,
-    backgroundColor: "rgba(223,174,69,0.045)",
+    backgroundColor: CARD_SOFT,
     borderWidth: 1,
-    borderColor: "rgba(223,174,69,0.20)",
+    borderColor: BORDER_GOLD,
   },
+
   summaryHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
     marginBottom: 17,
   },
+
   summaryHeaderIcon: {
     width: 30,
     height: 30,
     borderRadius: 10,
-    backgroundColor: "rgba(223,174,69,0.11)",
+    backgroundColor: "#F8EFD9",
     alignItems: "center",
     justifyContent: "center",
   },
+
   summaryTitle: {
-    color: GOLD,
+    color: GOLD_DARK,
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
+
   summaryRow: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1418,28 +1536,32 @@ const styles = StyleSheet.create({
     gap: 15,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255,255,255,0.055)",
+    borderBottomColor: "#F0E9D9",
   },
+
   summaryLabel: {
     flex: 0.85,
-    color: "#9299A4",
+    color: MUTED,
     fontSize: 11,
   },
+
   summaryValue: {
     flex: 1.15,
-    color: "#F1F2F4",
+    color: TEXT,
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "800",
     textAlign: "right",
   },
+
   consent: {
-    color: "#777F8A",
+    color: MUTED,
     fontSize: 10,
     lineHeight: 17,
     textAlign: "center",
     marginTop: 16,
     paddingHorizontal: 5,
   },
+
   footer: {
     flexDirection: "row",
     alignItems: "center",
@@ -1447,20 +1569,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 12,
     paddingBottom: Platform.OS === "android" ? 12 : 8,
-    backgroundColor: "#090B0F",
+    backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
     borderTopColor: BORDER,
+    shadowColor: "#172033",
+    shadowOffset: { width: 0, height: -3 },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    elevation: 5,
   },
+
   footerBack: {
     width: 51,
     height: 54,
     borderRadius: 17,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#171B22",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: BORDER,
   },
+
   continueButton: {
     flex: 1,
     minHeight: 54,
@@ -1471,21 +1600,32 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 9,
+    shadowColor: GOLD_DARK,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.16,
+    shadowRadius: 6,
+    elevation: 2,
   },
+
   continueDisabled: {
-    backgroundColor: "#24272D",
+    backgroundColor: "#ECEEF2",
+    shadowOpacity: 0,
+    elevation: 0,
   },
+
   continueText: {
-    color: "#08090B",
+    color: "#172033",
     fontSize: 12,
     fontWeight: "900",
     textAlign: "center",
     flexShrink: 1,
   },
+
   continueTextDisabled: {
-    color: "#727781",
+    color: "#9299A4",
   },
+
   pressed: {
-    opacity: 0.82,
+    opacity: 0.75,
   },
 });
