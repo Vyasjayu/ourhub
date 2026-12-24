@@ -1,391 +1,492 @@
+
 import React, { useEffect, useRef, useState } from "react";
 
 import {
-  Dimensions,
-  Image,
-  ImageSourcePropType,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
   View,
+  Text,
+  StyleSheet,
+  FlatList,
+  Image,
+  Pressable,
+  Dimensions,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+  // ViewToken,
+  ListRenderItem,
 } from "react-native";
 
-import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
+
+import {
+  ArrowRight,
+  Sparkles,
+  ShieldCheck,
+} from "lucide-react-native";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
-const COLORS = {
-  white: "#FFFFFF",
-  navy: "#172B45",
-  text: "#263449",
-  muted: "#8190A3",
-  gold: "#B88722",
-  goldLight: "#D4A63C",
-  border: "#E7EAF0",
-  cream: "#FBF7EC",
-};
+const BANNER_WIDTH = SCREEN_WIDTH - 32;
+const BANNER_HEIGHT = 235;
+const SLIDE_INTERVAL = 4500;
 
 type BannerItem = {
   id: string;
+  eyebrow: string;
   title: string;
-  subtitle: string;
-  buttonText: string;
-  image: ImageSourcePropType;
+  description: string;
+  button: string;
+  image: any;
   route: string;
+  accent: string;
 };
 
-const BANNERS: BannerItem[] = [
+const banners: BannerItem[] = [
   {
     id: "pooja",
-    title: "Book Trusted Pandits",
-    subtitle: "Pooja, Path & Religious Services",
-    buttonText: "Book Now",
+    eyebrow: "DIVINE EXPERIENCES",
+    title: "Make Every\nMoment Sacred",
+    description: "Book experienced pandits for your special occasions.",
+    button: "Explore Pooja",
     image: require("../../assets/images/pooja.png"),
     route: "/pooja",
+    accent: "#C99A43",
   },
   {
     id: "home",
-    title: "Home Services",
-    subtitle: "Professional Help at Your Doorstep",
-    buttonText: "Explore Services",
+    eyebrow: "HOME SERVICES",
+    title: "Your Home,\nOur Responsibility",
+    description: "Reliable professionals for your everyday needs.",
+    button: "Explore Services",
     image: require("../../assets/images/home-services-banner.png"),
     route: "/home-services",
+    accent: "#3D9A84",
   },
   {
     id: "web",
-    title: "Grow Your Business Online",
-    subtitle: "Website & Digital Solutions",
-    buttonText: "Explore Now",
+    eyebrow: "DIGITAL SOLUTIONS",
+    title: "Grow Your\nBusiness Online",
+    description: "Creative websites and digital solutions for you.",
+    button: "Explore Now",
     image: require("../../assets/images/web-development-banner.png"),
-    route: "/web-development/web-development",
+    route: "/web-development-details",
+    accent: "#7388D8",
   },
   {
     id: "events",
-    title: "Make Every Event Special",
-    subtitle: "Event Planning & Management",
-    buttonText: "Explore Events",
+    eyebrow: "EVENT MANAGEMENT",
+    title: "Celebrate Life,\nWe Plan It All",
+    description: "Make your celebrations unforgettable.",
+    button: "Explore Events",
     image: require("../../assets/images/events-banner.png"),
     route: "/eventManagement",
+    accent: "#D77A9B",
   },
 ];
 
 export default function HeroBanner() {
-  const scrollRef =
-    useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const router = useRouter();
+
+  const flatListRef = useRef<FlatList<BannerItem>>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [bannerWidth, setBannerWidth] = useState(
-    Math.max(0, SCREEN_WIDTH - 24)
-  );
 
-  const bannerHeight = Math.max(
-    220,
-    Math.min(290, SCREEN_WIDTH * 0.72)
-  );
-
+  // AUTO SLIDER
   useEffect(() => {
-    if (BANNERS.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((current) => {
+        const next = (current + 1) % banners.length;
 
-    const interval = setInterval(() => {
-      const nextIndex = (activeIndex + 1) % BANNERS.length;
+        flatListRef.current?.scrollToIndex({
+          index: next,
+          animated: true,
+        });
 
-      scrollRef.current?.scrollTo({
-        x: nextIndex * bannerWidth,
-        animated: true,
+        return next;
       });
+    }, SLIDE_INTERVAL);
 
-      setActiveIndex(nextIndex);
-    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
-    return () => clearInterval(interval);
-  }, [activeIndex, bannerWidth]);
-
+  // MANUAL SWIPE
   const handleScroll = (
     event: NativeSyntheticEvent<NativeScrollEvent>
   ) => {
-    if (!bannerWidth) return;
-
     const index = Math.round(
-      event.nativeEvent.contentOffset.x / bannerWidth
+      event.nativeEvent.contentOffset.x / (BANNER_WIDTH + 12)
     );
 
-    if (
-      index >= 0 &&
-      index < BANNERS.length &&
-      index !== activeIndex
-    ) {
+    if (index >= 0 && index < banners.length) {
       setActiveIndex(index);
     }
   };
 
-  const handleBannerPress = (route: string) => {
-    router.push(route as any);
-  };
-
-  const handleDotPress = (index: number) => {
-    scrollRef.current?.scrollTo({
-      x: index * bannerWidth,
+  // DOT CLICK
+  const goToSlide = (index: number) => {
+    flatListRef.current?.scrollToIndex({
+      index,
       animated: true,
     });
 
     setActiveIndex(index);
   };
 
-  return (
-    <View style={styles.container}>
-      <View
-        style={styles.bannerWrapper}
-        onLayout={(event) => {
-          const width = event.nativeEvent.layout.width;
-
-          if (width > 0 && width !== bannerWidth) {
-            setBannerWidth(width);
-          }
-        }}
+  // BANNER ITEM
+  const renderBanner: ListRenderItem<BannerItem> = ({ item }) => {
+    return (
+      <Pressable
+        onPress={() => router.push(item.route as any)}
+        style={styles.banner}
       >
-        <ScrollView
-          ref={scrollRef}
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          scrollEventThrottle={16}
-          onMomentumScrollEnd={handleScroll}
-          bounces={false}
-          decelerationRate="fast"
-          style={{ height: bannerHeight }}
-        >
-          {BANNERS.map((banner, index) => (
-            <Pressable
-              key={banner.id}
-              onPress={() => handleBannerPress(banner.route)}
+        <Image
+          source={item.image}
+          style={styles.bannerImage}
+          resizeMode="cover"
+        />
+
+        <LinearGradient
+          colors={[
+            "rgba(8,17,29,0.94)",
+            "rgba(8,17,29,0.76)",
+            "rgba(8,17,29,0.22)",
+            "rgba(8,17,29,0.02)",
+          ]}
+          locations={[0, 0.43, 0.76, 1]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={styles.imageOverlay}
+        />
+
+        <LinearGradient
+          colors={[
+            "transparent",
+            "rgba(5,12,22,0.35)",
+          ]}
+          style={styles.bottomOverlay}
+        />
+
+        <View style={styles.content}>
+          <View style={styles.eyebrowPill}>
+            <View
               style={[
-                styles.bannerCard,
-                {
-                  width: bannerWidth,
-                  height: bannerHeight,
-                },
-              ]}
-            >
-              <Image
-                source={banner.image}
-                style={styles.backgroundImage}
-                resizeMode="contain"
-              />
-
-              <LinearGradient
-                colors={[
-                  "rgba(255,255,255,0.02)",
-                  "rgba(255,255,255,0.02)",
-                ]}
-                style={styles.imageOverlay}
-                pointerEvents="none"
-              />
-
-              <View style={styles.bannerContent}>
-                <View style={styles.textContainer}>
-                  <View style={styles.topBadge}>
-                    <View style={styles.badgeDot} />
-                    <Text style={styles.badgeText}>
-                      OURHUB SERVICES
-                    </Text>
-                  </View>
-
-                  <Text
-                    style={styles.title}
-                    numberOfLines={2}
-                  >
-                    {banner.title}
-                  </Text>
-
-                  <Text
-                    style={styles.subtitle}
-                    numberOfLines={2}
-                  >
-                    {banner.subtitle}
-                  </Text>
-
-                  <View style={styles.button}>
-                    <Text style={styles.buttonText}>
-                      {banner.buttonText}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </View>
-
-      <View style={styles.bottomRow}>
-        <View style={styles.dotsContainer}>
-          {BANNERS.map((banner, index) => (
-            <Pressable
-              key={banner.id}
-              onPress={() => handleDotPress(index)}
-              hitSlop={8}
-              style={[
-                styles.dot,
-                activeIndex === index
-                  ? styles.activeDot
-                  : styles.inactiveDot,
+                styles.eyebrowDot,
+                { backgroundColor: item.accent },
               ]}
             />
-          ))}
+
+            <Text style={styles.bannerEyebrow}>
+              {item.eyebrow}
+            </Text>
+          </View>
+
+          <Text style={styles.bannerTitle}>
+            {item.title}
+          </Text>
+
+          <Text
+            style={styles.description}
+            numberOfLines={2}
+          >
+            {item.description}
+          </Text>
+
+          <View style={styles.buttonRow}>
+            <View style={styles.ctaButton}>
+              <Text style={styles.ctaText}>
+                {item.button}
+              </Text>
+
+              <ArrowRight size={15} color="#172333" />
+            </View>
+          </View>
         </View>
 
-        <Text style={styles.counter}>
-          {String(activeIndex + 1).padStart(2, "0")}
-          {" / "}
-          {String(BANNERS.length).padStart(2, "0")}
-        </Text>
+        <View
+          style={[
+            styles.accentLine,
+            { backgroundColor: item.accent },
+          ]}
+        />
+      </Pressable>
+    );
+  };
+
+  return (
+    <View style={styles.wrapper}>
+      {/* HEADER */}
+      <View style={styles.sectionHeader}>
+        <View style={styles.headingContainer}>
+          <View style={styles.sectionEyebrow}>
+            <Sparkles size={13} color="#B18435" />
+
+            <Text style={styles.eyebrowText}>
+              WELCOME TO OURHUB
+            </Text>
+          </View>
+
+          <Text style={styles.sectionTitle}>
+            Services made{" "}
+            <Text style={styles.goldText}>simple.</Text>
+          </Text>
+        </View>
+
+        <View style={styles.trustBadge}>
+          <ShieldCheck size={14} color="#A47B32" />
+
+          <Text style={styles.trustText}>
+            Trusted
+          </Text>
+        </View>
+      </View>
+
+      {/* CAROUSEL */}
+      <FlatList
+        ref={flatListRef}
+        data={banners}
+        renderItem={renderBanner}
+        keyExtractor={(item) => item.id}
+        horizontal
+        pagingEnabled={false}
+        snapToInterval={BANNER_WIDTH + 12}
+        snapToAlignment="start"
+        decelerationRate="fast"
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        onMomentumScrollEnd={handleScroll}
+        getItemLayout={(_, index) => ({
+          length: BANNER_WIDTH + 12,
+          offset: (BANNER_WIDTH + 12) * index,
+          index,
+        })}
+        onScrollToIndexFailed={(info) => {
+          setTimeout(() => {
+            flatListRef.current?.scrollToOffset({
+              offset: info.index * (BANNER_WIDTH + 12),
+              animated: true,
+            });
+          }, 300);
+        }}
+      />
+
+      {/* PAGINATION */}
+      <View style={styles.pagination}>
+        {banners.map((item, index) => (
+          <Pressable
+            key={item.id}
+            onPress={() => goToSlide(index)}
+            style={[
+              styles.dot,
+              activeIndex === index && styles.activeDot,
+            ]}
+          />
+        ))}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 12,
-    paddingTop: 8,
-    paddingBottom: 10,
+  wrapper: {
+    marginTop: 18,
+    marginBottom: 12,
   },
 
-  bannerWrapper: {
-    width: "100%",
-    overflow: "hidden",
-    borderRadius: 18,
-    backgroundColor: COLORS.cream,
+  sectionHeader: {
+    paddingHorizontal: 18,
+    marginBottom: 14,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  headingContainer: {
+    flex: 1,
+  },
+
+  sectionEyebrow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    marginBottom: 5,
+  },
+
+  eyebrowText: {
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 1.4,
+    color: "#9A783A",
+  },
+
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+    color: "#182538",
+    letterSpacing: -0.7,
+  },
+
+  goldText: {
+    color: "#B18435",
+  },
+
+  trustBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 20,
+    backgroundColor: "#F7F1E5",
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: "#EDE1C9",
   },
 
-  bannerCard: {
-    position: "relative",
+  trustText: {
+    color: "#8D6B2D",
+    fontSize: 10,
+    fontWeight: "700",
+  },
+
+  scrollContent: {
+    paddingHorizontal: 16,
+    gap: 12,
+  },
+
+  banner: {
+    width: BANNER_WIDTH,
+    height: BANNER_HEIGHT,
+    borderRadius: 22,
     overflow: "hidden",
-    backgroundColor: COLORS.cream,
+    position: "relative",
+    backgroundColor: "#152338",
+    borderWidth: 1,
+    borderColor: "rgba(35,45,55,0.10)",
   },
 
-  backgroundImage: {
-    ...StyleSheet.absoluteFill,
+  bannerImage: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     width: "100%",
     height: "100%",
   },
 
   imageOverlay: {
-    ...StyleSheet.absoluteFill,
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
 
-  bannerContent: {
-    flex: 1,
+  bottomOverlay: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 75,
+  },
+
+  content: {
+    position: "absolute",
+    left: 19,
+    top: 18,
+    bottom: 17,
+    width: "66%",
+    zIndex: 2,
     justifyContent: "center",
-    paddingHorizontal: 18,
-    paddingVertical: 16,
   },
 
-  textContainer: {
-    width: "62%",
-    maxWidth: 260,
-    alignItems: "flex-start",
-  },
-
-  topBadge: {
+  eyebrowPill: {
+    alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.92)",
-    borderWidth: 1,
-    borderColor: "#EDE1C4",
-    borderRadius: 20,
+    gap: 7,
     paddingHorizontal: 9,
-    paddingVertical: 5,
+    paddingVertical: 6,
+    borderRadius: 6,
+    backgroundColor: "rgba(255,255,255,0.14)",
     marginBottom: 12,
   },
 
-  badgeDot: {
+  eyebrowDot: {
     width: 6,
     height: 6,
-    borderRadius: 3,
-    backgroundColor: COLORS.gold,
-    marginRight: 6,
+    borderRadius: 6,
   },
 
-  badgeText: {
-    color: COLORS.gold,
+  bannerEyebrow: {
     fontSize: 9,
     fontWeight: "800",
-    letterSpacing: 0.8,
+    letterSpacing: 1,
+    color: "#FFFFFF",
   },
 
-  title: {
-    color: COLORS.navy,
-    fontSize: 23,
-    fontWeight: "800",
-    lineHeight: 29,
-    marginBottom: 7,
+  bannerTitle: {
+    color: "#FFFFFF",
+    fontSize: 25,
+    lineHeight: 30,
+    fontWeight: "900",
+    letterSpacing: -0.8,
+    marginBottom: 9,
   },
 
-  subtitle: {
-    color: COLORS.text,
-    fontSize: 12,
+  description: {
+    color: "rgba(255,255,255,0.88)",
+    fontSize: 11,
+    lineHeight: 16,
     fontWeight: "500",
-    lineHeight: 18,
-    marginBottom: 15,
+    maxWidth: 210,
   },
 
-  button: {
-    backgroundColor: COLORS.gold,
-    borderRadius: 9,
-    paddingHorizontal: 14,
+  buttonRow: {
+    marginTop: 15,
+  },
+
+  ctaButton: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: 13,
     paddingVertical: 10,
-    minHeight: 36,
+    borderRadius: 9,
+    backgroundColor: "#E8C477",
+  },
+
+  ctaText: {
+    color: "#172333",
+    fontSize: 10,
+    fontWeight: "800",
+  },
+
+  accentLine: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 4,
+  },
+
+  pagination: {
+    flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-  },
-
-  buttonText: {
-    color: COLORS.white,
-    fontSize: 11,
-    fontWeight: "700",
-  },
-
-  bottomRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 4,
-    paddingTop: 11,
-  },
-
-  dotsContainer: {
-    flexDirection: "row",
-    alignItems: "center",
     gap: 6,
+    marginTop: 12,
   },
 
   dot: {
+    width: 6,
     height: 6,
     borderRadius: 5,
+    backgroundColor: "#D7D9DC",
   },
 
   activeDot: {
-    width: 20,
-    backgroundColor: COLORS.gold,
-  },
-
-  inactiveDot: {
-    width: 6,
-    backgroundColor: "#D5DCE5",
-  },
-
-  counter: {
-    color: COLORS.muted,
-    fontSize: 10,
-    fontWeight: "700",
-    letterSpacing: 0.5,
+    width: 22,
+    backgroundColor: "#B18435",
   },
 });
