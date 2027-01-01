@@ -7,12 +7,14 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ourhub",
-    "userInterfaceStyle": "automatic",
+
+    "userInterfaceStyle": "light",
 
     "android": {
       "package": "com.ourhub.services",
+      "userInterfaceStyle": "light",
       "adaptiveIcon": {
-        "backgroundColor": "#071321",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/icon.png",
         "monochromeImage": "./assets/images/icon.png"
       },
@@ -29,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#071321",
+          "backgroundColor": "#FFFFFF",
           "image": "./assets/images/icon.png",
           "imageWidth": 76
         }
