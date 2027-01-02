@@ -9,6 +9,9 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
+  Sparkles,
+  CheckCircle2,
+  Headphones,
 } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
@@ -48,7 +51,6 @@ const footerLinks = [
 
 export default function Footer() {
   const { language } = useLanguage();
-
   const isHindi = language === "hi";
 
   const t = {
@@ -57,300 +59,339 @@ export default function Footer() {
       : "ALL SERVICES, ONE HUB",
 
     description: isHindi
-      ? "धार्मिक सेवाओं, होम सर्विसेज, कंस्ट्रक्शन, इवेंट्स, वेब डेवलपमेंट और अन्य सेवाओं के लिए भरोसेमंद प्रोफेशनल्स बुक करें — सब कुछ एक ही जगह।"
-      : "Book trusted professionals for religious services, home services, construction, events, web development and more — all from one place.",
+      ? "धार्मिक सेवाओं, होम सर्विसेज, कंस्ट्रक्शन, इवेंट्स, वेब डेवलपमेंट और अन्य सेवाओं के लिए भरोसेमंद प्रोफेशनल्स बुक करें। आपकी सभी जरूरतों का एक ही समाधान।"
+      : "Book trusted professionals for religious services, home services, construction, events, web development and more. All your service needs, conveniently in one place.",
 
-    verified: isHindi
-      ? "वेरिफाइड"
-      : "Verified",
+    verified: isHindi ? "वेरिफाइड प्रोफेशनल्स" : "Verified Professionals",
+    onTime: isHindi ? "आसान बुकिंग" : "Easy Booking",
+    support: isHindi ? "कस्टमर सपोर्ट" : "Customer Support",
 
-    onTime: isHindi
-      ? "समय पर"
-      : "On Time",
+    quickLinks: isHindi ? "महत्वपूर्ण लिंक्स" : "Quick Links",
+    contactUs: isHindi ? "संपर्क जानकारी" : "Contact Information",
 
-    support: isHindi
-      ? "सपोर्ट"
-      : "Support",
+    email: isHindi ? "ईमेल एड्रेस" : "Email Address",
+    phone: isHindi ? "फोन नंबर" : "Phone Number",
 
-    quickLinks: isHindi
-      ? "क्विक लिंक्स"
-      : "Quick Links",
+    serviceAreas: isHindi ? "हमारे सर्विस एरिया" : "Our Service Areas",
+    workingHours: isHindi ? "कार्य समय" : "Working Hours",
 
-    contactUs: isHindi
-      ? "संपर्क करें"
-      : "Contact Us",
-
-    email: isHindi
-      ? "ईमेल"
-      : "Email",
-
-    phone: isHindi
-      ? "फोन"
-      : "Phone",
-
-    serviceAreas: isHindi
-      ? "सर्विस एरिया"
-      : "Service Areas",
-
-    workingHours: isHindi
-      ? "कार्य समय"
-      : "Working Hours",
-
-    days: isHindi
-      ? "सोमवार – शनिवार"
-      : "Monday – Saturday",
+    days: isHindi ? "सोमवार – रविवार" : "Monday – Sunday",
 
     chat: isHindi
-      ? "OurHub से चैट करें"
-      : "Chat With OurHub",
+      ? "WhatsApp पर हमसे बात करें"
+      : "Chat With Us on WhatsApp",
+
+    chatDescription: isHindi
+      ? "बुकिंग या किसी भी जानकारी के लिए हमसे संपर्क करें।"
+      : "Contact us for bookings, assistance or any service-related queries.",
 
     allRights: isHindi
       ? "सर्वाधिकार सुरक्षित।"
       : "All Rights Reserved.",
+
+    madeForYou: isHindi
+      ? "आपकी सुविधा के लिए बनाया गया"
+      : "Made for Your Convenience",
   };
 
   return (
-    <footer className="w-full border-t border-white/[0.08] bg-[#050B14] text-white">
-      <div className="mx-auto w-full max-w-[430px] overflow-hidden px-5 pb-6 pt-10">
-        {/* Brand */}
-        <div className="mb-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#DFAE45]/30 bg-[#DFAE45]/10">
-              <span className="text-lg font-black text-[#DFAE45]">
-                OH
-              </span>
-            </div>
+    <footer className="relative mt-12 overflow-hidden border-t border-[#E9DFCB] bg-[#FFFCF6] text-[#172B45] sm:mt-16">
 
-            <div>
-              <h2 className="text-xl font-extrabold tracking-tight">
-                OurHub{" "}
-                <span className="text-[#DFAE45]">
-                  Services
+      {/* Background Decorations */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#D4A63C]/[0.07] blur-[90px]" />
+
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#172B45]/[0.04] blur-[100px]" />
+
+      {/* Main Footer */}
+      <div className="relative mx-auto max-w-7xl px-4 pb-6 pt-12 sm:px-6 sm:pt-14 lg:px-8 lg:pt-16">
+
+        {/* Top Footer Grid */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr] lg:gap-14">
+
+          {/* Brand Section */}
+          <div>
+
+            {/* Logo */}
+            <Link
+              href="/"
+              className="mb-5 inline-flex items-center gap-3"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4A63C]/30 bg-gradient-to-br from-[#172B45] to-[#294766] shadow-lg shadow-[#172B45]/10">
+                <span className="text-lg font-black tracking-tight text-[#FFE08A]">
+                  OH
                 </span>
-              </h2>
-
-              <p className="mt-0.5 text-[11px] font-medium tracking-wide text-white/40">
-                {t.tagline}
-              </p>
-            </div>
-          </div>
-
-          <p className="text-[13px] leading-6 text-white/55">
-            {t.description}
-          </p>
-        </div>
-
-        {/* Trust Strip */}
-        <div className="mb-9 grid grid-cols-3 divide-x divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-white/[0.025] py-4">
-          <div className="flex flex-col items-center gap-1.5 text-center">
-            <ShieldCheck
-              size={18}
-              className="text-[#DFAE45]"
-            />
-
-            <span className="text-[10px] font-semibold text-white/65">
-              {t.verified}
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 text-center">
-            <Clock3
-              size={18}
-              className="text-[#DFAE45]"
-            />
-
-            <span className="text-[10px] font-semibold text-white/65">
-              {t.onTime}
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 text-center">
-            <MessageCircle
-              size={18}
-              className="text-[#DFAE45]"
-            />
-
-            <span className="text-[10px] font-semibold text-white/65">
-              {t.support}
-            </span>
-          </div>
-        </div>
-
-        {/* Quick Links */}
-        <div className="mb-8">
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-sm font-bold tracking-wide text-white">
-              {t.quickLinks}
-            </h3>
-
-            <div className="h-px w-20 bg-gradient-to-r from-[#DFAE45]/50 to-transparent" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2">
-            {footerLinks.map((item) => (
-              <FooterLink
-                key={item.href}
-                href={item.href}
-                label={
-                  isHindi
-                    ? item.hi
-                    : item.en
-                }
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Contact */}
-        <div className="mb-8">
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-sm font-bold tracking-wide text-white">
-              {t.contactUs}
-            </h3>
-
-            <div className="h-px w-20 bg-gradient-to-r from-[#DFAE45]/50 to-transparent" />
-          </div>
-
-          <div className="space-y-3">
-            {/* Email */}
-            <a
-              href="mailto:support@ourhubservices.com"
-              className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition active:scale-[0.99]"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DFAE45]/10">
-                <Mail
-                  size={18}
-                  className="text-[#DFAE45]"
-                />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/35">
-                  {t.email}
-                </p>
-
-                <p className="mt-0.5 truncate text-[13px] font-medium text-white/80">
-                  support@ourhubservices.com
-                </p>
-              </div>
-
-              <ArrowUpRight
-                size={16}
-                className="text-white/25 transition group-hover:text-[#DFAE45]"
-              />
-            </a>
-
-            {/* Phone */}
-            <a
-              href="tel:+918878632431"
-              className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition active:scale-[0.99]"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DFAE45]/10">
-                <Phone
-                  size={18}
-                  className="text-[#DFAE45]"
-                />
-              </div>
-
-              <div className="flex-1">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/35">
-                  {t.phone}
-                </p>
-
-                <p className="mt-0.5 text-[13px] font-medium text-white/80">
-                  +91 88786 32431
-                </p>
-              </div>
-
-              <ArrowUpRight
-                size={16}
-                className="text-white/25 transition group-hover:text-[#DFAE45]"
-              />
-            </a>
-
-            {/* Location */}
-            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DFAE45]/10">
-                <MapPin
-                  size={18}
-                  className="text-[#DFAE45]"
-                />
               </div>
 
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/35">
-                  {t.serviceAreas}
-                </p>
+                <h2 className="text-xl font-extrabold tracking-tight text-[#172B45] sm:text-2xl">
+                  OurHub{" "}
+                  <span className="text-[#B88722]">
+                    Services
+                  </span>
+                </h2>
 
-                <p className="mt-0.5 text-[13px] font-medium text-white/80">
-                  Ujjain • Ratlam • Indore
+                <p className="mt-0.5 text-[10px] font-bold tracking-[1.7px] text-[#A87919]">
+                  {t.tagline}
                 </p>
               </div>
-            </div>
+            </Link>
 
-            {/* Working Hours */}
-            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DFAE45]/10">
-                <Clock3
-                  size={18}
-                  className="text-[#DFAE45]"
+            {/* Description */}
+            <p className="max-w-md text-sm leading-7 text-slate-500">
+              {t.description}
+            </p>
+
+            {/* Trust Points */}
+            <div className="mt-6 flex flex-wrap gap-2">
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A63C]/20 bg-white px-3 py-2 shadow-sm">
+                <ShieldCheck
+                  size={14}
+                  className="text-[#B88722]"
                 />
+
+                <span className="text-[10px] font-bold text-[#172B45]">
+                  {t.verified}
+                </span>
               </div>
 
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/35">
-                  {t.workingHours}
-                </p>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A63C]/20 bg-white px-3 py-2 shadow-sm">
+                <CheckCircle2
+                  size={14}
+                  className="text-[#B88722]"
+                />
 
-                <p className="mt-0.5 text-[13px] font-medium text-white/80">
-                  {t.days}
-                </p>
-
-                <p className="text-[11px] text-white/45">
-                  9:00 AM – 8:00 PM
-                </p>
+                <span className="text-[10px] font-bold text-[#172B45]">
+                  {t.onTime}
+                </span>
               </div>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A63C]/20 bg-white px-3 py-2 shadow-sm">
+                <Headphones
+                  size={14}
+                  className="text-[#B88722]"
+                />
+
+                <span className="text-[10px] font-bold text-[#172B45]">
+                  {t.support}
+                </span>
+              </div>
+
             </div>
           </div>
+
+          {/* Quick Links */}
+          <div>
+
+            <FooterHeading title={t.quickLinks} />
+
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-1">
+
+              {footerLinks.map((item) => (
+                <FooterLink
+                  key={item.href}
+                  href={item.href}
+                  label={isHindi ? item.hi : item.en}
+                />
+              ))}
+
+            </div>
+          </div>
+
+          {/* Contact Section */}
+          <div>
+
+            <FooterHeading title={t.contactUs} />
+
+            <div className="space-y-3">
+
+              {/* Email */}
+              <a
+                href="mailto:support@ourhubservices.com"
+                className="group flex items-center gap-3 rounded-2xl border border-[#E9DFCB] bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4A63C]/50 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF9EC] text-[#B88722] transition group-hover:bg-[#172B45] group-hover:text-[#FFE08A]">
+                  <Mail size={19} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {t.email}
+                  </p>
+
+                  <p className="mt-1 truncate text-xs font-bold text-[#172B45] sm:text-sm">
+                    support@ourhubservices.com
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  size={16}
+                  className="shrink-0 text-slate-300 transition group-hover:text-[#B88722]"
+                />
+              </a>
+
+              {/* Phone */}
+              <a
+                href="tel:+918878632431"
+                className="group flex items-center gap-3 rounded-2xl border border-[#E9DFCB] bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4A63C]/50 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF9EC] text-[#B88722] transition group-hover:bg-[#172B45] group-hover:text-[#FFE08A]">
+                  <Phone size={19} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {t.phone}
+                  </p>
+
+                  <p className="mt-1 text-sm font-bold text-[#172B45]">
+                    +91 88786 32431
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  size={16}
+                  className="shrink-0 text-slate-300 transition group-hover:text-[#B88722]"
+                />
+              </a>
+
+              {/* Location */}
+              <div className="flex items-center gap-3 rounded-2xl border border-[#E9DFCB] bg-white p-3.5 shadow-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF9EC] text-[#B88722]">
+                  <MapPin size={19} />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {t.serviceAreas}
+                  </p>
+
+                  <p className="mt-1 text-sm font-bold text-[#172B45]">
+                    Ujjain • Ratlam • Indore
+                  </p>
+                </div>
+              </div>
+
+              {/* Working Hours */}
+              <div className="flex items-center gap-3 rounded-2xl border border-[#E9DFCB] bg-white p-3.5 shadow-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF9EC] text-[#B88722]">
+                  <Clock3 size={19} />
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {t.workingHours}
+                  </p>
+
+                  <p className="mt-1 text-sm font-bold text-[#172B45]">
+                    {t.days}
+                  </p>
+
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    9:00 AM – 8:00 PM
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
         </div>
 
         {/* WhatsApp CTA */}
-        <a
-          href="https://wa.me/918878632431"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mb-8 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#DFAE45] px-5 py-4 text-sm font-extrabold text-black shadow-[0_12px_35px_rgba(223,174,69,0.18)] transition active:scale-[0.98]"
-        >
-          <MessageCircle
-            size={19}
-            strokeWidth={2.5}
-          />
+        <div className="relative mt-12 overflow-hidden rounded-[26px] border border-[#D4A63C]/30 bg-gradient-to-br from-[#102039] via-[#172B45] to-[#203A59] px-5 py-7 shadow-[0_15px_40px_rgba(23,43,69,0.12)] sm:px-8 sm:py-8">
 
-          {t.chat}
+          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#D4A63C]/10 blur-[70px]" />
 
-          <ArrowUpRight
-            size={17}
-            strokeWidth={2.5}
-          />
-        </a>
+          <div className="pointer-events-none absolute -bottom-20 -left-20 h-48 w-48 rounded-full bg-[#D4A63C]/10 blur-[70px]" />
 
-        {/* Bottom */}
-        <div className="border-t border-white/[0.08] pt-6 text-center">
-          <p className="text-[11px] leading-5 text-white/35">
-            © {new Date().getFullYear()} OurHub Services.
-            <br />
-            {t.allRights}
-          </p>
+          <div className="relative flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
 
-          <p className="mt-3 text-[10px] font-medium tracking-wide text-[#DFAE45]/55">
-            {t.tagline}
-          </p>
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#E9BD5B]/30 bg-[#E9BD5B]/10 text-[#FFE08A]">
+                <MessageCircle size={25} />
+              </div>
+
+              <div>
+                <h3 className="text-lg font-extrabold text-white sm:text-xl">
+                  {t.chat}
+                </h3>
+
+                <p className="mt-1 max-w-md text-xs leading-6 text-white/60 sm:text-sm">
+                  {t.chatDescription}
+                </p>
+              </div>
+
+            </div>
+
+            <a
+              href="https://wa.me/918878632431"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#FFE08A] to-[#D4A63C] px-6 py-3.5 text-sm font-extrabold text-[#172B45] shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95 sm:w-auto"
+            >
+              <MessageCircle size={18} />
+
+              {isHindi ? "अभी चैट करें" : "Chat Now"}
+
+              <ArrowUpRight
+                size={17}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+
+          </div>
         </div>
+
+        {/* Bottom Footer */}
+        <div className="mt-10 border-t border-[#E9DFCB] pt-6">
+
+          <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+
+            <p className="text-xs leading-6 text-slate-500">
+              © {new Date().getFullYear()}{" "}
+              <span className="font-extrabold text-[#172B45]">
+                OurHub Services.
+              </span>{" "}
+              {t.allRights}
+            </p>
+
+            <div className="flex items-center gap-2 text-[11px] font-bold text-[#A87919]">
+              <Sparkles size={14} />
+
+              {t.madeForYou}
+            </div>
+
+          </div>
+
+          <div className="mt-5 text-center">
+            <span className="text-[10px] font-extrabold tracking-[2.5px] text-[#B88722]">
+              {t.tagline}
+            </span>
+          </div>
+
+        </div>
+
       </div>
     </footer>
   );
 }
 
+/* Footer Heading */
+function FooterHeading({ title }: { title: string }) {
+  return (
+    <div className="mb-5 flex items-center gap-3">
+      <h3 className="shrink-0 text-sm font-extrabold tracking-wide text-[#172B45]">
+        {title}
+      </h3>
+
+      <div className="h-px flex-1 bg-gradient-to-r from-[#D4A63C]/50 to-transparent" />
+    </div>
+  );
+}
+
+/* Footer Link */
 function FooterLink({
   href,
   label,
@@ -361,13 +402,13 @@ function FooterLink({
   return (
     <Link
       href={href}
-      className="group flex min-h-[44px] items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 text-[12px] font-medium text-white/60 transition active:scale-[0.98] hover:border-[#DFAE45]/20 hover:bg-[#DFAE45]/5 hover:text-[#DFAE45]"
+      className="group flex min-h-[42px] items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-500 transition-all duration-200 hover:bg-white hover:text-[#B88722] hover:shadow-sm"
     >
       <span>{label}</span>
 
       <ArrowUpRight
         size={14}
-        className="text-white/20 transition group-hover:text-[#DFAE45]"
+        className="text-slate-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#B88722]"
       />
     </Link>
   );

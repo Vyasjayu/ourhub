@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -8,10 +9,10 @@ import {
   ArrowRight,
   X,
   Search,
-  Crown,
   Sparkles,
   ArrowUpRight,
   CheckCircle2,
+  Crown,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -80,7 +81,7 @@ const services = [
   {
     id: 8,
     title: "Home Cleaning",
-    image: "/images/offers/cleaning.png",
+    image: "/home-services/home-cleaning.jpg",
     rating: "4.8",
     link: "/home-service",
     tag: "Trusted",
@@ -157,104 +158,47 @@ export default function MostBookedServices({
   const { language } = useLanguage();
   const isHindi = language === "hi";
 
-  const [isSheetOpen, setIsSheetOpen] =
-    useState(false);
-
-  const [sheetSearch, setSheetSearch] =
-    useState("");
-
-  /* ================= TRANSLATIONS ================= */
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [sheetSearch, setSheetSearch] = useState("");
 
   const t = {
-    eyebrow: isHindi
-      ? "ग्राहकों की पसंद"
-      : "CUSTOMER FAVORITES",
-
+    eyebrow: isHindi ? "ग्राहकों की पसंद" : "CUSTOMER FAVORITES",
     most: isHindi ? "सबसे" : "Most",
-
-    booked: isHindi ? "बुक की गई" : "Booked",
-
+    booked: isHindi ? "पसंदीदा सेवाएं" : "Booked Services",
     subtitle: isHindi
-      ? "हमारे ग्राहकों द्वारा भरोसेमंद और पसंद की जाने वाली सेवाएं"
-      : "Services trusted and loved by our customers",
-
-    viewAll: isHindi
-      ? "सभी देखें"
-      : "View All",
-
+      ? "आपकी जरूरतों के लिए भरोसेमंद और पसंदीदा सेवाएं"
+      : "Trusted services chosen by our customers",
+    viewAll: isHindi ? "सभी देखें" : "View All",
     verified: isHindi
       ? "वेरिफाइड प्रोफेशनल्स • भरोसेमंद सर्विस"
       : "VERIFIED PROFESSIONALS • TRUSTED SERVICE",
-
-    exploreMore: isHindi
-      ? "और सेवाएं देखें"
-      : "Explore More Services",
-
-    bookNow: isHindi
-      ? "अभी बुक करें"
-      : "Book Now",
-
-    noServices: isHindi
-      ? "कोई सेवा नहीं मिली"
-      : "No Services Found",
-
+    exploreMore: isHindi ? "और सेवाएं देखें" : "Explore All Services",
+    bookNow: isHindi ? "बुक करें" : "Book Now",
+    noServices: isHindi ? "कोई सेवा नहीं मिली" : "No Services Found",
     tryAnother: isHindi
-      ? "किसी अन्य कीवर्ड से खोजने का प्रयास करें।"
+      ? "किसी अन्य नाम से खोजने का प्रयास करें।"
       : "Try searching with another keyword.",
-
-    marketplace: isHindi
-      ? "OURHUB मार्केटप्लेस"
-      : "OURHUB MARKETPLACE",
-
-    explore: isHindi
-      ? "सेवाएं देखें"
-      : "Explore Services",
-
+    marketplace: isHindi ? "OURHUB मार्केटप्लेस" : "OURHUB MARKETPLACE",
+    explore: isHindi ? "सभी सेवाएं" : "Explore Services",
     sheetSubtitle: isHindi
-      ? "अपनी जरूरत के लिए सही सर्विस खोजें"
-      : "Find the perfect service for your needs",
-
+      ? "अपनी जरूरत के लिए सही सर्विस चुनें"
+      : "Find the right service for your needs",
     searchPlaceholder: isHindi
-      ? "सर्विस खोजें..."
-      : "Search for a service...",
-
-    available: isHindi
-      ? "उपलब्ध सेवाएं"
-      : "AVAILABLE SERVICES",
-
-    services: isHindi
-      ? "सेवाएं"
-      : "SERVICES",
-
-    book: isHindi
-      ? "बुक"
-      : "Book",
-
-    clearSearch: isHindi
-      ? "सर्च साफ करें"
-      : "Clear Search",
-
-    closeServices: isHindi
-      ? "सेवाएं बंद करें"
-      : "Close services",
-
-    close: isHindi
-      ? "बंद करें"
-      : "Close",
-
-    searchClear: isHindi
-      ? "सर्च साफ करें"
-      : "Clear search",
+      ? "अपनी सर्विस खोजें..."
+      : "Search services...",
+    available: isHindi ? "उपलब्ध सेवाएं" : "AVAILABLE SERVICES",
+    services: isHindi ? "सेवाएं" : "SERVICES",
+    book: isHindi ? "बुक करें" : "Book",
+    clearSearch: isHindi ? "सर्च साफ करें" : "Clear Search",
+    closeServices: isHindi ? "सेवाएं बंद करें" : "Close services",
+    close: isHindi ? "बंद करें" : "Close",
+    searchClear: isHindi ? "सर्च साफ करें" : "Clear search",
   };
-
-  /* ================= SERVICE TRANSLATIONS ================= */
 
   const getServiceTitle = (
     service: (typeof services)[number]
   ) => {
-    if (!isHindi) {
-      return service.title;
-    }
+    if (!isHindi) return service.title;
 
     const hindiTitles: Record<number, string> = {
       1: "पूजा बुकिंग",
@@ -275,16 +219,11 @@ export default function MostBookedServices({
       16: "वेब डेवलपमेंट",
     };
 
-    return (
-      hindiTitles[service.id] ||
-      service.title
-    );
+    return hindiTitles[service.id] || service.title;
   };
 
   const getServiceTag = (tag: string) => {
-    if (!isHindi) {
-      return tag;
-    }
+    if (!isHindi) return tag;
 
     const hindiTags: Record<string, string> = {
       Spiritual: "आध्यात्मिक",
@@ -303,53 +242,29 @@ export default function MostBookedServices({
     return hindiTags[tag] || tag;
   };
 
-  /* ================= SEARCH FILTER ================= */
+  const matchesService = (
+    service: (typeof services)[number],
+    query: string
+  ) => {
+    const value = query.trim().toLowerCase();
 
-  const normalizedSearch =
-    search.trim().toLowerCase();
+    if (!value) return true;
 
-  const filteredServices = services.filter(
-    (service) => {
-      const englishTitle =
-        service.title.toLowerCase();
+    return [
+      service.title,
+      getServiceTitle(service),
+      service.tag,
+      getServiceTag(service.tag),
+    ].some((item) => item.toLowerCase().includes(value));
+  };
 
-      const hindiTitle =
-        getServiceTitle(service).toLowerCase();
-
-      return (
-        englishTitle.includes(
-          normalizedSearch
-        ) ||
-        hindiTitle.includes(
-          normalizedSearch
-        )
-      );
-    }
+  const filteredServices = services.filter((service) =>
+    matchesService(service, search)
   );
 
-  const normalizedSheetSearch =
-    sheetSearch.trim().toLowerCase();
-
-  const sheetServices = services.filter(
-    (service) => {
-      const englishTitle =
-        service.title.toLowerCase();
-
-      const hindiTitle =
-        getServiceTitle(service).toLowerCase();
-
-      return (
-        englishTitle.includes(
-          normalizedSheetSearch
-        ) ||
-        hindiTitle.includes(
-          normalizedSheetSearch
-        )
-      );
-    }
+  const sheetServices = services.filter((service) =>
+    matchesService(service, sheetSearch)
   );
-
-  /* ================= SHEET ================= */
 
   const openSheet = () => {
     setSheetSearch("");
@@ -361,438 +276,264 @@ export default function MostBookedServices({
     setSheetSearch("");
   };
 
-  /* ================= ESCAPE KEY ================= */
-
   useEffect(() => {
     if (!isSheetOpen) return;
 
-    const handleKeyDown = (
-      event: KeyboardEvent
-    ) => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeSheet();
+        setIsSheetOpen(false);
+        setSheetSearch("");
       }
     };
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isSheetOpen]);
 
+  const ServiceCard = ({
+    service,
+    index,
+    compact = false,
+  }: {
+    service: (typeof services)[number];
+    index: number;
+    compact?: boolean;
+  }) => (
+    <Link
+      href={service.link}
+      onClick={compact ? closeSheet : undefined}
+      className="
+        group flex min-w-0 flex-col overflow-hidden
+        rounded-2xl border border-[#E9EDF3]
+        bg-white shadow-[0_5px_20px_rgba(23,43,69,0.055)]
+        transition-all duration-300
+        hover:-translate-y-1 hover:border-[#D4A63C]/60
+        hover:shadow-[0_14px_30px_rgba(23,43,69,0.11)]
+        active:scale-[0.98]
+      "
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F7FA]">
+        <Image
+          src={service.image}
+          alt={getServiceTitle(service)}
+          fill
+          sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-[#172B45]/45 via-transparent to-transparent" />
+
+        <div className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full border border-white/70 bg-white/95 px-2 py-1 shadow-sm backdrop-blur">
+          <Star size={10} fill="currentColor" className="text-[#D4A63C]" />
+          <span className="text-[10px] font-bold text-[#172B45]">
+            {service.rating}
+          </span>
+        </div>
+
+        <div className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/30 bg-white/90 text-[#172B45] shadow-sm transition-all group-hover:bg-[#D4A63C] group-hover:text-white">
+          <ArrowUpRight size={15} />
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-3 sm:p-3.5">
+        <div className="mb-2 flex min-h-[17px] items-center gap-1.5">
+          <Crown
+            size={11}
+            className="shrink-0 text-[#B88722]"
+          />
+          <span className="truncate text-[9px] font-bold uppercase tracking-[0.8px] text-[#A47B28]">
+            {getServiceTag(service.tag)}
+          </span>
+        </div>
+
+        <h3 className="line-clamp-2 min-h-[38px] text-[13px] font-bold leading-[1.4] text-[#172B45] sm:text-sm">
+          {getServiceTitle(service)}
+        </h3>
+
+        <div className="mt-3 flex items-center justify-between border-t border-[#EEF0F4] pt-2.5">
+          <span className="text-[10px] font-semibold text-[#68778A]">
+            {t.bookNow}
+          </span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF8E9] text-[#A47B28] transition-all group-hover:bg-[#D4A63C] group-hover:text-white">
+            <ArrowRight size={13} />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+
   return (
     <>
-      <section className="relative mt-9">
-        {/* Premium background glow */}
+      <section className="relative mt-10">
+        <div className="pointer-events-none absolute -left-10 top-20 h-40 w-40 rounded-full bg-[#F4C542]/[0.07] blur-[75px]" />
 
-        <div className="pointer-events-none absolute -left-16 top-16 h-44 w-44 rounded-full bg-[#F4C542]/[0.035] blur-[70px]" />
-
-        {/* ================= HEADER ================= */}
-
-        <div className="relative mb-5 flex items-end justify-between gap-3">
-          <div>
-            {/* Eyebrow */}
-
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1">
-                <span className="h-px w-4 bg-[#F4C542]/60" />
-
-                <Sparkles
-                  size={11}
-                  className="text-[#F4C542]"
-                />
-
-                <span className="h-px w-2 bg-[#F4C542]/30" />
-              </div>
-
-              <span className="text-[9px] font-bold tracking-[2px] text-[#F4C542]">
+        {/* SECTION HEADER */}
+        <div className="relative mb-6 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-px w-5 bg-[#D4A63C]" />
+              <Sparkles size={13} className="text-[#B88722]" />
+              <span className="text-[9px] font-extrabold tracking-[1.8px] text-[#A47B28] sm:text-[10px]">
                 {t.eyebrow}
               </span>
             </div>
 
-            {/* Title */}
-
-            <h2 className="mt-2 text-[23px] font-bold tracking-tight text-white">
+            <h2 className="text-[23px] font-extrabold tracking-tight text-[#172B45] sm:text-[28px]">
               {t.most}{" "}
-              <span className="text-[#F4C542]">
-                {t.booked}
-              </span>
+              <span className="text-[#B88722]">{t.booked}</span>
             </h2>
 
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1.5 max-w-md text-[11px] leading-relaxed text-[#718096] sm:text-xs">
               {t.subtitle}
             </p>
           </div>
-
-          {/* View all */}
 
           <button
             type="button"
             onClick={openSheet}
             className="
-              group
-              mb-1
-              flex
-              shrink-0
-              items-center
-              gap-1
-              rounded-xl
-              border
-              border-[#F4C542]/20
-              bg-[#F4C542]/[0.05]
-              px-3
-              py-2
-              text-[10px]
-              font-bold
-              text-[#F4C542]
-              backdrop-blur-xl
-              transition-all
-              duration-300
-              hover:border-[#F4C542]/50
-              hover:bg-[#F4C542]/10
-              active:scale-95
+              group mb-1 flex shrink-0 items-center gap-1.5
+              rounded-xl border border-[#E8D7AC]
+              bg-[#FFF9EC] px-3 py-2.5
+              text-[10px] font-bold text-[#956D1E]
+              transition-all hover:border-[#D4A63C]
+              hover:bg-[#FFF2D5] active:scale-95
             "
           >
             {t.viewAll}
-
             <ChevronRight
-              size={15}
-              className="transition-transform duration-300 group-hover:translate-x-1"
+              size={14}
+              className="transition-transform group-hover:translate-x-0.5"
             />
           </button>
         </div>
 
-        {/* ================= SERVICES GRID ================= */}
-
+        {/* SERVICES GRID */}
         {filteredServices.length > 0 ? (
           <>
-            <div className="grid grid-cols-3 gap-3">
-              {filteredServices
-                .slice(0, 6)
-                .map((service, index) => (
-                  <Link
-                    key={service.id}
-                    href={service.link}
-                    className="
-                      group
-                      relative
-                      min-w-0
-                      overflow-hidden
-                      rounded-[20px]
-                      border
-                      border-white/[0.07]
-                      bg-[#091624]
-                      shadow-[0_10px_30px_rgba(0,0,0,0.22)]
-                      transition-all
-                      duration-300
-                      hover:-translate-y-1
-                      hover:border-[#F4C542]/40
-                      hover:shadow-[0_18px_35px_rgba(0,0,0,0.35)]
-                      active:scale-[0.98]
-                    "
-                  >
-                    {/* Gold corner glow */}
-
-                    <div className="pointer-events-none absolute -right-7 -top-7 z-20 h-16 w-16 rounded-full bg-[#F4C542]/[0.08] blur-2xl transition duration-300 group-hover:bg-[#F4C542]/[0.15]" />
-
-                    {/* IMAGE */}
-
-                    <div className="relative aspect-[1.08/1] w-full overflow-hidden bg-[#06111E]">
-                      <Image
-                        src={service.image}
-                        alt={getServiceTitle(
-                          service
-                        )}
-                        fill
-                        sizes="(max-width: 430px) 31vw, 130px"
-                        className="
-                          object-cover
-                          transition-transform
-                          duration-700
-                          group-hover:scale-110
-                        "
-                      />
-
-                      {/* Image overlays */}
-
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#071321] via-[#071321]/15 to-transparent" />
-
-                      <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black/40 to-transparent" />
-
-                      {/* Number */}
-
-                      <div className="absolute left-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full border border-white/10 bg-black/40 px-1 text-[7px] font-bold text-white backdrop-blur-md">
-                        {String(index + 1).padStart(
-                          2,
-                          "0"
-                        )}
-                      </div>
-
-                      {/* Rating */}
-
-                      <div className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full border border-white/10 bg-black/50 px-2 py-1 backdrop-blur-md">
-                        <Star
-                          size={9}
-                          fill="currentColor"
-                          className="text-[#F4C542]"
-                        />
-
-                        <span className="text-[8px] font-bold text-white">
-                          {service.rating}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* CONTENT */}
-
-                    <div className="relative p-2.5">
-                      {/* Tag */}
-
-                      <div className="mb-1.5 flex items-center gap-1">
-                        <Crown
-                          size={8}
-                          fill="currentColor"
-                          className="text-[#F4C542]/80"
-                        />
-
-                        <span className="truncate text-[7px] font-bold uppercase tracking-[0.7px] text-[#F4C542]/70">
-                          {getServiceTag(
-                            service.tag
-                          )}
-                        </span>
-                      </div>
-
-                      {/* Title */}
-
-                      <h3 className="line-clamp-2 min-h-[30px] text-[10px] font-bold leading-[1.35] text-white">
-                        {getServiceTitle(
-                          service
-                        )}
-                      </h3>
-
-                      {/* CTA */}
-
-                      <div
-                        className="
-                          mt-2.5
-                          flex
-                          items-center
-                          justify-center
-                          gap-1
-                          rounded-xl
-                          border
-                          border-[#F4C542]/20
-                          bg-[#F4C542]/[0.07]
-                          py-2
-                          text-[9px]
-                          font-extrabold
-                          text-[#F4C542]
-                          transition-all
-                          duration-300
-                          group-hover:border-[#F4C542]/50
-                          group-hover:bg-[#F4C542]
-                          group-hover:text-[#071424]
-                        "
-                      >
-                        {t.bookNow}
-
-                        <ArrowUpRight
-                          size={11}
-                          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom gold line */}
-
-                    <div className="h-px bg-gradient-to-r from-transparent via-[#F4C542]/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  </Link>
-                ))}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+              {filteredServices.slice(0, 8).map((service, index) => (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  index={index}
+                />
+              ))}
             </div>
 
-            {/* ================= TRUST STRIP ================= */}
-
-            <div className="mt-4 flex items-center justify-center gap-2">
+            {/* TRUST STRIP */}
+            <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-[#E9EDF3] bg-[#F8FAFD] px-3 py-3">
               <CheckCircle2
-                size={12}
-                className="text-[#F4C542]"
+                size={15}
+                className="shrink-0 text-[#B88722]"
               />
-
-              <span className="text-[9px] font-medium tracking-wide text-slate-500">
+              <span className="text-center text-[9px] font-semibold tracking-wide text-[#65758A] sm:text-[10px]">
                 {t.verified}
               </span>
             </div>
 
-            {/* ================= MORE BUTTON ================= */}
-
+            {/* EXPLORE BUTTON */}
             <div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={openSheet}
                 className="
-                  group
-                  relative
-                  flex
-                  items-center
-                  gap-2
-                  overflow-hidden
-                  rounded-xl
-                  border
-                  border-[#F4C542]/25
-                  bg-[#0B1928]
-                  px-5
-                  py-3
-                  text-[11px]
-                  font-bold
-                  text-[#F4C542]
-                  shadow-[0_10px_25px_rgba(0,0,0,0.2)]
-                  transition-all
-                  duration-300
-                  hover:-translate-y-[1px]
-                  hover:border-[#F4C542]/60
-                  hover:bg-[#F4C542]/[0.07]
-                  active:scale-95
+                  group flex items-center gap-2.5
+                  rounded-xl bg-[#172B45] px-5 py-3
+                  text-[11px] font-bold text-white
+                  shadow-[0_7px_18px_rgba(23,43,69,0.15)]
+                  transition-all hover:-translate-y-0.5
+                  hover:bg-[#223C5C] active:scale-95
                 "
               >
-                <span className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#F4C542]/40 to-transparent" />
-
                 <span>{t.exploreMore}</span>
-
                 <ArrowRight
                   size={15}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
+                  className="text-[#E4BD68] transition-transform group-hover:translate-x-1"
                 />
               </button>
             </div>
           </>
         ) : (
-          /* EMPTY STATE */
-
-          <div className="rounded-[24px] border border-white/[0.08] bg-[#091624] px-6 py-10 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F4C542]/15 bg-[#F4C542]/[0.05]">
-              <Search
-                size={20}
-                className="text-[#F4C542]"
-              />
+          <div className="rounded-2xl border border-[#E9EDF3] bg-white px-6 py-10 text-center shadow-sm">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF8E9]">
+              <Search size={20} className="text-[#B88722]" />
             </div>
-
-            <h3 className="mt-4 text-sm font-bold text-white">
+            <h3 className="mt-4 text-sm font-bold text-[#172B45]">
               {t.noServices}
             </h3>
-
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-[#8491A2]">
               {t.tryAnother}
             </p>
           </div>
         )}
       </section>
 
-      {/* ================================================= */}
-      {/*                 PREMIUM BOTTOM SHEET               */}
-      {/* ================================================= */}
-
+      {/* PREMIUM SERVICE BOTTOM SHEET */}
       {isSheetOpen && (
         <div className="fixed inset-0 z-[200]">
           {/* BACKDROP */}
-
           <button
             type="button"
             aria-label={t.closeServices}
             onClick={closeSheet}
-            className="absolute inset-0 h-full w-full bg-[#02070D]/80 backdrop-blur-[5px]"
+            className="absolute inset-0 h-full w-full bg-[#101D2D]/65 backdrop-blur-[4px]"
           />
 
           {/* SHEET */}
-
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.explore}
             className="
-              absolute
-              bottom-0
-              left-0
-              right-0
-              mx-auto
-              flex
-              max-h-[90vh]
-              w-full
-              max-w-[430px]
-              flex-col
-              overflow-hidden
-              rounded-t-[32px]
-              border-x
-              border-t
-              border-[#F4C542]/20
-              bg-[#071321]
-              shadow-[0_-25px_80px_rgba(0,0,0,0.65)]
+              absolute bottom-0 left-0 right-0 mx-auto
+              flex max-h-[90dvh] w-full max-w-[620px]
+              flex-col overflow-hidden rounded-t-[28px]
+              border-x border-t border-[#E7D8B6]
+              bg-white shadow-[0_-20px_70px_rgba(0,0,0,0.22)]
             "
           >
-            {/* Premium top glow */}
-
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[120px] w-[260px] -translate-x-1/2 rounded-full bg-[#F4C542]/[0.06] blur-[60px]" />
-
             {/* HANDLE */}
-
-            <div className="relative flex justify-center pt-3">
-              <div className="h-1 w-12 rounded-full bg-gradient-to-r from-white/10 via-[#F4C542]/50 to-white/10" />
+            <div className="flex justify-center pt-3">
+              <div className="h-1 w-11 rounded-full bg-[#D9DEE7]" />
             </div>
 
-            {/* ================= HEADER ================= */}
-
-            <div className="relative flex items-start justify-between px-5 pb-4 pt-5">
+            {/* SHEET HEADER */}
+            <div className="flex items-start justify-between px-5 pb-4 pt-5 sm:px-6">
               <div>
                 <div className="flex items-center gap-2">
-                  <Sparkles
-                    size={11}
-                    className="text-[#F4C542]"
-                  />
-
-                  <span className="text-[9px] font-bold tracking-[2px] text-[#F4C542]">
+                  <Sparkles size={13} className="text-[#B88722]" />
+                  <span className="text-[9px] font-extrabold tracking-[1.7px] text-[#A47B28]">
                     {t.marketplace}
                   </span>
                 </div>
 
-                <h2 className="mt-2 text-[24px] font-bold tracking-tight text-white">
-                  {t.explore.split(" ")[0]}{" "}
-                  <span className="text-[#F4C542]">
-                    {t.explore
-                      .split(" ")
-                      .slice(1)
-                      .join(" ")}
-                  </span>
+                <h2 className="mt-2 text-[23px] font-extrabold tracking-tight text-[#172B45]">
+                  {t.explore}
                 </h2>
 
-                <p className="mt-1 text-[10px] text-slate-500">
+                <p className="mt-1 text-[11px] text-[#7B899A]">
                   {t.sheetSubtitle}
                 </p>
               </div>
-
-              {/* Close */}
 
               <button
                 type="button"
                 onClick={closeSheet}
                 aria-label={t.close}
                 className="
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-xl
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.04]
-                  text-slate-400
-                  transition-all
-                  hover:border-[#F4C542]/30
-                  hover:bg-[#F4C542]/[0.08]
-                  hover:text-[#F4C542]
+                  flex h-10 w-10 shrink-0 items-center
+                  justify-center rounded-xl border
+                  border-[#E8ECF1] bg-[#F8FAFD]
+                  text-[#64748B] transition-all
+                  hover:border-[#D4A63C] hover:text-[#A47B28]
                   active:scale-90
                 "
               >
@@ -800,81 +541,37 @@ export default function MostBookedServices({
               </button>
             </div>
 
-            {/* ================= SEARCH ================= */}
-
-            <div className="relative px-5 pb-4">
-              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#F4C542]/15 to-transparent" />
-
-              <div
-                className="
-                  group
-                  flex
-                  h-[50px]
-                  items-center
-                  rounded-2xl
-                  border
-                  border-white/[0.08]
-                  bg-[#0A1827]
-                  px-3
-                  transition-all
-                  focus-within:border-[#F4C542]/40
-                  focus-within:shadow-[0_8px_30px_rgba(244,197,66,0.06)]
-                "
-              >
-                <div className="mr-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F4C542]/[0.07]">
-                  <Search
-                    size={16}
-                    className="text-[#F4C542]"
-                  />
-                </div>
+            {/* SEARCH */}
+            <div className="px-5 pb-4 sm:px-6">
+              <div className="
+                flex h-[48px] items-center rounded-xl
+                border border-[#E5EAF0] bg-[#F8FAFD]
+                px-3 transition-all
+                focus-within:border-[#D4A63C]
+                focus-within:bg-white
+                focus-within:shadow-[0_0_0_3px_rgba(212,166,60,0.09)]
+              ">
+                <Search size={17} className="shrink-0 text-[#A47B28]" />
 
                 <input
                   type="text"
                   value={sheetSearch}
-                  onChange={(e) =>
-                    setSheetSearch(
-                      e.target.value
-                    )
-                  }
+                  onChange={(e) => setSheetSearch(e.target.value)}
                   placeholder={t.searchPlaceholder}
-                  aria-label={
-                    t.searchPlaceholder
-                  }
+                  aria-label={t.searchPlaceholder}
                   className="
-                    min-w-0
-                    flex-1
-                    bg-transparent
-                    text-xs
-                    font-medium
-                    text-white
-                    outline-none
-                    placeholder:text-slate-600
+                    ml-2 min-w-0 flex-1 bg-transparent
+                    text-xs font-medium text-[#172B45]
+                    outline-none placeholder:text-[#9AA5B3]
                   "
                 />
 
                 {sheetSearch && (
                   <button
                     type="button"
-                    onClick={() =>
-                      setSheetSearch("")
-                    }
-                    aria-label={
-                      t.searchClear
-                    }
-                    className="
-                      ml-2
-                      flex
-                      h-7
-                      w-7
-                      shrink-0
-                      items-center
-                      justify-center
-                      rounded-full
-                      text-slate-500
-                      transition
-                      hover:bg-white/[0.06]
-                      hover:text-white
-                    "
+                    onClick={() => setSheetSearch("")}
+                    aria-label={t.searchClear}
+                    className="ml-2 flex h-7 w-7 items-center justify-center rounded-full text-[#8793A2] hover:bg-[#EDF0F4]"
                   >
                     <X size={14} />
                   </button>
@@ -882,169 +579,50 @@ export default function MostBookedServices({
               </div>
             </div>
 
-            {/* ================= RESULTS INFO ================= */}
-
-            <div className="flex items-center justify-between px-5 pb-3">
-              <span className="text-[9px] font-bold tracking-[1px] text-slate-500">
+            {/* RESULTS INFO */}
+            <div className="flex items-center justify-between border-b border-[#EEF0F4] px-5 pb-3 sm:px-6">
+              <span className="text-[9px] font-extrabold tracking-[1px] text-[#8290A0]">
                 {t.available}
               </span>
-
-              <span className="rounded-full border border-[#F4C542]/15 bg-[#F4C542]/[0.05] px-2 py-1 text-[8px] font-bold text-[#F4C542]">
-                {sheetServices.length}{" "}
-                {t.services}
+              <span className="rounded-full bg-[#FFF7E5] px-3 py-1 text-[9px] font-bold text-[#9B7425]">
+                {sheetServices.length} {t.services}
               </span>
             </div>
 
-            {/* ================= SERVICE LIST ================= */}
-
-            <div className="relative flex-1 overflow-y-auto px-5 pb-8">
+            {/* SERVICE LIST */}
+            <div className="flex-1 overflow-y-auto px-5 pb-8 pt-4 sm:px-6">
               {sheetServices.length > 0 ? (
-                <div className="grid grid-cols-3 gap-3">
-                  {sheetServices.map(
-                    (service, index) => (
-                      <Link
-                        key={service.id}
-                        href={service.link}
-                        onClick={closeSheet}
-                        className="
-                          group
-                          relative
-                          overflow-hidden
-                          rounded-[18px]
-                          border
-                          border-white/[0.07]
-                          bg-[#0A1827]
-                          shadow-[0_8px_22px_rgba(0,0,0,0.18)]
-                          transition-all
-                          duration-300
-                          hover:-translate-y-1
-                          hover:border-[#F4C542]/35
-                          active:scale-[0.98]
-                        "
-                      >
-                        {/* IMAGE */}
-
-                        <div className="relative aspect-square overflow-hidden">
-                          <Image
-                            src={service.image}
-                            alt={getServiceTitle(
-                              service
-                            )}
-                            fill
-                            sizes="(max-width: 430px) 31vw, 130px"
-                            className="
-                              object-cover
-                              transition-transform
-                              duration-700
-                              group-hover:scale-110
-                            "
-                          />
-
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#071321] via-black/10 to-transparent" />
-
-                          {/* Index */}
-
-                          <div className="absolute left-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-black/45 px-1 text-[7px] font-bold text-white backdrop-blur">
-                            {String(
-                              index + 1
-                            ).padStart(2, "0")}
-                          </div>
-
-                          {/* Rating */}
-
-                          <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full border border-white/10 bg-black/50 px-1.5 py-1 backdrop-blur-md">
-                            <Star
-                              size={8}
-                              fill="currentColor"
-                              className="text-[#F4C542]"
-                            />
-
-                            <span className="text-[7px] font-bold text-white">
-                              {service.rating}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* CONTENT */}
-
-                        <div className="p-2.5">
-                          <p className="line-clamp-2 min-h-[28px] text-[9px] font-bold leading-[1.45] text-white">
-                            {getServiceTitle(
-                              service
-                            )}
-                          </p>
-
-                          <div
-                            className="
-                              mt-2
-                              flex
-                              items-center
-                              justify-center
-                              gap-1
-                              rounded-lg
-                              border
-                              border-[#F4C542]/15
-                              bg-[#F4C542]/[0.06]
-                              py-1.5
-                              text-[8px]
-                              font-extrabold
-                              text-[#F4C542]
-                              transition-all
-                              group-hover:bg-[#F4C542]
-                              group-hover:text-[#071424]
-                            "
-                          >
-                            {t.book}
-
-                            <ArrowRight
-                              size={9}
-                              className="transition-transform group-hover:translate-x-0.5"
-                            />
-                          </div>
-                        </div>
-
-                        {/* Bottom line */}
-
-                        <div className="h-px bg-gradient-to-r from-transparent via-[#F4C542]/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                      </Link>
-                    )
-                  )}
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                  {sheetServices.map((service, index) => (
+                    <ServiceCard
+                      key={service.id}
+                      service={service}
+                      index={index}
+                      compact
+                    />
+                  ))}
                 </div>
               ) : (
-                /* EMPTY SHEET STATE */
-
-                <div className="rounded-[22px] border border-white/[0.07] bg-[#0A1827] px-6 py-10 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F4C542]/15 bg-[#F4C542]/[0.05]">
-                    <Search
-                      size={20}
-                      className="text-[#F4C542]"
-                    />
+                <div className="rounded-2xl border border-[#E9EDF3] bg-[#F8FAFD] px-6 py-10 text-center">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF8E9]">
+                    <Search size={20} className="text-[#B88722]" />
                   </div>
-
-                  <h3 className="mt-4 text-sm font-bold text-white">
+                  <h3 className="mt-4 text-sm font-bold text-[#172B45]">
                     {t.noServices}
                   </h3>
-
-                  <p className="mt-1 text-[10px] text-slate-500">
+                  <p className="mt-1 text-[10px] text-[#8793A2]">
                     {t.tryAnother}
                   </p>
-
                   <button
                     type="button"
-                    onClick={() =>
-                      setSheetSearch("")
-                    }
-                    className="mt-4 text-[10px] font-bold text-[#F4C542]"
+                    onClick={() => setSheetSearch("")}
+                    className="mt-4 text-[10px] font-bold text-[#A47B28] hover:underline"
                   >
                     {t.clearSearch}
                   </button>
                 </div>
               )}
             </div>
-
-            {/* Bottom fade */}
-
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#071321] to-transparent" />
           </div>
         </div>
       )}

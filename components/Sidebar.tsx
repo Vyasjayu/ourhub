@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -15,6 +16,9 @@ import {
   ShieldCheck,
   UserRound,
   Languages,
+  Crown,
+  Home,
+  ArrowUpRight,
 } from "lucide-react";
 
 import { FaOm } from "react-icons/fa6";
@@ -34,6 +38,10 @@ const menuItems = [
       en: "Religious Services",
       hi: "धार्मिक सेवाएं",
     },
+    description: {
+      en: "Pooja, Havan & Pandit",
+      hi: "पूजा, हवन एवं पंडित",
+    },
     icon: FaOm,
     href: "/religious",
   },
@@ -41,6 +49,10 @@ const menuItems = [
     name: {
       en: "Home Services",
       hi: "होम सर्विसेज",
+    },
+    description: {
+      en: "Repair & Maintenance",
+      hi: "रिपेयर एवं मेंटेनेंस",
     },
     icon: Wrench,
     href: "/home-services",
@@ -50,6 +62,10 @@ const menuItems = [
       en: "Web Design & Development",
       hi: "वेब डिजाइन एवं डेवलपमेंट",
     },
+    description: {
+      en: "Digital Solutions",
+      hi: "डिजिटल सॉल्यूशंस",
+    },
     icon: Monitor,
     href: "/web-development",
   },
@@ -58,6 +74,10 @@ const menuItems = [
       en: "Event Management",
       hi: "इवेंट मैनेजमेंट",
     },
+    description: {
+      en: "Events & Celebrations",
+      hi: "इवेंट एवं सेलिब्रेशन",
+    },
     icon: PartyPopper,
     href: "/eventManagement",
   },
@@ -65,6 +85,10 @@ const menuItems = [
     name: {
       en: "Construction",
       hi: "कंस्ट्रक्शन",
+    },
+    description: {
+      en: "Building & Interiors",
+      hi: "बिल्डिंग एवं इंटीरियर",
     },
     icon: Building2,
     href: "/construction",
@@ -101,60 +125,62 @@ interface Props {
 
 const text = {
   en: {
-    smartPlatform: "Smart Service Platform",
+    smartPlatform: "SMART SERVICE PLATFORM",
     welcome: "Welcome Guest",
-    servicesNear: "Services near you",
-    exploreServices: "Explore Services",
+    servicesNear: "Discover services near you",
+    exploreServices: "EXPLORE SERVICES",
     premiumServices: "Premium Services",
     trustedProfessionals:
       "Trusted professionals at your doorstep",
     closeMenu: "Close menu",
-    location: "Location",
+    location: "YOUR LOCATION",
     websiteLanguage: "Website Language",
     english: "English",
     hindi: "Hindi",
     switchToEnglish: "Switch to English",
     switchToHindi: "Switch to Hindi",
+    selectLocation: "Select your city",
+    chooseLocation: "Choose your location",
+    home: "Home",
+    trusted: "Trusted Platform",
+    copyright: "All Services, One Hub",
   },
 
   hi: {
     smartPlatform: "स्मार्ट सर्विस प्लेटफॉर्म",
     welcome: "स्वागत है",
-    servicesNear: "आपके आसपास की सेवाएं",
-    exploreServices: "सेवाएं देखें",
+    servicesNear: "अपने आसपास की सेवाएं देखें",
+    exploreServices: "हमारी सेवाएं",
     premiumServices: "प्रीमियम सेवाएं",
     trustedProfessionals:
       "आपके घर तक भरोसेमंद प्रोफेशनल्स",
     closeMenu: "मेन्यू बंद करें",
-    location: "स्थान",
+    location: "आपका स्थान",
     websiteLanguage: "वेबसाइट की भाषा",
     english: "English",
     hindi: "हिंदी",
     switchToEnglish: "Switch to English",
     switchToHindi: "हिंदी में बदलें",
+    selectLocation: "अपना शहर चुनें",
+    chooseLocation: "अपना स्थान चुनें",
+    home: "होम",
+    trusted: "भरोसेमंद प्लेटफॉर्म",
+    copyright: "All Services, One Hub",
   },
 } as const;
 
 /* =========================================================
-   SIDEBAR
+   SIDEBAR COMPONENT
 ========================================================= */
 
 export default function Sidebar({
   open,
   onClose,
 }: Props) {
-  /* =======================================================
-     LANGUAGE
-  ======================================================= */
-
   const {
     language,
     setLanguage,
   } = useLanguage();
-
-  /* =======================================================
-     LOCATION
-  ======================================================= */
 
   const [selectedLocation, setSelectedLocation] =
     useState("Ujjain, Madhya Pradesh");
@@ -162,19 +188,54 @@ export default function Sidebar({
   const [locationOpen, setLocationOpen] =
     useState(false);
 
+  const t = text[language];
+
   /* =======================================================
      BODY SCROLL LOCK
   ======================================================= */
 
   useEffect(() => {
-    document.body.style.overflow = open
-      ? "hidden"
-      : "auto";
+    if (!open) return;
+
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow =
+        previousOverflow;
     };
   }, [open]);
+
+  /* =======================================================
+     ESCAPE KEY
+  ======================================================= */
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (
+      event: KeyboardEvent
+    ) => {
+      if (event.key === "Escape") {
+        setLocationOpen(false);
+        onClose();
+      }
+    };
+
+    window.addEventListener(
+      "keydown",
+      handleKeyDown
+    );
+
+    return () => {
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown
+      );
+    };
+  }, [open, onClose]);
 
   /* =======================================================
      CLOSE LOCATION DROPDOWN
@@ -195,12 +256,6 @@ export default function Sidebar({
   ) => {
     setLanguage(newLanguage);
   };
-
-  /* =======================================================
-     CURRENT TRANSLATION
-  ======================================================= */
-
-  const t = text[language];
 
   /* =======================================================
      CURRENT LOCATION LABEL
@@ -224,29 +279,34 @@ export default function Sidebar({
         fixed
         inset-0
         z-[9999]
-
         ${
           open
             ? "pointer-events-auto"
             : "pointer-events-none"
         }
       `}
+      aria-hidden={!open}
     >
+
       {/* =====================================================
           OVERLAY
       ===================================================== */}
 
-      <div
+      <button
+        type="button"
+        tabIndex={open ? 0 : -1}
+        aria-label={t.closeMenu}
         onClick={onClose}
         className={`
           absolute
           inset-0
-          bg-black/75
-          backdrop-blur-[3px]
-
+          h-full
+          w-full
+          cursor-default
+          bg-[#102039]/55
+          backdrop-blur-[4px]
           transition-opacity
           duration-300
-
           ${
             open
               ? "opacity-100"
@@ -256,809 +316,267 @@ export default function Sidebar({
       />
 
       {/* =====================================================
-          SIDEBAR WRAPPER
+          SIDEBAR
       ===================================================== */}
 
-      <div className="relative mx-auto h-full max-w-[430px]">
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="OurHub navigation"
+        className={`
+          absolute
+          left-0
+          top-0
+          flex
+          h-[100dvh]
+          w-[min(88vw,420px)]
+          flex-col
+          overflow-hidden
+          border-r
+          border-[#d8aa39]/25
+          bg-[#f7f8fc]
+          text-[#172b45]
+          shadow-[20px_0_80px_rgba(15,35,60,0.20)]
+          transition-transform
+          duration-300
+          ease-out
+          ${
+            open
+              ? "translate-x-0"
+              : "-translate-x-full"
+          }
+        `}
+      >
 
-        {/* ===================================================
-            SIDEBAR
-        =================================================== */}
+        {/* =================================================
+            PREMIUM BACKGROUND DECORATION
+        ================================================= */}
 
-        <aside
-          className={`
-            absolute
-            left-0
-            top-0
+        <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-[#d8aa39]/[0.09] blur-[100px]" />
 
-            flex
-            h-full
-            w-[88%]
-            max-w-[350px]
-            flex-col
+        <div className="pointer-events-none absolute -bottom-28 -left-28 h-72 w-72 rounded-full bg-blue-200/20 blur-[100px]" />
 
-            overflow-hidden
+        {/* =================================================
+            HEADER
+        ================================================= */}
 
-            border-r
-            border-yellow-400/10
+        <div className="relative shrink-0 border-b border-[#e9dfc9] bg-white px-4 pb-4 pt-4 sm:px-5 sm:pt-5">
 
-            bg-[#07090c]
+          {/* BRAND + CONTROLS */}
 
-            text-white
+          <div className="flex items-center justify-between gap-2">
 
-            shadow-[20px_0_80px_rgba(0,0,0,0.65)]
+            {/* BRAND */}
 
-            transition-transform
-            duration-300
-            ease-out
-
-            ${
-              open
-                ? "translate-x-0"
-                : "-translate-x-full"
-            }
-          `}
-        >
-
-          {/* =================================================
-              BACKGROUND GLOW
-          ================================================= */}
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              -right-24
-              -top-24
-              h-64
-              w-64
-              rounded-full
-              bg-yellow-400/[0.08]
-              blur-[90px]
-            "
-          />
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              -bottom-20
-              -left-20
-              h-56
-              w-56
-              rounded-full
-              bg-yellow-500/[0.04]
-              blur-[80px]
-            "
-          />
-
-          {/* =================================================
-              HEADER
-          ================================================= */}
-
-          <div
-            className="
-              relative
-              border-b
-              border-white/[0.07]
-              px-5
-              pb-5
-              pt-5
-            "
-          >
-
-            <div className="flex items-start justify-between">
-
-              {/* =============================================
-                  BRAND
-              ============================================= */}
-
-              <div>
-
-                <div className="flex items-center gap-2">
-
-                  <div
-                    className="
-                      flex
-                      h-9
-                      w-9
-                      items-center
-                      justify-center
-                      rounded-xl
-                      border
-                      border-yellow-400/20
-                      bg-yellow-400/[0.08]
-                    "
-                  >
-                    <Sparkles
-                      size={18}
-                      className="text-yellow-400"
-                    />
-                  </div>
-
-                  <div>
-
-                    <h2
-                      className="
-                        text-xl
-                        font-extrabold
-                        tracking-tight
-                        text-white
-                      "
-                    >
-                      Our
-                      <span className="text-yellow-400">
-                        Hub
-                      </span>
-                    </h2>
-
-                    <p
-                      className="
-                        text-[9px]
-                        font-medium
-                        uppercase
-                        tracking-[2px]
-                        text-slate-500
-                      "
-                    >
-                      {t.smartPlatform}
-                    </p>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-              {/* =============================================
-                  RIGHT SIDE
-              ============================================= */}
-
-              <div className="flex items-center gap-2">
-
-                {/* =========================================
-                    LANGUAGE SWITCHER
-                ========================================= */}
-
-                <div
-                  className="
-                    flex
-                    items-center
-                    rounded-xl
-                    border
-                    border-yellow-400/15
-                    bg-white/[0.035]
-                    p-1
-                  "
-                >
-
-                  {/* English */}
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      changeLanguage("en")
-                    }
-                    aria-label={
-                      t.switchToEnglish
-                    }
-                    aria-pressed={
-                      language === "en"
-                    }
-                    className={`
-                      flex
-                      h-8
-                      min-w-[34px]
-                      items-center
-                      justify-center
-                      rounded-lg
-                      px-2
-
-                      text-[10px]
-                      font-extrabold
-
-                      transition-all
-                      duration-200
-
-                      ${
-                        language === "en"
-                          ? "bg-yellow-400 text-black shadow-[0_4px_15px_rgba(250,204,21,0.18)]"
-                          : "text-slate-400 hover:text-white"
-                      }
-                    `}
-                  >
-                    EN
-                  </button>
-
-                  <div className="mx-0.5 h-4 w-px bg-white/10" />
-
-                  {/* Hindi */}
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      changeLanguage("hi")
-                    }
-                    aria-label={
-                      t.switchToHindi
-                    }
-                    aria-pressed={
-                      language === "hi"
-                    }
-                    className={`
-                      flex
-                      h-8
-                      min-w-[38px]
-                      items-center
-                      justify-center
-                      rounded-lg
-                      px-2
-
-                      text-[10px]
-                      font-extrabold
-
-                      transition-all
-                      duration-200
-
-                      ${
-                        language === "hi"
-                          ? "bg-yellow-400 text-black shadow-[0_4px_15px_rgba(250,204,21,0.18)]"
-                          : "text-slate-400 hover:text-white"
-                      }
-                    `}
-                  >
-                    हिं
-                  </button>
-
-                </div>
-
-                {/* =========================================
-                    CLOSE BUTTON
-                ========================================= */}
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label={t.closeMenu}
-                  className="
-                    flex
-                    h-10
-                    w-10
-                    items-center
-                    justify-center
-
-                    rounded-xl
-
-                    border
-                    border-white/[0.08]
-
-                    bg-white/[0.04]
-
-                    text-slate-300
-
-                    transition-all
-                    duration-200
-
-                    active:scale-95
-
-                    hover:border-yellow-400/20
-                    hover:bg-yellow-400/10
-                    hover:text-yellow-400
-                  "
-                >
-                  <X size={20} />
-                </button>
-
-              </div>
-
-            </div>
-
-            {/* =================================================
-                LANGUAGE LABEL
-            ================================================= */}
-
-            <div
-              className="
-                mt-4
-                flex
-                items-center
-                gap-2
-                rounded-xl
-                border
-                border-white/[0.06]
-                bg-white/[0.025]
-                px-3
-                py-2
-              "
+            <Link
+              href="/"
+              onClick={onClose}
+              className="group flex min-w-0 items-center gap-2.5"
             >
 
-              <Languages
-                size={14}
-                className="text-yellow-400"
-              />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#d8aa39]/30 bg-gradient-to-br from-[#fff9e9] to-[#f1e2be] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
 
-              <span className="text-[10px] text-slate-500">
-                {t.websiteLanguage}
-              </span>
-
-              <span className="ml-auto text-[10px] font-bold text-yellow-400">
-                {language === "en"
-                  ? t.english
-                  : t.hindi}
-              </span>
-
-            </div>
-
-          </div>
-
-          {/* =================================================
-              USER CARD
-          ================================================= */}
-
-          <div className="relative px-4 pt-5">
-
-            <div
-              className="
-                relative
-                overflow-hidden
-                rounded-2xl
-                border
-                border-yellow-400/15
-                bg-gradient-to-br
-                from-yellow-400/[0.10]
-                via-[#111]
-                to-[#0b0b0b]
-                p-4
-              "
-            >
-
-              <div
-                className="
-                  absolute
-                  -right-8
-                  -top-8
-                  h-24
-                  w-24
-                  rounded-full
-                  bg-yellow-400/10
-                  blur-2xl
-                "
-              />
-
-              <div className="relative flex items-center gap-3">
-
-                <div
-                  className="
-                    flex
-                    h-12
-                    w-12
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-yellow-400/30
-                    bg-yellow-400/[0.10]
-                  "
-                >
-                  <UserRound
-                    size={22}
-                    className="text-yellow-400"
-                  />
-                </div>
-
-                <div className="min-w-0">
-
-                  <div className="flex items-center gap-1.5">
-
-                    <h3
-                      className="
-                        text-sm
-                        font-bold
-                        text-white
-                      "
-                    >
-                      {t.welcome}
-                    </h3>
-
-                    <ShieldCheck
-                      size={14}
-                      className="text-yellow-400"
-                    />
-
-                  </div>
-
-                  <div className="mt-1 flex items-center gap-1.5">
-
-                    <MapPin
-                      size={12}
-                      className="text-yellow-400"
-                    />
-
-                    <span
-                      className="
-                        text-[11px]
-                        text-slate-400
-                      "
-                    >
-                      {t.servicesNear}
-                    </span>
-
-                  </div>
-
-                </div>
+                <Sparkles
+                  size={21}
+                  className="text-[#b18429]"
+                />
 
               </div>
 
-              {/* =================================================
-                  LOCATION SELECTOR
-              ================================================= */}
+              <div className="min-w-0">
 
-              <div className="relative mt-4">
+                <h2 className="text-[21px] font-black tracking-tight text-[#172b45] sm:text-2xl">
+                  Our<span className="text-[#bd8d27]">Hub</span>
+                </h2>
+
+                <p className="mt-0.5 truncate text-[8px] font-bold tracking-[1.5px] text-[#9b8049] sm:text-[9px]">
+                  {t.smartPlatform}
+                </p>
+
+              </div>
+
+            </Link>
+
+            {/* RIGHT CONTROLS */}
+
+            <div className="flex shrink-0 items-center gap-2">
+
+              {/* LANGUAGE SWITCHER */}
+
+              <div className="flex items-center rounded-xl border border-[#e9dfc9] bg-[#f8f8fa] p-1">
 
                 <button
                   type="button"
                   onClick={() =>
-                    setLocationOpen(
-                      (prev) => !prev
-                    )
+                    changeLanguage("en")
                   }
-                  className="
+                  aria-label={t.switchToEnglish}
+                  aria-pressed={
+                    language === "en"
+                  }
+                  className={`
                     flex
-                    w-full
+                    h-8
+                    min-w-[34px]
                     items-center
-                    gap-2
-                    rounded-xl
-                    border
-                    border-white/[0.07]
-                    bg-black/20
-                    px-3
-                    py-2.5
-                    text-left
-                    transition
-                    hover:border-yellow-400/20
-                  "
+                    justify-center
+                    rounded-lg
+                    px-2
+                    text-[10px]
+                    font-extrabold
+                    transition-all
+                    ${
+                      language === "en"
+                        ? "bg-[#172b45] text-white shadow-sm"
+                        : "text-slate-500 hover:bg-white hover:text-[#172b45]"
+                    }
+                  `}
                 >
-
-                  <MapPin
-                    size={14}
-                    className="text-yellow-400"
-                  />
-
-                  <span className="flex-1 text-[11px] text-slate-300">
-                    {currentLocation}
-                  </span>
-
-                  <ChevronRight
-                    size={14}
-                    className={`
-                      text-slate-500
-                      transition-transform
-
-                      ${
-                        locationOpen
-                          ? "rotate-90"
-                          : ""
-                      }
-                    `}
-                  />
-
+                  EN
                 </button>
 
-                {locationOpen && (
-                  <div
-                    className="
-                      absolute
-                      left-0
-                      right-0
-                      top-[calc(100%+6px)]
-                      z-50
-                      overflow-hidden
-                      rounded-xl
-                      border
-                      border-white/10
-                      bg-[#0b0d11]
-                      shadow-2xl
-                    "
-                  >
-
-                    {locations.map(
-                      (location) => (
-                        <button
-                          key={location.en}
-                          type="button"
-                          onClick={() => {
-                            setSelectedLocation(
-                              location.en
-                            );
-
-                            setLocationOpen(false);
-                          }}
-                          className="
-                            flex
-                            w-full
-                            items-center
-                            gap-2
-                            px-3
-                            py-3
-                            text-left
-                            text-[11px]
-                            text-slate-300
-                            transition
-                            hover:bg-yellow-400/[0.06]
-                            hover:text-yellow-400
-                          "
-                        >
-
-                          <MapPin
-                            size={13}
-                            className="text-yellow-400"
-                          />
-
-                          {language === "en"
-                            ? location.en
-                            : location.hi}
-
-                        </button>
-                      )
-                    )}
-
-                  </div>
-                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    changeLanguage("hi")
+                  }
+                  aria-label={t.switchToHindi}
+                  aria-pressed={
+                    language === "hi"
+                  }
+                  className={`
+                    flex
+                    h-8
+                    min-w-[34px]
+                    items-center
+                    justify-center
+                    rounded-lg
+                    px-2
+                    text-[10px]
+                    font-extrabold
+                    transition-all
+                    ${
+                      language === "hi"
+                        ? "bg-[#172b45] text-white shadow-sm"
+                        : "text-slate-500 hover:bg-white hover:text-[#172b45]"
+                    }
+                  `}
+                >
+                  हिं
+                </button>
 
               </div>
+
+              {/* CLOSE */}
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.closeMenu}
+                className="
+                  flex
+                  h-9
+                  w-9
+                  shrink-0
+                  items-center
+                  justify-center
+                  rounded-xl
+                  border
+                  border-[#e9dfc9]
+                  bg-[#fffaf0]
+                  text-[#172b45]
+                  transition-all
+                  duration-200
+                  hover:border-[#d8aa39]
+                  hover:bg-[#fff1d2]
+                  hover:text-[#a4771e]
+                  active:scale-95
+                  sm:h-10
+                  sm:w-10
+                "
+              >
+                <X size={19} />
+              </button>
 
             </div>
 
           </div>
 
-          {/* =================================================
-              MENU
-          ================================================= */}
+          {/* LANGUAGE INFORMATION */}
 
-          <nav
-            className="
-              relative
-              mt-5
-              flex-1
-              overflow-y-auto
-              px-4
-              pb-4
-              scrollbar-thin
-              scrollbar-track-transparent
-              scrollbar-thumb-white/10
-            "
-          >
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#eee8dc] bg-[#faf9f6] px-3 py-2.5">
 
-            <div
-              className="
-                mb-3
-                flex
-                items-center
-                gap-3
-                px-1
-              "
-            >
+            <Languages
+              size={15}
+              className="shrink-0 text-[#b18429]"
+            />
 
-              <span
-                className="
-                  text-[9px]
-                  font-bold
-                  uppercase
-                  tracking-[2px]
-                  text-slate-500
-                "
-              >
-                {t.exploreServices}
-              </span>
+            <span className="text-[10px] font-medium text-slate-500">
+              {t.websiteLanguage}
+            </span>
 
-              <div
-                className="
-                  h-px
-                  flex-1
-                  bg-white/[0.06]
-                "
-              />
+            <span className="ml-auto text-[10px] font-bold text-[#a4771e]">
+              {language === "en"
+                ? t.english
+                : t.hindi}
+            </span>
 
-            </div>
+          </div>
 
-            <div className="space-y-1.5">
+        </div>
 
-              {menuItems.map((item) => {
-                const Icon = item.icon;
+        {/* =================================================
+            USER / LOCATION CARD
+        ================================================= */}
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={onClose}
-                    className="
-                      group
-                      relative
-                      flex
-                      items-center
-                      gap-3
-                      overflow-hidden
-                      rounded-2xl
-                      border
-                      border-transparent
-                      px-3
-                      py-3
-                      text-slate-300
-                      transition-all
-                      duration-200
-                      hover:border-yellow-400/15
-                      hover:bg-yellow-400/[0.07]
-                      hover:text-white
-                      active:scale-[0.98]
-                    "
-                  >
+        <div className="relative shrink-0 px-4 pt-4 sm:px-5 sm:pt-5">
 
-                    {/* Gold Indicator */}
+          <div className="relative overflow-visible rounded-2xl border border-[#d8aa39]/30 bg-gradient-to-br from-[#172b45] via-[#1b3453] to-[#203c5d] p-4 shadow-[0_12px_30px_rgba(23,43,69,0.13)]">
 
-                    <div
-                      className="
-                        absolute
-                        inset-y-0
-                        left-0
-                        w-1
-                        -translate-x-full
-                        rounded-r-full
-                        bg-yellow-400
-                        transition-transform
-                        duration-200
-                        group-hover:translate-x-0
-                      "
-                    />
+            {/* CARD GLOW */}
 
-                    {/* Icon */}
+            <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#d8aa39]/15 blur-[55px]" />
 
-                    <div
-                      className="
-                        flex
-                        h-10
-                        w-10
-                        shrink-0
-                        items-center
-                        justify-center
-                        rounded-xl
-                        border
-                        border-white/[0.06]
-                        bg-white/[0.035]
-                        transition-all
-                        duration-200
-                        group-hover:border-yellow-400/20
-                        group-hover:bg-yellow-400/10
-                        group-hover:text-yellow-400
-                      "
-                    >
-                      <Icon size={19} />
-                    </div>
+            <div className="relative flex items-center gap-3">
 
-                    {/* Name */}
+              {/* USER ICON */}
 
-                    <span
-                      className="
-                        flex-1
-                        text-[13px]
-                        font-medium
-                        leading-5
-                      "
-                    >
-                      {item.name[language]}
-                    </span>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#e9bd5b]/40 bg-[#e9bd5b]/15">
 
-                    {/* Arrow */}
+                <UserRound
+                  size={23}
+                  className="text-[#e9bd5b]"
+                />
 
-                    <ChevronRight
-                      size={16}
-                      className="
-                        text-slate-600
-                        transition-all
-                        duration-200
-                        group-hover:translate-x-0.5
-                        group-hover:text-yellow-400
-                      "
-                    />
+              </div>
 
-                  </Link>
-                );
-              })}
+              {/* USER TEXT */}
 
-            </div>
+              <div className="min-w-0 flex-1">
 
-          </nav>
+                <div className="flex items-center gap-1.5">
 
-          {/* =================================================
-              PREMIUM BOTTOM CARD
-          ================================================= */}
+                  <h3 className="truncate text-sm font-bold text-white">
+                    {t.welcome}
+                  </h3>
 
-          <div
-            className="
-              relative
-              p-4
-              pt-2
-            "
-          >
-
-            <div
-              className="
-                relative
-                overflow-hidden
-                rounded-2xl
-                border
-                border-yellow-400/20
-                bg-gradient-to-r
-                from-yellow-400/[0.10]
-                via-yellow-400/[0.04]
-                to-transparent
-                p-4
-              "
-            >
-
-              <div
-                className="
-                  absolute
-                  -right-5
-                  -top-10
-                  h-28
-                  w-28
-                  rounded-full
-                  bg-yellow-400/10
-                  blur-2xl
-                "
-              />
-
-              <div
-                className="
-                  relative
-                  flex
-                  items-center
-                  gap-3
-                "
-              >
-
-                <div
-                  className="
-                    flex
-                    h-10
-                    w-10
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-xl
-                    bg-yellow-400
-                    shadow-[0_0_20px_rgba(250,204,21,0.18)]
-                  "
-                >
-                  <Sparkles
-                    size={19}
-                    className="text-black"
+                  <ShieldCheck
+                    size={15}
+                    className="shrink-0 text-[#e9bd5b]"
                   />
+
                 </div>
 
-                <div className="min-w-0">
+                <div className="mt-1 flex items-center gap-1.5">
 
-                  <p
-                    className="
-                      text-xs
-                      font-bold
-                      text-white
-                    "
-                  >
-                    {t.premiumServices}
-                  </p>
+                  <MapPin
+                    size={12}
+                    className="shrink-0 text-[#e9bd5b]"
+                  />
 
-                  <p
-                    className="
-                      mt-0.5
-                      text-[10px]
-                      leading-4
-                      text-slate-400
-                    "
-                  >
-                    {t.trustedProfessionals}
-                  </p>
+                  <span className="truncate text-[10px] text-white/65">
+                    {t.servicesNear}
+                  </span>
 
                 </div>
 
@@ -1066,22 +584,343 @@ export default function Sidebar({
 
             </div>
 
-            <p
-              className="
-                mt-3
-                text-center
-                text-[9px]
-                text-slate-600
-              "
-            >
-              © 2026 OurHub • Smart Services
+            {/* LOCATION */}
+
+            <div className="relative mt-4">
+
+              <p className="mb-2 text-[9px] font-bold tracking-[1.5px] text-[#e9bd5b]">
+                {t.location}
+              </p>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLocationOpen(
+                    (prev) => !prev
+                  )
+                }
+                aria-expanded={locationOpen}
+                className="
+                  flex
+                  w-full
+                  items-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-white/15
+                  bg-white/[0.08]
+                  px-3
+                  py-3
+                  text-left
+                  transition-all
+                  duration-200
+                  hover:border-[#e9bd5b]/50
+                  hover:bg-white/[0.12]
+                "
+              >
+
+                <MapPin
+                  size={15}
+                  className="shrink-0 text-[#e9bd5b]"
+                />
+
+                <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-white">
+                  {currentLocation}
+                </span>
+
+                <ChevronRight
+                  size={15}
+                  className={`
+                    shrink-0
+                    text-[#e9bd5b]
+                    transition-transform
+                    duration-200
+                    ${
+                      locationOpen
+                        ? "rotate-90"
+                        : ""
+                    }
+                  `}
+                />
+
+              </button>
+
+              {/* LOCATION DROPDOWN */}
+
+              {locationOpen && (
+                <div className="absolute left-0 right-0 top-[calc(100%+7px)] z-[100] overflow-hidden rounded-xl border border-[#e9dfc9] bg-white shadow-[0_15px_40px_rgba(23,43,69,0.16)]">
+
+                  <div className="border-b border-[#eee8dc] px-3 py-2.5">
+
+                    <p className="text-[9px] font-bold tracking-wide text-slate-400">
+                      {t.chooseLocation}
+                    </p>
+
+                  </div>
+
+                  {locations.map((location) => {
+
+                    const active =
+                      selectedLocation ===
+                      location.en;
+
+                    return (
+                      <button
+                        key={location.en}
+                        type="button"
+                        onClick={() => {
+                          setSelectedLocation(
+                            location.en
+                          );
+
+                          setLocationOpen(false);
+                        }}
+                        className={`
+                          flex
+                          w-full
+                          items-center
+                          gap-3
+                          px-3
+                          py-3
+                          text-left
+                          transition-colors
+                          ${
+                            active
+                              ? "bg-[#fff8e8] text-[#a4771e]"
+                              : "text-[#172b45] hover:bg-[#f7f8fc]"
+                          }
+                        `}
+                      >
+
+                        <MapPin
+                          size={15}
+                          className={
+                            active
+                              ? "text-[#bd8d27]"
+                              : "text-slate-400"
+                          }
+                        />
+
+                        <span className="min-w-0 flex-1 text-[11px] font-semibold">
+                          {language === "en"
+                            ? location.en
+                            : location.hi}
+                        </span>
+
+                        {active && (
+                          <ShieldCheck
+                            size={15}
+                            className="text-[#bd8d27]"
+                          />
+                        )}
+
+                      </button>
+                    );
+                  })}
+
+                </div>
+              )}
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* =================================================
+            NAVIGATION
+        ================================================= */}
+
+        <nav
+          className="
+            relative
+            mt-5
+            min-h-0
+            flex-1
+            overflow-y-auto
+            overscroll-contain
+            px-4
+            pb-4
+            sm:px-5
+          "
+        >
+
+          {/* SECTION TITLE */}
+
+          <div className="mb-3 flex items-center gap-3">
+
+            <span className="text-[9px] font-extrabold tracking-[1.8px] text-[#a4771e]">
+              {t.exploreServices}
+            </span>
+
+            <div className="h-px flex-1 bg-gradient-to-r from-[#d8aa39]/35 to-transparent" />
+
+          </div>
+
+          {/* HOME LINK */}
+
+          <Link
+            href="/"
+            onClick={onClose}
+            className="group mb-2 flex items-center gap-3 rounded-2xl border border-[#e9dfc9] bg-white px-3 py-3 transition-all duration-200 hover:border-[#d8aa39]/50 hover:bg-[#fffaf0] active:scale-[0.98]"
+          >
+
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff5df] text-[#a4771e]">
+              <Home size={19} />
+            </div>
+
+            <span className="flex-1 text-[12px] font-bold text-[#172b45]">
+              {t.home}
+            </span>
+
+            <ChevronRight
+              size={16}
+              className="text-[#bd8d27] transition-transform group-hover:translate-x-1"
+            />
+
+          </Link>
+
+          {/* SERVICE ITEMS */}
+
+          <div className="space-y-2">
+
+            {menuItems.map((item) => {
+
+              const Icon = item.icon;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onClose}
+                  className="
+                    group
+                    relative
+                    flex
+                    items-center
+                    gap-3
+                    overflow-hidden
+                    rounded-2xl
+                    border
+                    border-[#e9e7e1]
+                    bg-white
+                    px-3
+                    py-3
+                    transition-all
+                    duration-200
+                    hover:border-[#d8aa39]/50
+                    hover:bg-[#fffdf8]
+                    hover:shadow-[0_5px_18px_rgba(23,43,69,0.05)]
+                    active:scale-[0.98]
+                  "
+                >
+
+                  {/* GOLD HOVER LINE */}
+
+                  <span className="absolute bottom-2 left-0 top-2 w-[3px] -translate-x-full rounded-r-full bg-[#c69a38] transition-transform duration-200 group-hover:translate-x-0" />
+
+                  {/* ICON */}
+
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#eee5d2] bg-gradient-to-br from-[#fffaf0] to-[#f6eddb] text-[#a4771e] transition-all duration-200 group-hover:border-[#d8aa39]/40 group-hover:shadow-sm">
+
+                    <Icon
+                      size={19}
+                      strokeWidth={2}
+                    />
+
+                  </div>
+
+                  {/* TEXT */}
+
+                  <div className="min-w-0 flex-1">
+
+                    <span className="block text-[12px] font-bold leading-5 text-[#172b45] transition-colors group-hover:text-[#a4771e] sm:text-[13px]">
+                      {item.name[language]}
+                    </span>
+
+                    <span className="mt-0.5 block truncate text-[9px] text-slate-400">
+                      {item.description[language]}
+                    </span>
+
+                  </div>
+
+                  {/* ARROW */}
+
+                  <ChevronRight
+                    size={17}
+                    className="shrink-0 text-slate-300 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#bd8d27]"
+                  />
+
+                </Link>
+              );
+            })}
+
+          </div>
+
+        </nav>
+
+        {/* =================================================
+            PREMIUM FOOTER
+        ================================================= */}
+
+        <div className="relative shrink-0 border-t border-[#e9dfc9] bg-white px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3 sm:px-5">
+
+          {/* PREMIUM CARD */}
+
+          <div className="relative overflow-hidden rounded-2xl border border-[#d8aa39]/30 bg-gradient-to-r from-[#fffaf0] via-[#fffdf8] to-[#f8f3e8] p-3.5">
+
+            <div className="pointer-events-none absolute -right-8 -top-12 h-28 w-28 rounded-full bg-[#d8aa39]/15 blur-2xl" />
+
+            <div className="relative flex items-center gap-3">
+
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#e9c36c] to-[#bd8d27] text-[#172b45] shadow-sm">
+
+                <Crown
+                  size={19}
+                  fill="currentColor"
+                />
+
+              </div>
+
+              <div className="min-w-0 flex-1">
+
+                <p className="text-[11px] font-extrabold text-[#172b45]">
+                  {t.premiumServices}
+                </p>
+
+                <p className="mt-1 text-[9px] leading-4 text-slate-500">
+                  {t.trustedProfessionals}
+                </p>
+
+              </div>
+
+              <Sparkles
+                size={17}
+                className="shrink-0 text-[#bd8d27]"
+              />
+
+            </div>
+
+          </div>
+
+          {/* FOOTER BRAND */}
+
+          <div className="mt-3 flex items-center justify-center gap-1.5">
+
+            <ShieldCheck
+              size={11}
+              className="text-[#bd8d27]"
+            />
+
+            <p className="text-[9px] font-semibold tracking-wide text-slate-400">
+              © 2027 OurHub · {t.copyright}
             </p>
 
           </div>
 
-        </aside>
+        </div>
 
-      </div>
+      </aside>
 
     </div>
   );

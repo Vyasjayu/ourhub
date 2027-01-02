@@ -10,6 +10,11 @@
     "add-pandit": "tsx scripts/addPandit.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/cli": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/splash-screen": "^8.0.2",
     "astronomy-engine": "^2.1.19",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",

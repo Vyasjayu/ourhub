@@ -16,19 +16,28 @@ import {
 
 const services = [
 
-  {
+ 
+ {
     id:1,
-    title:"Astrology Consultation",
-    subtitle:"Get answers from expert astrologers",
-    image:"/images/services/astrology.png",
-    icon:Sparkles,
-    price:"₹199",
-    link:"/religious/astrology",
+    title:"Pooja Booking",
+    subtitle:"Create positive energy at home",
+    image:"/images/services/vastu.png",
+    icon:Home,
+    price:"₹499",
+    link:"/religious/vastu",
   },
-
-
   {
     id:2,
+    title:"Online pooja",
+    subtitle:"Create positive energy at home",
+    image:"/images/services/vastu.png",
+    icon:Home,
+    price:"₹499",
+    link:"/religious/vastu",
+  },
+
+  {
+    id:6,
     title:"Vastu Consultation",
     subtitle:"Create positive energy at home",
     image:"/images/services/vastu.png",

@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 
 import Footer from "@/components/Footer";
+import AndroidBackButton from "@/components/AndroidBackButton";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata: Metadata = {
@@ -32,6 +33,9 @@ export default function RootLayout({
         ================================================= */}
 
         <LanguageProvider>
+          {/* Android Physical/System Back Button */}
+          <AndroidBackButton />
+
           {children}
 
           {/* Global Footer */}
